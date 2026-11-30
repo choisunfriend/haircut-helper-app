@@ -1000,3 +1000,6 @@ body:not(.dev) .bb-rack{top:60px;max-height:calc(100% - 120px);}
 body:not(.dev) #model3dTag{display:none !important;}
 /* 설명줄이 빠졌으니 옷 버튼 묶음도 맨 위로 */
 body:not(.dev) .bb-rack{top:14px;max-height:calc(100% - 110px);}
+
+/* (2026-12-01) 3D 카드가 여백(margin)만큼 오른쪽으로 넘치던 것 — index.html 이 width:100% 를 직접 넣어서 !important */
+#model3dViewport{width:auto !important;}
