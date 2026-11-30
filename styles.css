@@ -775,3 +775,209 @@ html body #onboardOv .ob-next{background:var(--accent);color:var(--on-accent);}
 html body #helpBtn{border-color:var(--line);color:var(--text);}
 html body #helpOv h4{color:var(--accent-soft);}
 html body #helpOv .hp-row .hp-close{background:var(--accent);color:var(--on-accent);}
+
+/* ════════════════════════════════════════════════════════════════
+   LIGHT THEME · 디자인 기준표 (2026-11-30)
+   사용자: "색이 조금 화사해야" · 참고: 오프화이트 배경 + 무채색 조작부 + 포인트(테라코타) 한 곳
+   규칙 — 색은 아래 변수만 쓴다. 포인트 색(--accent)은 "누를 것·선택된 것"에만.
+     배경 --bg · 카드 --surface · 연한 칸 --surface-2 · 선 --line
+     글자 --text · 보조 --text-muted · 포인트 --accent(버튼 바탕) / --accent-soft(포인트 글자) · 포인트 위 글자 --on-accent
+     둥글기 --r-sm 8 · --r-md 12 · --r-lg 16 · --r-pill 999
+     글자 크기 --fs-xs 11 · --fs-sm 12 · --fs-md 14 · --fs-lg 17 · --fs-xl 22
+   되돌리기: 이 블록(여기부터 파일 끝)을 지우면 예전 다크 테마 그대로.
+   ════════════════════════════════════════════════════════════════ */
+:root{
+  /* (2026-11-30 2차) 사용자 지정 팔레트 — 색을 늘리지 말 것 */
+  --bg:#F5F2EC; --surface:#FFFFFF; --surface-2:#EFEBE4; --line:#E4DFD7;
+  --text:#302D29; --text-muted:#89847D;
+  --accent:#D88D70;            /* 강조: 슬라이더·선택 표시·포인트 */
+  --accent-soft:#B8694D;       /* 강조 글자(흰 바탕에서 읽히게 한 단계 진하게) */
+  --on-accent:#302D29;         /* 테라코타 위 글자 — 흰 글자는 대비가 부족(2.6:1)해서 차콜 */
+  --btn:#302D29; --on-btn:#FFFFFF;   /* 주 버튼(다음·결과 보기)은 차콜 — 참고 화면처럼 사진·강조색이 돋보이게 */
+  --track:#E2DDD5;
+  --ok:#6E9478; --warn:#C2563F;
+  --gy-cut:#6E9478; --gy-perm:#C08A5A; --gy-color:#A36F86;
+  --glass:rgba(255,255,255,0.84); --glass-strong:rgba(255,255,255,0.94);
+  --shadow-card:0 6px 24px rgba(40,30,20,0.08);
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;
+  --fs-xs:11px; --fs-sm:12px; --fs-md:14px; --fs-lg:17px; --fs-xl:22px;
+  --font-ui:'Inter',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  color-scheme:light;
+}
+html,body{font-family:var(--font-ui);}
+
+/* 머리글·아래 탭 — 흰 바탕, 선은 아주 옅게 */
+header{background:var(--bg);border-bottom-color:transparent;}
+.brand-mark{color:var(--text);letter-spacing:.5px;}
+.stage-pill{background:transparent;border-color:transparent;color:var(--text-muted);}
+.stage-pill b{color:var(--text);}
+.bottom-nav{background:var(--surface);border-top-color:var(--line);}
+.nav-tab{font-size:var(--fs-xs);}
+.nav-tab.active{color:var(--accent);}
+
+/* 버튼 — 포인트 버튼만 색, 나머지는 테두리만 */
+.btn{font-family:var(--font-ui);border-radius:var(--r-md);}
+.btn-primary{background:var(--accent);color:var(--on-accent);}
+.btn-primary:disabled{background:var(--surface-2);color:var(--text-muted);}
+.btn-ghost{background:var(--surface);color:var(--text);border-color:var(--line);}
+.btn-danger:not(:disabled){color:var(--warn);border-color:rgba(194,86,63,0.45);}
+
+/* 촬영 화면 — 카메라 영역은 어둡게 둠(사진이 잘 보이게), 아래 조작부만 밝게 */
+.angle-strip,.capture-actions{background:var(--surface);}
+.angle-thumb{border-radius:var(--r-sm);}
+.shutter-btn{border-color:rgba(200,105,76,0.25);color:var(--on-accent);}
+.cap-hint-small{color:var(--text-muted);}
+
+/* 스타일 고르기 — 흰 카드 + 옅은 그림자, 선택은 포인트 테두리 */
+.style-card{border-color:transparent;border-radius:var(--r-lg);box-shadow:var(--shadow-card);}
+.style-card.selected{border-color:var(--accent);}
+.style-card-none{border-color:var(--line);box-shadow:none;}
+.style-icon-box{background:var(--surface-2);border-radius:var(--r-md);}
+.style-card .tags{font-family:var(--font-ui);}
+
+/* 조정 화면 — 위 미리보기는 배경색, 아래 조작부는 흰 카드처럼 */
+.adjust-preview{background:var(--bg);}
+.adjust-scroll{background:var(--surface);border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:0 -4px 20px rgba(40,30,20,0.05);}
+.angle-switch{background:var(--surface-2);border-color:transparent;}
+.angle-switch button{font-family:var(--font-ui);color:var(--text-muted);}
+.angle-switch button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(40,30,20,0.12);}
+
+/* 슬라이더 — 얇은 회색 선 + 흰 점(참고 이미지처럼) */
+input[type=range]{height:3px;background:#D6D1C9;}
+input[type=range]::-webkit-slider-thumb{width:20px;height:20px;background:var(--surface);border:1.5px solid var(--text);box-shadow:0 1px 4px rgba(40,30,20,0.18);}
+input[type=range]::-moz-range-track{height:3px;background:#D6D1C9;}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--surface);border:1.5px solid var(--text);}
+
+/* 공정 패널(커트·펌·컬러) */
+.gy-chip{background:var(--surface-2);border-radius:var(--r-sm);color:var(--text-muted);}
+.gy-chip .en{font-family:var(--font-ui);}
+.gy-chip.active{background:var(--surface);border-color:var(--accent);color:var(--accent-soft);}
+.gy-chip.styling{background:#F4ECF0;}
+.gy-chip.styling.active{background:var(--surface);}
+.gy-group-title{font-size:var(--fs-md);letter-spacing:.6px;}
+.gy-ctrl-label{font-size:13px;}
+.gy-ctrl-val{color:var(--text-muted);font-family:var(--font-ui);font-variant-numeric:tabular-nums;}
+.gy-select,.gy-color-out,.gy-color-text{background:var(--surface-2);border-color:transparent;border-radius:var(--r-sm);}
+.gy-sw{border-radius:var(--r-sm);}
+.gy-toggle{background:#D6D1C9;}
+.gy-toggle::after{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,0.2);}
+.gy-toggle.on::after{background:var(--surface);}
+.voice-box{border-color:transparent;background:var(--surface-2);}
+.voice-btn{background:var(--surface);}
+.voice-hints,.section-affects{font-family:var(--font-ui);}
+
+/* 미리보기·3D 위에 뜨는 작은 칩·버튼 — 검은 반투명 → 흰 유리 */
+.preview-tag,.debug-btn,.result-badge,.result-note,
+.soft-stage:not(.stage-dark) .preview-tag,
+.soft-stage:not(.stage-dark) .debug-btn{
+  background:var(--glass);color:var(--text);border:1px solid rgba(0,0,0,0.04);
+  font-family:var(--font-ui);border-radius:var(--r-pill);box-shadow:0 2px 10px rgba(40,30,20,0.08);}
+.mask-debug-btn.on,.raw-debug-btn.on{background:var(--accent);color:var(--on-accent);}
+.mode-bar button,.bb-rack button,
+.soft-stage:not(.stage-dark) .bb-rack button{
+  background:var(--glass);color:var(--text);border-color:rgba(0,0,0,0.05);
+  border-radius:var(--r-pill);box-shadow:0 2px 10px rgba(40,30,20,0.08);}
+.mode-bar button.on,.bb-rack button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
+.bb-rack button{border-left-width:4px;border-radius:var(--r-sm);}
+.bb-rack .bb-buy{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
+.view-zoom,
+.soft-stage:not(.stage-dark) .view-zoom{background:var(--glass);border-color:rgba(0,0,0,0.05);border-radius:var(--r-pill);}
+.view-zoom button{color:var(--text);}
+.view-zoom button:hover{background:var(--surface-2);color:var(--accent);}
+.view-zoom span,.soft-stage:not(.stage-dark) .view-zoom span{color:var(--text-muted);font-family:var(--font-ui);font-variant-numeric:tabular-nums;}
+.soft-stage:not(.stage-dark) .model3d-hint{background:var(--glass) !important;color:var(--text) !important;}
+.live-angle{font-family:var(--font-ui);font-variant-numeric:tabular-nums;}
+
+/* 결과 화면 — 무대 밖 배경도 밝게, 아래 카드는 흰 카드 */
+.result-stage{background:var(--bg);}
+.result-zoom{background:var(--glass);border-radius:var(--r-pill);}
+.result-zoom button{background:transparent;color:var(--text);}
+.result-zoom button:active{background:var(--accent);color:var(--on-accent);}
+.result-zoom span{font-family:var(--font-ui);font-variant-numeric:tabular-nums;}
+.outfit-card{border-color:transparent;border-radius:var(--r-lg);box-shadow:var(--shadow-card);}
+.outfit-sw{border-color:rgba(0,0,0,0.08);}
+.outfit-shop{background:var(--surface-2);border-color:transparent;color:var(--accent-soft);}
+.outfit-chip{background:var(--surface-2);border-color:transparent;border-radius:var(--r-pill);}
+.outfit-chip.on{background:var(--surface);border-color:var(--accent);color:var(--accent-soft);}
+
+/* 쇼핑 패널·안내 */
+.bb-shop,.bb-shop-note{background:var(--glass-strong);color:var(--text);}
+.bb-shop-bar{color:var(--text);}
+.bb-shop-bar button{color:var(--text);}
+.bb-shop-note a{background:var(--accent);color:var(--on-accent);}
+.bb-toast{background:var(--glass-strong);color:var(--text);border-color:rgba(0,0,0,0.05);box-shadow:var(--shadow-card);}
+
+/* 알림·진행 표시 */
+.toast{background:var(--text);color:#FFFFFF;border-color:transparent;border-radius:var(--r-pill);}
+.ai-overlay{background:rgba(244,242,238,0.92);}
+.ai-overlay-text{color:var(--text);}
+.lang-toggle{background:transparent;border-color:transparent;color:var(--text);font-family:var(--font-ui);font-weight:600;}
+::-webkit-scrollbar-thumb{background:#D6D1C9;}
+
+/* JS가 따로 넣는 스타일(23-section-all · 49-onboarding)도 밝게 — html body로 우선순위를 올려 덮음 */
+html body .gy-mode-btn{background:var(--surface-2);border-color:transparent;}
+html body .gy-mode-btn.all{background:var(--surface);border-color:var(--accent);color:var(--accent-soft);}
+html body .gy-all-range{font-family:var(--font-ui);}
+.cap-hint{color:#FFFFFF;background:rgba(0,0,0,0.38);}
+html body #onboardOv{background:var(--bg);color:var(--text);}
+html body #onboardOv .ob-skip,html body #onboardOv .ob-never{color:var(--text-muted);}
+html body #onboardOv .ob-text{color:#4A4641;}
+html body #onboardOv h2{font-weight:700;letter-spacing:-.2px;}
+html body #onboardOv .ob-dots i{background:#D6D1C9;}
+html body #onboardOv .ob-dots i.on{background:var(--accent);}
+html body #onboardOv .ob-prev{background:var(--surface);border:1px solid var(--line);color:var(--text);}
+html body #onboardOv .ob-next{background:var(--accent);color:var(--on-accent);}
+html body #helpBtn{border-color:var(--line);color:var(--text);}
+html body #helpOv h4{color:var(--accent-soft);}
+html body #helpOv .hp-row .hp-close{background:var(--accent);color:var(--on-accent);}
+
+
+/* ════════════════════════════════════════════════════════════════
+   (2026-11-30 2차) 정돈 — 주 버튼 차콜 · 슬라이더 테라코타 · 사진/3D 를 카드 안에 · 개발용 버튼 숨김
+   ════════════════════════════════════════════════════════════════ */
+.btn-primary,.shutter-btn{background:var(--btn);color:var(--on-btn);border-radius:var(--r-pill);}
+.btn-primary:disabled{background:var(--surface-2);color:var(--text-muted);}
+.btn-ghost{border-radius:var(--r-pill);}
+.shutter-btn{border:4px solid rgba(48,45,41,0.14);}
+html body #onboardOv .ob-next,html body #helpOv .hp-row .hp-close,.bb-shop-note a{background:var(--btn);color:var(--on-btn);}
+html body #onboardOv .ob-nav button{border-radius:var(--r-pill);}
+
+/* 슬라이더: 연회색 선 + 테라코타 점 */
+input[type=range]{background:var(--track);}
+input[type=range]::-moz-range-track{background:var(--track);}
+input[type=range]::-moz-range-progress{height:3px;background:var(--accent);border-radius:3px;}
+input[type=range]::-webkit-slider-thumb{background:var(--accent);border:3px solid #FFFFFF;box-shadow:0 1px 6px rgba(48,45,41,0.25);}
+input[type=range]::-moz-range-thumb{background:var(--accent);border:3px solid #FFFFFF;box-shadow:0 1px 6px rgba(48,45,41,0.25);}
+
+/* 선택 상태는 테라코타 테두리 + 진한 테라코타 글자로 통일 */
+.style-card.selected,.gy-chip.active,html body .gy-mode-btn.all,.outfit-chip.on{border-color:var(--accent);}
+.nav-tab.active{color:var(--text);}
+.nav-tab.active .icon{filter:none;}
+.gy-toggle.on{background:var(--accent);}
+.mode-bar button.on,.bb-rack button.on,.mask-debug-btn.on,.raw-debug-btn.on,
+.angle-switch button.on{background:var(--btn);color:var(--on-btn);border-color:var(--btn);}
+.bb-rack .bb-buy{background:var(--btn);color:var(--on-btn);border-color:var(--btn);}
+.angle-item.current::after{background:var(--accent);}
+
+/* 사진·3D 는 둥근 카드 안에 — 화면 끝까지 꽉 차지 않게 여백을 둬서 "작품"처럼 */
+.adjust-preview,.result-stage,#model3dViewport{
+  margin:10px 12px 0;border-radius:24px;overflow:hidden;
+  box-shadow:0 8px 28px rgba(48,45,41,0.08);background:var(--surface);}
+.result-stage{margin-bottom:4px;}
+#model3dViewport{margin-bottom:10px;}
+.adjust-scroll{margin-top:10px;}
+.result-bottom{padding-top:12px;}
+
+/* 개발용 버튼(가닥·원본 결·결필드·진단정보·기준면)은 손님 화면에서 숨김
+   보려면 주소 끝에 ?dev 를 붙이거나, 콘솔에서 document.body.classList.add('dev') */
+body:not(.dev) .debug-btn,
+body:not(.dev) #diagInfoBox,
+body:not(.dev) #devMini3D,
+body:not(.dev) #devMini3DOpen{display:none !important;}
+
+/* 조정 화면 위쪽 개발용 버튼 줄(마네킹 초기화·쪽집게·되돌리기·시술 스펙·원본 대조)과 3D 시술 스펙 버튼도 숨김 — ?dev 로 보기 */
+body:not(.dev) #screen-adjust .mode-bar,
+body:not(.dev) #treatSpecBtn3D,
+body:not(.dev) #treatSpecBtnAdjust{display:none !important;}
+
+.style-footer .btn{border-radius:var(--r-md);}
