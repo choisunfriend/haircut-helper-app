@@ -985,3 +985,18 @@ body:not(.dev) #treatSpecBtnAdjust{display:none !important;}
 /* (2026-11-30) 3D 결과보기 — 헤어핀 줄(Hair pin · None · Pearl · Butterfly · Seams · Roots) 숨김, 옷 버튼 묶음을 그 자리(위)로 */
 body:not(.dev) #hairpinBar{display:none !important;}
 body:not(.dev) .bb-rack{top:60px;max-height:calc(100% - 120px);}
+
+/* (2026-11-30) 3D 결과보기 — 헤어 컬러 카드를 위로(폰에서 아래 회전 안내 줄과 겹치던 것). JS가 bottom:12px 을 직접 넣어서 !important */
+#customerColorCard{bottom:72px !important;}
+
+/* (2026-11-30) 3D 결과보기 정돈
+   ① 헤어 컬러 카드 — 어두운 상자 → 다른 버튼처럼 흰 유리 카드 (JS가 색을 직접 넣어서 !important) */
+#customerColorCard{background:var(--glass-strong) !important;color:var(--text) !important;
+  border:1px solid rgba(0,0,0,0.05) !important;box-shadow:0 4px 18px rgba(48,45,41,0.12) !important;}
+#customerColorCard button{color:var(--text) !important;}
+#customerColorCard [data-cc="reset"]{border-color:var(--line) !important;}
+#customerColorCard span[style*="rgba(255,255,255"]{border-color:rgba(48,45,41,0.15) !important;}
+/* ② 맨 위 개발용 설명줄("Generic 3D head · Custom style applied (prototype) · Outfit…") 숨김 — ?dev 로 보기 */
+body:not(.dev) #model3dTag{display:none !important;}
+/* 설명줄이 빠졌으니 옷 버튼 묶음도 맨 위로 */
+body:not(.dev) .bb-rack{top:14px;max-height:calc(100% - 110px);}
