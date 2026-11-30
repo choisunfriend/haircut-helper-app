@@ -12,7 +12,7 @@ async function handlePOST(request: Request) {
   if (await overCustomerLimit(`login:${info.ip}`)) return cfail(request, bi("요청이 너무 많습니다. 잠시 뒤 다시 해 주세요", "Too many requests. Try again shortly"), 429)
   const body = await readJson(request)
   if (!body) return cfail(request, bi("JSON 형식이 아닙니다", "Not valid JSON"))
-  const t = await unsign<{ idt: VerifiedIdentity; chal: string }>(String(body.ticket ?? ""))
+  const t = await unsign<{ idt: VerifiedIdentity; chal: string; name?: string }>(String(body.ticket ?? ""))
   const verifier = String(body.verifier ?? "")
   if (!t || !verifier || (await sha256b64u(verifier)) !== t.chal) {
     return cfail(request, bi("로그인 시간이 지났습니다. 다시 시도해 주세요", "Sign-in expired. Please try again"), 401)
@@ -21,7 +21,9 @@ async function handlePOST(request: Request) {
   if ("err" in d) return d.err
   try {
     const current = await optionalCustomer(request, d.db)
-    const r = await linkOrLogin(d.db, t.idt, current, cleanSessionMeta(body), info)
+    // (2026-11-30) 애플 웹 로그인은 이름을 id_token 밖(user)으로 줌 → 티켓에 담아 온 이름을 쓰게 body 에 넣음
+    const meta = cleanSessionMeta(t.name && !body.name ? { ...body, name: t.name } : body)
+    const r = await linkOrLogin(d.db, t.idt, current, meta, info)
     const old = bearerToken(request)
     if (old && TOKEN_RE.test(old)) await endSession(d.db, await hashToken(old))
     return cjson(request, { success: true, token: r.token, expiresAt: r.expiresAt, customer: await toPublic(d.db, r.customer), merged: r.merged, created: r.created })

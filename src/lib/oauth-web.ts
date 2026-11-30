@@ -11,11 +11,15 @@
 //   KAKAO_REST_API_KEY · KAKAO_CLIENT_SECRET(Secret, 콘솔에서 켰을 때만) — 그리고 KAKAO_CLIENT_IDS 에 REST API 키
 //   OAUTH_TICKET_SECRET (Secret, 아무 긴 난수) — 없으면 ADMIN_SESSION_SECRET 을 씀
 //   APP_URL_SCHEME (선택, 기본 com.ylcompany.stylepeek)
+// (2026-11-30) Apple 웹 로그인 — 브라우저·안드로이드 앱용 (iOS 앱은 계속 네이티브 애플 로그인)
+//   APPLE_SERVICES_ID (애플 개발자 → Identifiers → Services IDs 의 ID, 예 com.ylcompany.stylepeek.web)
+//   그리고 APPLE_CLIENT_IDS 에 같은 Services ID 를 공백으로 덧붙임 (id_token 의 aud 가 Services ID 라서)
+//   애플은 code 대신 id_token 을 바로 form_post(POST)로 돌려줌 → 토큰 교환·client_secret(.p8) 필요 없음
 // ============================================================================
 import type { Provider } from "@/lib/oidc"
 
-export type WebProvider = Exclude<Provider, "apple">
-export const isWebProvider = (v: unknown): v is WebProvider => v === "google" || v === "kakao"
+export type WebProvider = Provider
+export const isWebProvider = (v: unknown): v is WebProvider => v === "google" || v === "kakao" || v === "apple"
 
 const CONF = {
   google: {
@@ -32,10 +36,17 @@ const CONF = {
     id: () => process.env.KAKAO_REST_API_KEY,
     secret: () => process.env.KAKAO_CLIENT_SECRET,
   },
+  apple: {
+    authorize: "https://appleid.apple.com/auth/authorize",
+    token: "",   // 안 씀 — id_token 이 form_post 로 바로 옴
+    scope: "name email",
+    id: () => process.env.APPLE_SERVICES_ID,
+    secret: () => undefined as string | undefined,
+  },
 } as const
 
 export const appScheme = () => process.env.APP_URL_SCHEME || "com.ylcompany.stylepeek"
-export const webEnabled = (p: WebProvider) => !!CONF[p].id() && (p === "kakao" || !!CONF[p].secret())
+export const webEnabled = (p: WebProvider) => !!CONF[p].id() && (p !== "google" || !!CONF[p].secret())
 
 const enc = new TextEncoder()
 const b64u = (b: ArrayBuffer | Uint8Array) =>
@@ -72,7 +83,9 @@ export async function sha256b64u(s: string) {
 export function authorizeUrl(p: WebProvider, redirectUri: string, state: string, lang: string) {
   const c = CONF[p]
   const u = new URL(c.authorize)
-  u.searchParams.set("response_type", "code")
+  // 애플: scope 에 name·email 이 있으면 form_post 만 됨 → 콜백은 POST
+  u.searchParams.set("response_type", p === "apple" ? "code id_token" : "code")
+  if (p === "apple") u.searchParams.set("response_mode", "form_post")
   u.searchParams.set("client_id", c.id()!)
   u.searchParams.set("redirect_uri", redirectUri)
   u.searchParams.set("scope", c.scope)
@@ -82,7 +95,7 @@ export function authorizeUrl(p: WebProvider, redirectUri: string, state: string,
 }
 
 /** code → id_token */
-export async function exchangeCode(p: WebProvider, code: string, redirectUri: string): Promise<string> {
+export async function exchangeCode(p: Exclude<WebProvider, "apple">, code: string, redirectUri: string): Promise<string> {
   const c = CONF[p]
   const form = new URLSearchParams({ grant_type: "authorization_code", code, redirect_uri: redirectUri, client_id: c.id()! })
   const sec = c.secret()

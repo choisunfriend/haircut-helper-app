@@ -154,8 +154,9 @@ export const config = {
 }
 
 // (2026-11-28) 앱스토어 앱(Capacitor)은 capacitor://localhost 에서 쇼핑몰을 iframe 으로 띄웁니다.
+// (2026-11-30) 안드로이드 APK(Capacitor)는 https://localhost 에서 띄웁니다.
 //   https 웹앱 목록(APP_ORIGINS)과 따로 둡니다. 바꾸려면 NATIVE_FRAME_ANCESTORS(공백 구분).
 function nativeFrameAncestors(): string[] {
-  const raw = (process.env.NATIVE_FRAME_ANCESTORS ?? "capacitor://localhost")
+  const raw = (process.env.NATIVE_FRAME_ANCESTORS ?? "capacitor://localhost https://localhost")
   return raw.split(/[\s,]+/).map((s) => s.trim()).filter((s) => /^(capacitor|ionic|https):\/\/[A-Za-z0-9.-]+(:\d+)?$/.test(s))
 }

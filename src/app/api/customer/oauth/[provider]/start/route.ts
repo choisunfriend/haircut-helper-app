@@ -1,4 +1,4 @@
-// GET /api/customer/oauth/{google|kakao}/start?chal=…&lang=ko  — 앱이 브라우저로 엶 (설명: src/lib/oauth-web.ts)
+// GET /api/customer/oauth/{google|kakao|apple}/start?chal=…&lang=ko  — 앱이 브라우저로 엶 (설명: src/lib/oauth-web.ts)
 import { authorizeUrl, isWebProvider, sign, webEnabled } from "@/lib/oauth-web"
 
 export async function GET(request: Request, ctx: { params: Promise<{ provider: string }> }) {

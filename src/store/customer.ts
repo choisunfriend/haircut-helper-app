@@ -10,7 +10,7 @@
 //   앱 → 쇼핑몰  { type: "gyeol-auth", token|null }     토큰 전달(키체인 대신 앱 저장소에 보관)
 //   앱 → 쇼핑몰  { type: "gyeol-login-error", error }
 // 토큰은 앱 안에서는 메모리에만 둡니다(iframe 저장소는 막히거나 나뉘어 믿을 수 없음).
-// (2026-11-28) 앱 밖(휴대폰·PC 브라우저)에서는 구글·카카오를 팝업으로 로그인 — 서버 /api/customer/oauth/* (src/lib/oauth-web.ts)
+// (2026-11-28) 앱 밖(휴대폰·PC 브라우저)에서는 구글·카카오(2026-11-30 애플도)를 팝업으로 로그인 — 서버 /api/customer/oauth/* (src/lib/oauth-web.ts)
 //   팝업이 끝나면 { type: "gyeol-oauth", ticket } 를 이 창에 보냄 → 티켓 + verifier 로 토큰을 받음 · 토큰은 localStorage(되면)
 // ============================================================================
 
@@ -102,7 +102,7 @@ export const useCustomer = create<CustomerState>()((set, get) => ({
       if (!postToApp({ type: "gyeol-login", provider })) set({ loggingIn: false, error: "not-in-app" })
       return
     }
-    if (provider === "apple") { set({ loggingIn: false, error: "apple-app-only" }); return }
+    /* (2026-11-30) 애플도 웹 팝업으로 — 서버에 APPLE_SERVICES_ID 가 없으면 start 가 503 → 팝업에 안내가 뜸 */
     /* 웹: 팝업은 클릭과 같은 순간에 열어야 막히지 않음 → 먼저 빈 창을 열고 주소는 해시 계산 뒤에 */
     const popup = window.open("", "gyeol_oauth", "width=480,height=680")
     if (!popup) { set({ loggingIn: false, error: "popup-blocked" }); return }

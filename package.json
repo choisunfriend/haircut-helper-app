@@ -4,7 +4,8 @@
   "description": "",
   "scripts": {
     "prepare-www": "node scripts/prepare-www.mjs",
-    "sync": "npm run prepare-www && npx cap sync ios"
+    "sync": "npm run prepare-www && npx cap sync ios",
+    "sync:android": "npm run prepare-www && npx cap sync android"
   },
   "keywords": [],
   "author": "",
@@ -27,7 +28,8 @@
     "@tensorflow/tfjs-backend-webgl": "^4.17.0",
     "@tensorflow/tfjs-converter": "^4.17.0",
     "@tensorflow/tfjs-core": "^4.17.0",
-    "three": "^0.128.0"
+    "three": "^0.128.0",
+    "@capacitor/android": "^7.6.10"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.6.10"
