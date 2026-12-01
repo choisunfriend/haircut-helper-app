@@ -72,10 +72,13 @@
     save(last);
     setTimeout(render, 300);
   }
-  W.addEventListener('message', function (ev) {
+  W.addEventListener('message', function onSalonMsg(ev) {
     if (ev.origin !== origin) return;
+    // (2026-12-01 4차) 35-salon-bridge 가 같은 메시지를 먼저 받아 지도 창(bbShopFrame)을 바로 닫음
+    //   → 여기 올 땐 프레임이 이미 없어서 예전엔 늘 return → 버튼이 안 떴음. 프레임이 남아 있을 때만 출처를 대조
     var fr = document.getElementById('bbShopFrame');
-    if (!fr || ev.source !== fr.contentWindow) return;
+    if (fr && ev.source !== fr.contentWindow) return;
+    if (!ev.source || ev.source === W) return;
     var d = ev.data;
     if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return; } }
     if (!d || d.type !== 'gyeol-style') return;
