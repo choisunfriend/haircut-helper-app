@@ -2,7 +2,7 @@
  * 60-salon-book.js (2026-12-01) — 미용실 스타일을 입어 본 뒤 「○○ 예약하기」 버튼
  *   사용자: "미용실에서 머리를 try-on 한 다음에 쇼핑몰의 구매하기 버튼처럼 예약하기 버튼이 생겨야 — 안 그러면 다시 맵을 뒤져서 살롱을 찾아야"
  *   · 미용실 지도(iframe)가 보내는 { type: "gyeol-style", salon: { id, name } } 를 같이 들어서 마지막 미용실을 기억
- *   · 3D 결과 화면(#model3dViewport) 오른쪽 위에 버튼 → 누르면 미용실 지도를 그 미용실이 열린 채로(?salon=<id>) 띄움 → 예약
+ *   · 왼쪽 줄 「맵에서 고르기」 바로 아래에 버튼(없으면 3D 화면 오른쪽 위) → 누르면 미용실 지도를 그 미용실이 열린 채로(?salon=<id>) 띄움 → 예약
  *   · 35-salon-bridge(openSalonMap) · 21-body-base(BODY_SHOP·shopUrlWithLang) 를 그대로 씀 — 그 파일들은 안 건드림
  *   끄기: window.SALON_BOOK = { on: false } (이 파일보다 먼저)
  * ========================================================================== */
@@ -18,21 +18,35 @@
   function save(v) { try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
   var last = load(), btn = null;
 
+  // (2026-12-01 2차) 버튼 위치: 3D 화면 오른쪽 위 → 왼쪽 줄(#bodyGarmentRack)의 「맵에서 고르기」 바로 아래
+  //   그 줄이 없을 때만(예전 화면) 3D 화면 오른쪽 위로
   function render() {
+    var rack = document.getElementById('bodyGarmentRack');
+    var pick = rack && rack.querySelector('.bb-salon-btn');
     var vp = document.getElementById('model3dViewport');
-    if (!vp) return;
     if (!last) { if (btn) btn.style.display = 'none'; return; }
-    if (!btn || btn.parentNode !== vp) {
+    var host = pick ? rack : vp;
+    if (!host) return;
+    var placed = btn && btn.parentNode === host && (!pick || pick.nextSibling === btn);
+    if (!placed) {
+      if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
       btn = document.createElement('button');
       btn.type = 'button'; btn.id = 'salonBookBtn';
-      btn.style.cssText = 'position:absolute;top:14px;right:12px;z-index:16;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'
-        + 'padding:9px 14px;border-radius:999px;border:none;cursor:pointer;font:600 13px/1.2 inherit;'
-        + 'background:var(--btn,#302D29);color:var(--on-btn,#fff);box-shadow:0 4px 14px rgba(48,45,41,0.18);';
       btn.addEventListener('click', openBooking);
-      vp.appendChild(btn);
+      if (pick) {
+        btn.className = 'bb-salon-btn';   // 「맵에서 고르기」와 같은 모양
+        btn.style.cssText = 'background:var(--btn,#302D29);color:var(--on-btn,#fff);border-color:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+        rack.insertBefore(btn, pick.nextSibling);
+      } else {
+        btn.style.cssText = 'position:absolute;top:14px;right:12px;z-index:16;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'
+          + 'padding:9px 14px;border-radius:999px;border:none;cursor:pointer;font:600 13px/1.2 inherit;'
+          + 'background:var(--btn,#302D29);color:var(--on-btn,#fff);box-shadow:0 4px 14px rgba(48,45,41,0.18);';
+        vp.appendChild(btn);
+      }
     }
     var name = last.name || '';
     btn.textContent = '✂ ' + (en() ? ('Book' + (name ? ' at ' + name : ' this salon')) : ((name ? name + ' ' : '') + '예약하기'));
+    btn.title = btn.textContent;
     btn.style.display = '';
   }
 
@@ -63,7 +77,12 @@
   });
 
   // 3D 화면이 늦게 만들어지거나 다시 만들어질 수 있어서 가볍게 확인 · 언어 바꾸면 글자도
-  setInterval(function () { if (last && (!btn || !document.body.contains(btn))) render(); }, 1500);
+  // 왼쪽 줄은 옷을 고를 때마다 다시 만들어짐 → 버튼이 빠졌거나 자리가 바뀌었으면 다시 넣음
+  setInterval(function () {
+    if (!last) return;
+    var pick = document.querySelector('#bodyGarmentRack .bb-salon-btn');
+    if (!btn || !document.body.contains(btn) || (pick && pick.nextSibling !== btn)) render();
+  }, 800);
   document.addEventListener('click', function (e) {
     if (e.target && e.target.closest && e.target.closest('#langToggle')) setTimeout(render, 0);
   }, true);
