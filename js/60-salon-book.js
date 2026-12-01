@@ -37,7 +37,11 @@
       btn.addEventListener('click', openBooking);
       if (pick) {
         btn.className = 'bb-buy';   // (2026-12-01 3차) 옷 「구매(이 옷 보기)」 버튼과 같은 모양 — 데모 미용실도 똑같이 보임
-        btn.style.cssText = 'display:block;width:100%;cursor:pointer;font:inherit;text-align:center;';
+        // (2026-12-01 5차) font:inherit 이 11px 를 덮어써서 글자가 컸음 → 옆 버튼들과 같은 크기
+        // (2026-12-01 6차) 미용실 이름이 길면 옆으로 늘지 말고 줄바꿈해 아래로 — 폭은 위 버튼들 폭에 맞춤
+        //   width:0 + min-width:100% → 버튼 글자가 줄 폭을 넓히지 않고, 줄 폭(가장 넓은 버튼)만큼만 차지
+        btn.style.cssText = 'cursor:pointer;font-family:inherit;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;'
+          + 'width:0;min-width:100%;box-sizing:border-box;line-height:1.3;border-radius:10px;';
         rack.insertBefore(btn, pick.nextSibling);
       } else {
         btn.style.cssText = 'position:absolute;top:14px;right:12px;z-index:16;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'
