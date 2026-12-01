@@ -23,6 +23,8 @@
   function render() {
     var rack = document.getElementById('bodyGarmentRack');
     var pick = rack && rack.querySelector('.bb-salon-btn');
+    // (2026-12-01 3차) 왼쪽 줄이 숨겨진 화면(헤어 화면 등)이면 3D 화면 쪽으로 — 숨은 줄에 넣으면 안 보였음
+    if (pick && !pick.offsetParent) pick = null;
     var vp = document.getElementById('model3dViewport');
     if (!last) { if (btn) btn.style.display = 'none'; return; }
     var host = pick ? rack : vp;
@@ -34,8 +36,8 @@
       btn.type = 'button'; btn.id = 'salonBookBtn';
       btn.addEventListener('click', openBooking);
       if (pick) {
-        btn.className = 'bb-salon-btn';   // 「맵에서 고르기」와 같은 모양
-        btn.style.cssText = 'background:var(--btn,#302D29);color:var(--on-btn,#fff);border-color:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+        btn.className = 'bb-buy';   // (2026-12-01 3차) 옷 「구매(이 옷 보기)」 버튼과 같은 모양 — 데모 미용실도 똑같이 보임
+        btn.style.cssText = 'display:block;width:100%;cursor:pointer;font:inherit;text-align:center;';
         rack.insertBefore(btn, pick.nextSibling);
       } else {
         btn.style.cssText = 'position:absolute;top:14px;right:12px;z-index:16;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'
@@ -64,16 +66,27 @@
   }
 
   // 미용실 지도가 스타일을 보낼 때 같이 들음 (적용은 35-salon-bridge 가 함)
+  function remember(id, name) {
+    if (!ID_RE.test(String(id || ''))) return;
+    last = { id: String(id), name: typeof name === 'string' ? name.slice(0, 40) : '' };
+    save(last);
+    setTimeout(render, 300);
+  }
   W.addEventListener('message', function (ev) {
     if (ev.origin !== origin) return;
     var fr = document.getElementById('bbShopFrame');
     if (!fr || ev.source !== fr.contentWindow) return;
     var d = ev.data;
     if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return; } }
-    if (!d || d.type !== 'gyeol-style' || !d.salon || !ID_RE.test(String(d.salon.id || ''))) return;
-    last = { id: String(d.salon.id), name: typeof d.salon.name === 'string' ? d.salon.name.slice(0, 40) : '' };
-    save(last);
-    setTimeout(render, 300);
+    if (!d || d.type !== 'gyeol-style') return;
+    if (d.salon && ID_RE.test(String(d.salon.id || ''))) return remember(d.salon.id, d.salon.name);
+    // (2026-12-01 3차) 지도가 salon 을 안 보내는 경우(예전 쇼핑몰 배포 등) — 스타일 id 로 서버에 미용실을 물어봄
+    var sid = String(d.id || '');
+    if (!ID_RE.test(sid)) return;
+    fetch(origin + '/api/salons/styles/' + encodeURIComponent(sid), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { var sa = j && j.style && j.style.salon; if (sa) remember(sa.id, sa.name); })
+      .catch(function () {});
   });
 
   // 3D 화면이 늦게 만들어지거나 다시 만들어질 수 있어서 가볍게 확인 · 언어 바꾸면 글자도
