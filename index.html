@@ -27,7 +27,7 @@
         <div class="live-frame"><i></i><i></i><i></i><i></i></div>
         <div class="shoot-now">지금 찍으세요</div>
         <div class="live-angle hide" id="liveAngleChip">각도 측정 준비 중…</div>
-        <button type="button" class="cam-flip" id="camFlipBtn" onclick="flipCamera()">🔄 후면 카메라</button>
+        <div class="cam-flip" id="camFlip" role="group"><button type="button" data-facing="user" class="on" onclick="setCameraFacing('user')">전면 카메라</button><button type="button" data-facing="environment" onclick="setCameraFacing('environment')">후면 카메라</button></div>
         <div class="cap-hint" id="captureHint">정면을 가이드 안에 맞춰주세요</div>
       </div>
       <div class="angle-strip">
@@ -238,7 +238,7 @@
 <script src="js/16-style-spec-diag.js?v=20261123llr"></script>
 <script src="js/17a-mannequin.js?v=20261123scalp14"></script>
 <script src="js/17b-cut3d-piece.js?v=20261128carry"></script>
-<script src="js/18-perf-i18n-boot.js?v=20261128panel"></script>
+<script src="js/18-perf-i18n-boot.js?v=20261202cam"></script>
 <script src="js/19-stage-backdrop.js?v=20261013m"></script>
 <script src="js/20-outfit-match.js?v=20261013m"></script>
 <script src="js/21-braid.js?v=20261123hug"></script>
