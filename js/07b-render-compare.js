@@ -1,1 +1,2216 @@
-const ADJ_STAMP={'on':!![]};function diagAdjSourceStamp(_0x43a5d3,_0xb48195){if(!ADJ_STAMP['on']||!_0xb48195||!_0xb48195['length'])return;try{const _0x4f5bd1=modelCmPerUnit(),_0x2e0c31=headHeightRef(),_0x3ae506=[],_0x1f1ef9=[],_0x2bc660=Math['max'](0x1,_0xb48195['length']/SOLVE_SAMPLE);for(let _0x2d819b=0x0;_0x2d819b<_0xb48195['length'];_0x2d819b+=_0x2bc660){const _0x2ca97d=_0xb48195[_0x2d819b|0x0];if(!_0x2ca97d||!_0x2ca97d['pts']||_0x2ca97d['pts']['length']<0x2)continue;_0x3ae506['push'](arcLength3D(_0x2ca97d['pts'])*(_0x4f5bd1||0x1));if(_0x2e0c31)_0x1f1ef9['push']((_0x2e0c31['yTop']-_0x2ca97d['pts'][_0x2ca97d['pts']['length']-0x1]['y'])/_0x2e0c31['H']);}if(!_0x3ae506['length'])return;_0x3ae506['sort']((_0x298fa0,_0x43a2d6)=>_0x298fa0-_0x43a2d6),_0x1f1ef9['sort']((_0x2c77ab,_0x4114de)=>_0x2c77ab-_0x4114de);const _0x462131={'n':_0xb48195['length'],'lenCm':+_0x3ae506[_0x3ae506['length']*0.5|0x0]['toFixed'](0x2),'lenP90':+_0x3ae506[Math['min'](_0x3ae506['length']-0x1,_0x3ae506['length']*0.9|0x0)]['toFixed'](0x2),'tipAt':_0x1f1ef9['length']?+_0x1f1ef9[_0x1f1ef9['length']*0.5|0x0]['toFixed'](0x3):null,'cmOk':!!_0x4f5bd1,'at':Date['now']()},_0x95e107=(state['_adjStamp']||(state['_adjStamp']={}))[_0x43a5d3];state['_adjStamp'][_0x43a5d3]=_0x462131;if(_0x95e107&&_0x95e107['n']===_0x462131['n']&&_0x95e107['lenCm']===_0x462131['lenCm']&&_0x95e107['tipAt']===_0x462131['tipAt'])return;console['log']('[화면대조·'+_0x43a5d3+']\x20'+_0x462131['n']+'가닥\x20·\x20호길이\x20중앙\x20'+_0x462131['lenCm']+'cm'+'(p90\x20'+_0x462131['lenP90']+')\x20·\x20끝높이\x20중앙\x20'+(_0x462131['tipAt']==null?'—':_0x462131['tipAt'])+(_0x4f5bd1?'':'\x20\x20⚠\x20cm자\x20없음\x20—\x20페이드가\x20통째로\x20안\x20걸린다(fadeCutLen\x20첫\x20반려)'));}catch(_0x3c7530){}}function adjStampPanelLines(){const _0x342a01=state['_adjStamp']||{},_0x1d02b5=_0x342a01['2D투영'],_0x203ef7=_0x342a01['미니3D'],_0x1b0b77=_0x342a01['3D화면'],_0x1f751e=['[화면대조]\x202D\x20캔버스\x20vs\x20미니3D\x20—\x20<b>같은\x20프레임</b>의\x20같은\x20배열인가'],_0x112c7b=_0x1bbdb1=>_0x1bbdb1?_0x1bbdb1['n']+'가닥\x20·\x20'+_0x1bbdb1['lenCm']+'cm(p90\x20'+_0x1bbdb1['lenP90']+')\x20·\x20끝높이\x20'+(_0x1bbdb1['tipAt']==null?'—':_0x1bbdb1['tipAt']):'(아직\x20안\x20그림)';_0x1f751e['push']('\x20\x202D투영\x20'+_0x112c7b(_0x1d02b5)),_0x1f751e['push']('\x20\x20미니3D\x20'+_0x112c7b(_0x203ef7)+(_0x203ef7?'':'\x20\x20←\x203D\x20미리보기를\x20켜면\x20찍힙니다'));if(_0x1b0b77)_0x1f751e['push']('\x20\x203D화면\x20'+_0x112c7b(_0x1b0b77)+'\x20\x20(참고\x20—\x20다른\x20화면이라\x20시점이\x20다를\x20수\x20있음)');if(_0x1d02b5&&_0x203ef7){const _0x1947d0=Math['abs'](_0x1d02b5['lenCm']-_0x203ef7['lenCm']),_0x5a32e5=_0x1947d0/Math['max'](0.01,Math['max'](_0x1d02b5['lenCm'],_0x203ef7['lenCm']));_0x1f751e['push'](_0x5a32e5<0.05?'\x20\x20→\x20소스는\x20같습니다(차\x20'+_0x1947d0['toFixed'](0x2)+'cm).\x20원인은\x20<b>그리는\x20쪽</b>입니다\x20—\x20아래\x20늘어남을\x20보세요.':'\x20\x20→\x20소스가\x20다릅니다(차\x20'+_0x1947d0['toFixed'](0x2)+'cm).\x20캐시·마네킹·상태\x20시점\x20쪽입니다.');}else _0x1f751e['push']('\x20\x20→\x20조정\x20화면에서\x20<b>3D\x20미리보기를\x20ON</b>으로\x20두면\x20두\x20도장이\x20같이\x20찍힙니다.');const _0x46504f=state['_projStretch']||{},_0x3809af=Object['keys'](_0x46504f);if(_0x3809af['length']){_0x1f751e['push']('\x20\x20[투영\x20늘어남]\x201.00\x20=\x20정직\x20·\x201.15\x20넘으면\x20세로가\x20늘어난\x20것');for(const _0x424810 of _0x3809af){const _0xb180a3=_0x46504f[_0x424810];_0x1f751e['push']('\x20\x20\x20'+_0x424810['padEnd'](0x5)+'\x20'+_0xb180a3['stretch']['toFixed'](0x2)+'배'+'\x20(화면\x20가닥\x20'+_0xb180a3['pxMed']+'px\x20÷\x20두상폭\x20'+_0xb180a3['spanX']+'px,\x20모델비\x20'+_0xb180a3['modelRatio']+')'+(_0xb180a3['stretch']>1.15?'\x20\x20⚠':''));}}if(_0x1d02b5&&!_0x1d02b5['cmOk'])_0x1f751e['push']('\x20\x20⚠\x20cm자가\x20없습니다(modelCmPerUnit\x20null)\x20—\x20페이드가\x20통째로\x20안\x20걸립니다.');_0x1f751e['push']('\x20\x20[2D\x20조정엔진]\x20'+(CUT2D_ENGINE['on']?'<b>켜짐</b>(조정기가\x20두\x20벌)':'꺼짐\x20—\x20조정은\x203D\x20한\x20벌')+'\x20·\x20투영실패\x20폴백\x20'+PROJ_FALLBACK['n']+'회'+(PROJ_FALLBACK['n']?'\x20(마지막\x20'+PROJ_FALLBACK['lastAngle']+')\x20⚠\x20여기선\x20조정이\x20안\x20걸립니다':'\x20—\x20손실\x20없음')),_0x1f751e['push']('\x20\x20[겹\x20정렬]\x20'+(DEPTH_SORT['byRoot']?'뿌리\x20깊이\x20—\x20길이를\x20바꿔도\x20순서가\x20안\x20튑니다':'평균\x20깊이(예전)'));try{const _0x99429f=getFaceProfile();if(!FACE_PROFILE['on'])_0x1f751e['push']('\x20\x20[얼굴선]\x20꺼짐\x20—\x20예전(두상\x20중심\x20z=0\x20·\x20헐\x20반너비)');else{if(!_0x99429f)_0x1f751e['push']('\x20\x20[얼굴선]\x20⚠\x20못\x20만듦\x20—\x20예전(두상\x20중심\x20z=0\x20·\x20헐\x20반너비)로\x20떨어짐');else{let _0x1540a0=0x0;try{_0x1540a0=getHeadEllipsoid()['a'];}catch(_0x2c4cf7){}_0x1f751e['push']('\x20\x20[얼굴선]\x20'+(_0x99429f['src']==='side'?'<b>측면\x20실측</b>':'⚠\x20타원면\x20폴백(측면\x20각도\x20부족)')+'\x20·\x20정중선\x20'+FACE_PROFILE['n']+'점'+'\x20·\x20코높이\x20z='+_0x99429f['zAt'](0.15-0.28)['toFixed'](0x3)+'\x20·\x20눈높이\x20z='+_0x99429f['zAt'](0.15)['toFixed'](0x3)+'\x20·\x20폭\x20'+_0x99429f['halfX']['toFixed'](0x3)+(_0x1540a0>0x0?'(헐\x20'+(_0x1540a0*MQ_FRINGE['lineHalfX'])['toFixed'](0x3)+')':''));}}}catch(_0x1a68ef){}return _0x1f751e['push']('\x20\x20[커트·도달불가]\x20'+(CUT3D['tipUnreachableCut']?'<b>켜짐</b>':'꺼짐(예전)')+'\x20→\x20볼\x20곳:\x20위\x20[화면대조]의\x20<b>p90</b>.\x20길이를\x20내릴\x20때\x20p90이\x20같이\x20내려오면\x20먹은\x20것'),_0x1f751e['push']('\x20\x20[사진\x20한\x20표]\x20'+(VIEW_CULL['photoOverrides']?'켜짐(예전)':'<b>꺼짐</b>')+'\x20→\x20볼\x20곳:\x20아래\x20<b>가림\x20트리밍\x20%</b>.\x20측면에서\x20이\x20%가\x20오르고\x20반대편\x20얼굴이\x20드러나면\x20먹은\x20것'),_0x1f751e['push']('\x20\x20ⓘ\x20뿌리가\x20헤어라인이\x20아니라\x20이마에\x20찍히는지는\x20아래\x20<b>뿌리선\x20어긋남</b>을\x20보세요.'),_0x1f751e;}const ADJUST_ZOOM={'on':!![],'pad':0.28,'max':3.5};function hairBoxOf(_0x40c371){const _0x4e5f53=_0x40c371['w'],_0x530918=_0x40c371['h'],_0x7ee609=_0x40c371['scalpY'],_0xfe584b=_0x40c371['hairEndY'];if(!_0x7ee609||!_0x4e5f53||!_0x530918)return null;let _0x38cd7d=_0x4e5f53,_0x33bc56=-0x1,_0x1d5228=_0x530918,_0xa98b6c=-0x1;for(let _0x3d2a6f=0x0;_0x3d2a6f<_0x4e5f53;_0x3d2a6f++){const _0x2af048=_0x7ee609[_0x3d2a6f];if(!(_0x2af048>=0x0))continue;if(_0x3d2a6f<_0x38cd7d)_0x38cd7d=_0x3d2a6f;if(_0x3d2a6f>_0x33bc56)_0x33bc56=_0x3d2a6f;if(_0x2af048<_0x1d5228)_0x1d5228=_0x2af048;const _0x21af32=_0xfe584b&&_0xfe584b[_0x3d2a6f]>=0x0?_0xfe584b[_0x3d2a6f]:_0x2af048;if(_0x21af32>_0xa98b6c)_0xa98b6c=_0x21af32;}if(_0x33bc56<0x0||_0xa98b6c<0x0)return null;return{'x0':_0x38cd7d/_0x4e5f53,'x1':(_0x33bc56+0x1)/_0x4e5f53,'y0':_0x1d5228/_0x530918,'y1':(_0xa98b6c+0x1)/_0x530918};}const ADJUST_VIEW={'zoom':0x1,'panX':0x0,'panY':0x0,'min':0.15,'max':0xa};function adjustViewReset(){if(ADJUST3D['active']()&&typeof model3dViewReset==='function'){model3dViewReset();try{frameCameraToHead();}catch(_0x39ca56){}return;}ADJUST_VIEW['zoom']=0x1,ADJUST_VIEW['panX']=0x0,ADJUST_VIEW['panY']=0x0,syncAdjustZoomUI(),renderAdjustFrame();}function adjustViewZoomAt(_0x39b7f2,_0x1ceb9f,_0x397b78,_0x3bb786,_0x397752){const _0x585b72=ADJUST_VIEW,_0x514738=_0x585b72['zoom'],_0xc25952=Math['max'](_0x585b72['min'],Math['min'](_0x585b72['max'],_0x39b7f2));if(Math['abs'](_0xc25952-_0x514738)<0.0001)return;const _0x3865cb=_0x3bb786/0x2,_0x4f98c9=_0x397752/0x2,_0x2b63f8=_0xc25952/_0x514738;_0x1ceb9f==null&&(_0x1ceb9f=_0x3865cb,_0x397b78=_0x4f98c9),_0x585b72['panX']=_0x1ceb9f-_0x3865cb-(_0x1ceb9f-_0x3865cb-_0x585b72['panX'])*_0x2b63f8,_0x585b72['panY']=_0x397b78-_0x4f98c9-(_0x397b78-_0x4f98c9-_0x585b72['panY'])*_0x2b63f8,_0x585b72['zoom']=_0xc25952,syncAdjustZoomUI();}function applyAdjustView(_0x5d0814,_0x448f8e,_0x189c7e){const _0x160a24=ADJUST_VIEW;if(_0x160a24['zoom']===0x1&&!_0x160a24['panX']&&!_0x160a24['panY'])return _0x5d0814;const _0x132415=_0x448f8e/0x2,_0x17c0ab=_0x189c7e/0x2,_0x29e571=_0x160a24['zoom'];return{..._0x5d0814,'dw':_0x5d0814['dw']*_0x29e571,'dh':_0x5d0814['dh']*_0x29e571,'dx':_0x132415+(_0x5d0814['dx']-_0x132415)*_0x29e571+_0x160a24['panX'],'dy':_0x17c0ab+(_0x5d0814['dy']-_0x17c0ab)*_0x29e571+_0x160a24['panY'],'_userZoom':_0x29e571};}function zoomFitToHair(_0x4364b6,_0x36e876,_0x1f438c,_0x441bdd){if(!ADJUST_ZOOM['on'])return applyAdjustView(_0x4364b6,_0x1f438c,_0x441bdd);const _0x3e94b3=hairBoxOf(_0x36e876);if(!_0x3e94b3)return applyAdjustView(_0x4364b6,_0x1f438c,_0x441bdd);const _0x2b416c=(_0x3e94b3['x1']-_0x3e94b3['x0'])*(0x1+ADJUST_ZOOM['pad']),_0x5beb9a=(_0x3e94b3['y1']-_0x3e94b3['y0'])*(0x1+ADJUST_ZOOM['pad']);if(!(_0x2b416c>0x0)||!(_0x5beb9a>0x0))return applyAdjustView(_0x4364b6,_0x1f438c,_0x441bdd);const _0x573294=Math['min'](_0x1f438c/(_0x2b416c*_0x4364b6['dw']),_0x441bdd/(_0x5beb9a*_0x4364b6['dh']),ADJUST_ZOOM['max']);if(!(_0x573294>1.02))return applyAdjustView(_0x4364b6,_0x1f438c,_0x441bdd);const _0x4c4dc2=(_0x3e94b3['x0']+_0x3e94b3['x1'])/0x2,_0xddb537=(_0x3e94b3['y0']+_0x3e94b3['y1'])/0x2;return applyAdjustView({'dw':_0x4364b6['dw']*_0x573294,'dh':_0x4364b6['dh']*_0x573294,'dx':_0x1f438c/0x2-_0x4c4dc2*_0x4364b6['dw']*_0x573294,'dy':_0x441bdd/0x2-_0xddb537*_0x4364b6['dh']*_0x573294,'_zoom':_0x573294},_0x1f438c,_0x441bdd);}function bindAdjustViewGestures(){const _0x3b68df=document['getElementById']('adjustCanvas');if(!_0x3b68df||_0x3b68df['_adjBound'])return;_0x3b68df['_adjBound']=!![];const _0x42d779=_0x2b994d=>{const _0xd5f63a=_0x3b68df['getBoundingClientRect']();return{'x':(_0x2b994d['clientX']-_0xd5f63a['left'])*(_0x3b68df['width']/(_0xd5f63a['width']||0x1)),'y':(_0x2b994d['clientY']-_0xd5f63a['top'])*(_0x3b68df['height']/(_0xd5f63a['height']||0x1)),'sx':_0x3b68df['width']/(_0xd5f63a['width']||0x1),'sy':_0x3b68df['height']/(_0xd5f63a['height']||0x1)};};_0x3b68df['addEventListener']('wheel',_0x5b2a5d=>{_0x5b2a5d['preventDefault']();const _0xb02a9=_0x42d779(_0x5b2a5d);adjustViewZoomAt(ADJUST_VIEW['zoom']*Math['exp'](-_0x5b2a5d['deltaY']*0.0016),_0xb02a9['x'],_0xb02a9['y'],_0x3b68df['width'],_0x3b68df['height']),renderAdjustFrame();},{'passive':![]});let _0x3e71e2=null,_0x28fb34=null;const _0x403424=new Map();_0x3b68df['addEventListener']('pointerdown',_0x606155=>{_0x3b68df['setPointerCapture'](_0x606155['pointerId']),_0x403424['set'](_0x606155['pointerId'],_0x606155);if(_0x403424['size']===0x1){const _0xcec6a3=_0x42d779(_0x606155);_0x3e71e2={'x':_0xcec6a3['x'],'y':_0xcec6a3['y']};}else _0x403424['size']===0x2&&(_0x3e71e2=null,_0x28fb34=pinchStateOf(_0x403424,_0x42d779));}),_0x3b68df['addEventListener']('pointermove',_0x4530c4=>{if(!_0x403424['has'](_0x4530c4['pointerId']))return;_0x403424['set'](_0x4530c4['pointerId'],_0x4530c4);if(_0x403424['size']===0x2&&_0x28fb34){const _0x4f3ee0=pinchStateOf(_0x403424,_0x42d779);_0x4f3ee0['d']>0x1&&_0x28fb34['d']>0x1&&(adjustViewZoomAt(ADJUST_VIEW['zoom']*(_0x4f3ee0['d']/_0x28fb34['d']),_0x4f3ee0['cx'],_0x4f3ee0['cy'],_0x3b68df['width'],_0x3b68df['height']),ADJUST_VIEW['panX']+=_0x4f3ee0['cx']-_0x28fb34['cx'],ADJUST_VIEW['panY']+=_0x4f3ee0['cy']-_0x28fb34['cy'],renderAdjustFrame());_0x28fb34=_0x4f3ee0;return;}if(!_0x3e71e2)return;const _0x2430f6=_0x42d779(_0x4530c4);ADJUST_VIEW['panX']+=_0x2430f6['x']-_0x3e71e2['x'],ADJUST_VIEW['panY']+=_0x2430f6['y']-_0x3e71e2['y'],_0x3e71e2={'x':_0x2430f6['x'],'y':_0x2430f6['y']},renderAdjustFrame();});const _0x27d748=_0x461d3f=>{_0x403424['delete'](_0x461d3f['pointerId']);if(_0x403424['size']<0x2)_0x28fb34=null;!_0x403424['size']&&(_0x3e71e2=null);};_0x3b68df['addEventListener']('pointerup',_0x27d748),_0x3b68df['addEventListener']('pointercancel',_0x27d748),_0x3b68df['addEventListener']('dblclick',_0x4131d9=>{_0x4131d9['preventDefault'](),adjustViewReset();});}function twoPtDist(_0x536cc5){const [_0x3d97c7,_0x332eb5]=[..._0x536cc5['values']()];return Math['hypot'](_0x3d97c7['clientX']-_0x332eb5['clientX'],_0x3d97c7['clientY']-_0x332eb5['clientY']);}function pinchStateOf(_0x407f67,_0x52a98a){const [_0x3d47b3,_0x1cadc2]=[..._0x407f67['values']()],_0x13e533=_0x52a98a(_0x3d47b3),_0x2ef766=_0x52a98a(_0x1cadc2);return{'d':Math['hypot'](_0x13e533['x']-_0x2ef766['x'],_0x13e533['y']-_0x2ef766['y']),'cx':(_0x13e533['x']+_0x2ef766['x'])/0x2,'cy':(_0x13e533['y']+_0x2ef766['y'])/0x2};}function syncAdjustZoomUI(){const _0x14cc01=document['getElementById']('adjustZoomPct');if(_0x14cc01)_0x14cc01['textContent']=Math['round'](ADJUST_VIEW['zoom']*0x64)+'%';}function adjustViewStep(_0x51a5c7){if(ADJUST3D['active']()&&typeof model3dZoomStep==='function')return model3dZoomStep(_0x51a5c7);const _0x5078fd=document['getElementById']('adjustCanvas');adjustViewZoomAt(ADJUST_VIEW['zoom']*_0x51a5c7,null,null,_0x5078fd?_0x5078fd['width']:INPUT_RES['drawRes'],_0x5078fd?_0x5078fd['height']:Math['round'](INPUT_RES['drawRes']*0x4/0x3)),renderAdjustFrame();}const INPUT_RES={'photoMax':0x320,'maxDim':0x320,'drawRes':0x320},DRAW_RES=INPUT_RES['drawRes'];function capShotCanvas(_0x19a9fb){const _0x492017=INPUT_RES['photoMax'];if(!_0x19a9fb||!_0x19a9fb['width']||!_0x19a9fb['height'])return _0x19a9fb;const _0x2d9d4e=Math['max'](_0x19a9fb['width'],_0x19a9fb['height']);if(!(_0x492017>0x0)||_0x2d9d4e<=_0x492017)return _0x19a9fb;const _0x2e064e=_0x492017/_0x2d9d4e,_0x4a14dc=document['createElement']('canvas');_0x4a14dc['width']=Math['max'](0x1,Math['round'](_0x19a9fb['width']*_0x2e064e)),_0x4a14dc['height']=Math['max'](0x1,Math['round'](_0x19a9fb['height']*_0x2e064e));const _0x1556c6=_0x4a14dc['getContext']('2d');_0x1556c6['imageSmoothingEnabled']=!![];try{_0x1556c6['imageSmoothingQuality']='high';}catch(_0x4275d7){}return _0x1556c6['drawImage'](_0x19a9fb,0x0,0x0,_0x4a14dc['width'],_0x4a14dc['height']),_0x4a14dc;}function capShotDataURL(_0x3a83ba){return new Promise(_0x23d417=>{if(!_0x3a83ba||!(INPUT_RES['photoMax']>0x0))return _0x23d417(_0x3a83ba);const _0x4c53e6=new Image();_0x4c53e6['onload']=()=>{try{if(Math['max'](_0x4c53e6['naturalWidth'],_0x4c53e6['naturalHeight'])<=INPUT_RES['photoMax'])return _0x23d417(_0x3a83ba);const _0x42f1d8=document['createElement']('canvas');_0x42f1d8['width']=_0x4c53e6['naturalWidth'],_0x42f1d8['height']=_0x4c53e6['naturalHeight'],_0x42f1d8['getContext']('2d')['drawImage'](_0x4c53e6,0x0,0x0);const _0x5cc5a9=capShotCanvas(_0x42f1d8);_0x42f1d8['width']=0x0,_0x42f1d8['height']=0x0,_0x23d417(_0x5cc5a9['toDataURL']('image/jpeg',0.94));}catch(_0x429e91){console['warn']('업로드\x20사진\x20축소\x20실패(원본\x20사용):',_0x429e91),_0x23d417(_0x3a83ba);}},_0x4c53e6['onerror']=()=>_0x23d417(_0x3a83ba),_0x4c53e6['src']=_0x3a83ba;});}function syncCanvasSize(_0x4ad2e1){const _0xfffa2f=_0x4ad2e1['getBoundingClientRect']();if(_0xfffa2f['width']>0x0&&_0xfffa2f['height']>0x0){const _0x1d1eda=DRAW_RES,_0x6dcf75=Math['round'](_0xfffa2f['height']*(DRAW_RES/_0xfffa2f['width']));if(MOBILE_PERF['sizeSkipSame']&&_0x4ad2e1['width']===_0x1d1eda&&_0x4ad2e1['height']===_0x6dcf75){try{const _0x38a09c=_0x4ad2e1['getContext']('2d');_0x38a09c['setTransform'](0x1,0x0,0x0,0x1,0x0,0x0),_0x38a09c['globalAlpha']=0x1,_0x38a09c['globalCompositeOperation']='source-over';try{_0x38a09c['filter']='none';}catch(_0x1d6423){}_0x38a09c['clearRect'](0x0,0x0,_0x1d1eda,_0x6dcf75);}catch(_0x14bc78){_0x4ad2e1['width']=_0x1d1eda,_0x4ad2e1['height']=_0x6dcf75;}return;}_0x4ad2e1['width']=_0x1d1eda,_0x4ad2e1['height']=_0x6dcf75;}}function syncMaskDebugBtn(){const _0x14bc7d=document['getElementById']('maskDebugToggle');_0x14bc7d&&(_0x14bc7d['classList']['toggle']('on',state['debugShowMask']),_0x14bc7d['textContent']=state['debugShowMask']?'마스크\x20보기':'가닥\x20보기');}function setDebugView(_0x5f3872){state['debugShowMask']=_0x5f3872==='mask',state['debugShowRaw']=_0x5f3872==='raw',state['debugShowField']=_0x5f3872==='field',syncMaskDebugBtn();const _0x4b4d61=document['getElementById']('rawDebugToggle');if(_0x4b4d61)_0x4b4d61['classList']['toggle']('on',state['debugShowRaw']);const _0x35a016=document['getElementById']('fieldDebugToggle');if(_0x35a016)_0x35a016['classList']['toggle']('on',state['debugShowField']);}function toggleMaskDebug(){setDebugView(state['debugShowMask']?null:'mask'),renderAdjustFrame();}function toggleRawDebug(){setDebugView(state['debugShowRaw']?null:'raw');const _0x4625f3=document['getElementById']('rawDebugToggle');if(_0x4625f3)_0x4625f3['textContent']=state['debugShowRaw']?'스타일\x20보기':'원본\x20결\x20보기';const _0x191a61=document['getElementById']('adjustStyleTag');_0x191a61&&(_0x191a61['textContent']=state['debugShowRaw']?'원본\x20결\x20(스타일\x20미적용)':state['selectedStyle']?state['selectedStyle']['name']:'스타일\x20미선택'),renderAdjustFrame();}function toggleFieldDebug(){setDebugView(state['debugShowField']?null:'field'),renderAdjustFrame();}function toggleDiagInfoBase(){const _0x5cd081=document['getElementById']('diagInfoBox');if(!_0x5cd081)return;const _0x2e955a=_0x5cd081['style']['display']==='none';_0x5cd081['style']['display']=_0x2e955a?'block':'none';if(!_0x2e955a)return;const _0x4ed3b1=state['currentViewAngle'],_0x157e7d=state['landmarks']&&state['landmarks'][_0x4ed3b1];typeof faceLandmarkerReady!=='undefined'&&faceLandmarkerReady&&_0x157e7d&&refineSectionBoundaries(_0x4ed3b1);let _0x110b6b=[];_0x110b6b['push'](perfPanelLines()['join']('\x0a')),_0x110b6b['push'](''),_0x110b6b['push'](piecePanelLines()['join']('\x0a')),_0x110b6b['push'](''),_0x110b6b['push'](adjStampPanelLines()['join']('\x0a')),_0x110b6b['push'](''),_0x110b6b['push'](specPanelLines()['join']('\x0a')),_0x110b6b['push'](''),_0x110b6b['push'](posePanelLines()['join']('\x0a')),_0x110b6b['push'](''),_0x110b6b['push']('angle:\x20'+_0x4ed3b1),_0x110b6b['push']('faceLandmarkerReady:\x20'+(typeof faceLandmarkerReady!=='undefined'?faceLandmarkerReady:'(변수없음)')),_0x110b6b['push']('landmarks['+_0x4ed3b1+']\x20존재:\x20'+!!_0x157e7d);_0x157e7d&&_0x110b6b['push']('\x20\x20earY='+_0x157e7d['earY']+'\x20foreheadY='+_0x157e7d['foreheadY']+'\x20chinY='+_0x157e7d['chinY']);_0x110b6b['push'](''),_0x110b6b['push']('SECTIONS\x20현재\x20경계(angle='+_0x4ed3b1+'\x20기준):'),SECTION_ORDER['forEach'](_0x579718=>{const _0x2c4480=SECTIONS[_0x579718];_0x110b6b['push']('\x20\x20'+_0x579718+':\x20y['+_0x2c4480['yRange']['map'](_0x2d3b88=>_0x2d3b88['toFixed'](0x3))['join'](',')+']\x20x['+_0x2c4480['xRange']['map'](_0x52c9b5=>_0x52c9b5['toFixed'](0x3))['join'](',')+']');}),_0x110b6b['push'](''),_0x110b6b['push']('resolveSectionId\x20테스트:'),_0x110b6b['push']('\x20\x20이마중앙(0.50,0.30)\x20->\x20'+resolveSectionId(_0x4ed3b1,0.5,0.3)),_0x110b6b['push']('\x20\x20귀옆(0.10,0.45)\x20->\x20'+resolveSectionId(_0x4ed3b1,0.1,0.45)),_0x110b6b['push']('\x20\x20정수리(0.50,0.10)\x20->\x20'+resolveSectionId(_0x4ed3b1,0.5,0.1)),_0x110b6b['push']('\x20\x20목선(0.50,0.90)\x20->\x20'+resolveSectionId(_0x4ed3b1,0.5,0.9));const _0x414333=window['_lastDisc']&&window['_lastDisc'][_0x4ed3b1];_0x110b6b['push'](''),_0x110b6b['push']('겹\x20끝(결불연속)\x20종결:\x20'+(_0x414333?_0x414333['cut']+'/'+_0x414333['n']+'개\x20('+_0x414333['pct']+'%)'+(_0x414333['pct']<0x5?'\x20\x20←\x20끝점\x20거의\x20못\x20잡음':''):'(아직\x20없음)'));const _0x41eb20=state['hairMasks']&&state['hairMasks'][_0x4ed3b1];if(_0x41eb20&&_0x41eb20['orientation']){let _0x529e4c=0x0,_0x3d8c75=0x0,_0x1fdd8d=0x0,_0x62a220=0x0;for(const _0x7ffae1 of _0x41eb20['orientation']){if(!_0x7ffae1)continue;for(const _0x2850be of _0x7ffae1){_0x529e4c++,_0x3d8c75+=_0x2850be['coherence'];if(_0x2850be['coherence']>0.3)_0x1fdd8d++;if(_0x2850be['coherence']<0.1)_0x62a220++;}}_0x110b6b['push']('결\x20신뢰도:\x20표본\x20'+_0x529e4c+'개,\x20평균\x20'+(_0x529e4c?(_0x3d8c75/_0x529e4c)['toFixed'](0x3):'-')+'\x20/\x200.3초과\x20'+(_0x529e4c?Math['round'](_0x1fdd8d/_0x529e4c*0x64):0x0)+'%\x20/\x200.1미만\x20'+(_0x529e4c?Math['round'](_0x62a220/_0x529e4c*0x64):0x0)+'%');}else _0x110b6b['push']('결\x20신뢰도:\x20결필드\x20없음');const _0xd79dce=window['_lastStrandDiag']&&window['_lastStrandDiag'][_0x4ed3b1];if(_0xd79dce){_0x110b6b['push'](''),_0x110b6b['push']('가닥\x20렌더(원본\x20결\x20보기와\x20동일\x20규칙):'),_0x110b6b['push']('\x20\x20화면상\x20머리폭\x20'+_0xd79dce['headCss']+'px\x20(표시배율\x201/'+_0xd79dce['unit']+')'),(_0xd79dce['roles']||[])['forEach'](_0x1b6506=>{_0x110b6b['push']('\x20\x20'+_0x1b6506['id']+'\x20굵기\x20'+_0x1b6506['w']+'px(화면\x20'+_0x1b6506['wCss']+')\x20·\x20비중\x20'+_0x1b6506['n']+'개');}),_0x110b6b['push']('\x20\x20가닥\x20'+_0xd79dce['drawn']+'개\x20그림\x20/\x20목표\x20'+_0xd79dce['target']+'개\x20(원본\x20결\x20보기\x20'+_0xd79dce['rawTotal']+'개)'),_0x110b6b['push']('\x20\x20모델\x20'+_0xd79dce['total']+'개\x20중\x20솎기\x20'+_0xd79dce['stride']);if(_0xd79dce['rootDev']){const _0x188cb6=_0xd79dce['rootDev'];_0x110b6b['push']('\x20\x20뿌리선\x20어긋남\x20중앙값\x20'+_0x188cb6['med']['toFixed'](0x0)+'px'+'\x20(10~90%\x20'+_0x188cb6['p10']['toFixed'](0x0)+'~'+_0x188cb6['p90']['toFixed'](0x0)+',\x20마스크\x20높이\x20'+_0x188cb6['h']+')'),_0x110b6b['push']('\x20\x20원본\x20두피선보다\x20위(바깥)에\x20찍힌\x20뿌리\x20'+_0x188cb6['above']+'/'+_0x188cb6['n']+'개');if(_0x188cb6['med']<-0x3)_0x110b6b['push']('\x20\x20←\x20머리가\x20원본보다\x20위에서\x20시작하고\x20있음');}}_0x5cd081['innerHTML']=_0x110b6b['join']('\x0a')['replace'](/&/g,'&amp;')['replace'](/</g,'&lt;')['replace'](/>/g,'&gt;')['replace'](/&lt;b&gt;/g,'<b>')['replace'](/&lt;\/b&gt;/g,'</b>');}function toggleDiagInfo(){return DIAG_TOOLS['toggle'](this,arguments);}var DIAG_TOOLS=(function(){'use strict';var _0x1ae138=window,_0x3e0930='[진단\x20도구]',_0x41688d={'on':!![],'camOff':!![]},_0x496e52='gyeol_diag_last';function _0x8b404c(){try{return performance['now']();}catch(_0x2fc37f){return Date['now']();}}function _0x475656(){try{return currentScreen;}catch(_0x79bffc){return'';}}function _0x2165c9(){try{var _0x4d7e02=performance['memory'];return _0x4d7e02?_0x4d7e02['usedJSHeapSize']/0x100000:null;}catch(_0x415a95){return null;}}function _0x86fe4e(_0x7e131a){return _0x7e131a==null?'—':Math['round'](_0x7e131a);}function _0x12a038(){var _0x100df=new Date();function _0x20cd48(_0x46352f){return(_0x46352f<0xa?'0':'')+_0x46352f;}return _0x20cd48(_0x100df['getHours']())+':'+_0x20cd48(_0x100df['getMinutes']())+':'+_0x20cd48(_0x100df['getSeconds']());}function _0xbe4c38(_0x2c3983){var _0x2e1a7b=_0x1ae138['requestAnimationFrame']||function(_0x55e8f8){return setTimeout(_0x55e8f8,0x10);};_0x2e1a7b(function(){setTimeout(_0x2c3983,0x0);});}var _0x1a8b99=_0x41688d['cam']={'stops':0x0,'restarts':0x0};function _0x31fb11(){try{if(typeof cameraStream==='undefined'||!cameraStream)return;cameraStream['getTracks']()['forEach'](function(_0x501791){try{_0x501791['stop']();}catch(_0x44c028){}}),cameraStream=null;try{video['srcObject']=null;}catch(_0xbfef1a){}_0x1a8b99['stops']++,console['log'](_0x3e0930+'\x20카메라\x20끔\x20(촬영\x20화면\x20밖)');}catch(_0x2d93f9){console['warn'](_0x3e0930+'\x20카메라\x20끄기\x20실패',_0x2d93f9);}}function _0x4ccd34(){try{if(typeof cameraStream==='undefined'||cameraStream||typeof initCamera!=='function')return;if(!_0x1a8b99['stops'])return;_0x1a8b99['restarts']++;var _0x4ebaf6=initCamera(),_0xcdf604=function(){if(_0x475656()!=='capture')return _0x31fb11();try{if(typeof updateAngleUI==='function')updateAngleUI();}catch(_0x266737){}};if(_0x4ebaf6&&typeof _0x4ebaf6['then']==='function')_0x4ebaf6['then'](_0xcdf604,_0xcdf604);else _0xcdf604();}catch(_0x2327b1){console['warn'](_0x3e0930+'\x20카메라\x20다시\x20켜기\x20실패',_0x2327b1);}}_0x41688d['afterActivate']=function(_0x3c78b6){if(_0x41688d['camOff']){if(_0x3c78b6==='capture')_0x4ccd34();else _0x31fb11();}};function _0x1df563(){var _0x1d6c8b=_0x1ae138['STYLE_FAST'],_0x2eb572=_0x1d6c8b?_0x1d6c8b['pending']:null;if(_0x1d6c8b)_0x1d6c8b['pending']=null;try{return typeof _0x1ae138['perfPanelLines']==='function'&&_0x1ae138['perfPanelLines']()||[];}catch(_0x26be6a){return['(성능\x20줄\x20실패:\x20'+(_0x26be6a&&_0x26be6a['message'])+')'];}finally{if(_0x1d6c8b)_0x1d6c8b['pending']=_0x2eb572;}}function _0xaeb52a(){var _0x140224=_0x1ae138['GYEOL_PERF'],_0x1f1bca=[],_0x3db556;if(!_0x140224||!_0x140224['t'])return[];for(_0x3db556 in _0x140224['t'])if(_0x140224['t'][_0x3db556]['n'])_0x1f1bca['push']([_0x3db556,_0x140224['t'][_0x3db556]['ms'],_0x140224['t'][_0x3db556]['n']]);return _0x1f1bca['sort'](function(_0x190f3f,_0x388ae0){return _0x388ae0[0x1]-_0x190f3f[0x1];}),_0x1f1bca['slice'](0x0,0xc)['map'](function(_0x2690a2){return'\x20\x20'+_0x2690a2[0x0]+'\x20'+Math['round'](_0x2690a2[0x1])+'ms\x20/\x20'+_0x2690a2[0x2]+'회';});}var _0x1aa2e8=_0x41688d['log3D']=[];function _0x1989f0(){if(!_0x1aa2e8['length'])return['(아직\x203D\x20화면에\x20들어간\x20적\x20없음)'];var _0xe953ca=[];_0x1aa2e8['forEach'](function(_0x151b9e,_0x388076){_0xe953ca['push']('#'+(_0x388076+0x1)+'\x20'+_0x151b9e['at']+'\x20·\x20JS힙\x20진입\x20전\x20'+_0x86fe4e(_0x151b9e['h0'])+'\x20→\x20최고\x20'+_0x86fe4e(_0x151b9e['peak'])+'\x20→\x20끝\x20'+_0x86fe4e(_0x151b9e['h1'])+'MB\x20·\x20'+(_0x151b9e['ms']==null?'아직\x20진행\x20중':'걸린\x20시간\x20'+Math['round'](_0x151b9e['ms'])+'ms')+(_0x151b9e['hair']?'\x20·\x20'+_0x151b9e['hair']:''));});var _0x3f85c6=_0x1aa2e8[_0x1aa2e8['length']-0x1];return _0x3f85c6['lines']&&(_0xe953ca['push']('—\x20마지막\x20진입\x20직후의\x20성능\x20줄\x20—'),_0xe953ca=_0xe953ca['concat'](_0x3f85c6['lines'])),_0xe953ca;}function _0x5f91aa(){var _0x3aa584=navigator,_0x94af0c=_0x1ae138['screen']||{};return['결\x20진단\x20·\x20'+new Date()['toISOString']()['slice'](0x0,0xa)+'\x20'+_0x12a038()+'\x20·\x20화면\x20'+_0x475656(),_0x3aa584['userAgent']||'','화면\x20'+_0x1ae138['innerWidth']+'×'+_0x1ae138['innerHeight']+'\x20@'+(_0x1ae138['devicePixelRatio']||0x1)+'\x20·\x20기기\x20메모리\x20'+(_0x3aa584['deviceMemory']||'?')+'GB\x20·\x20코어\x20'+(_0x3aa584['hardwareConcurrency']||'?')+'\x20·\x20카메라\x20끔\x20'+_0x1a8b99['stops']+'회/다시\x20켬\x20'+_0x1a8b99['restarts']+'회'];}function _0x15072c(_0xfc550){var _0x3d9cfb=_0x5f91aa();_0x3d9cfb['push']('',_0xfc550||_0x1df563()['join']('\x0a')),_0x3d9cfb['push']('','──\x203D\x20진입\x20기록\x20──'),_0x3d9cfb=_0x3d9cfb['concat'](_0x1989f0());var _0x12254b=_0xaeb52a();_0x12254b['length']&&(_0x3d9cfb['push']('','──\x20함수별\x20누적(포함\x20시간)\x20──'),_0x3d9cfb=_0x3d9cfb['concat'](_0x12254b));try{if(_0x1ae138['MOBILE_DIET']&&_0x1ae138['MOBILE_DIET']['status'])_0x3d9cfb['push']('','──\x20MOBILE_DIET.status\x20──',JSON['stringify'](_0x1ae138['MOBILE_DIET']['status']()));}catch(_0x453585){}var _0x2a7d93=_0x3d9cfb['join']('\x0a')['replace'](/<\/?b>/g,'');try{localStorage['setItem'](_0x496e52,_0x2a7d93['slice'](0x0,0xea60));}catch(_0x3477e5){}return _0x2a7d93;}_0x41688d['text']=function(){return _0x15072c(null);},_0x41688d['last']=function(){try{return localStorage['getItem'](_0x496e52);}catch(_0x191e50){return null;}};function _0x8a6fb1(_0x2fe04e,_0x14bda2){var _0x2d7c51=_0x14bda2?_0x14bda2['textContent']:'';function _0x5a701a(_0x1eae27){if(!_0x14bda2)return;_0x14bda2['textContent']=_0x1eae27,setTimeout(function(){_0x14bda2['textContent']=_0x2d7c51;},0x640);}function _0xadd8c5(){try{var _0x37714d=document['createElement']('textarea');_0x37714d['value']=_0x2fe04e,_0x37714d['setAttribute']('readonly',''),_0x37714d['style']['cssText']='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;',document['body']['appendChild'](_0x37714d),_0x37714d['select'](),_0x37714d['setSelectionRange'](0x0,_0x2fe04e['length']);var _0x3a2769=document['execCommand']('copy');document['body']['removeChild'](_0x37714d),_0x5a701a(_0x3a2769?'복사됨\x20✓':'복사\x20실패');}catch(_0x2b5ff5){_0x5a701a('복사\x20실패');}}try{if(navigator['clipboard']&&navigator['clipboard']['writeText']){navigator['clipboard']['writeText'](_0x2fe04e)['then'](function(){_0x5a701a('복사됨\x20✓');},_0xadd8c5);return;}}catch(_0x1026b7){}_0xadd8c5();}function _0x52cea7(_0xbd2a2a,_0x3c6ed1){var _0x41153a=document['createElement']('button');return _0x41153a['type']='button',_0x41153a['textContent']=_0xbd2a2a,_0x41153a['style']['cssText']='min-height:34px;min-width:64px;padding:6px\x2012px;border-radius:8px;border:1px\x20solid\x20#0f0;background:#062a06;color:#0f0;font:600\x2012px\x20monospace;touch-action:manipulation;',_0x41153a['addEventListener']('click',function(_0x54d891){_0x54d891['stopPropagation'](),_0x3c6ed1(_0x41153a);}),_0x41153a;}function _0x3b2e66(_0x42f111,_0x17b284,_0x19b086){var _0x14080e=document['createElement']('div');_0x14080e['style']['cssText']='position:sticky;top:-8px;display:flex;gap:8px;margin:-8px\x20-8px\x206px;padding:6px\x208px;background:rgba(0,0,0,0.95);z-index:1;',_0x14080e['appendChild'](_0x52cea7('복사',function(_0x26fd9b){_0x8a6fb1(_0x17b284(),_0x26fd9b);}));if(_0x19b086)_0x14080e['appendChild'](_0x52cea7('닫기',_0x19b086));_0x42f111['insertBefore'](_0x14080e,_0x42f111['firstChild']);}var _0xa7aa0=document['getElementById']('diagInfoBox'),_0x3979f1=document['getElementById']('diagInfoToggle'),_0x25a5f2=![];_0x3979f1&&(_0x3979f1['style']['minHeight']='40px',_0x3979f1['style']['minWidth']='88px',_0x3979f1['style']['padding']='10px\x2014px',_0x3979f1['style']['fontSize']='12px',_0x3979f1['style']['touchAction']='manipulation',_0x3979f1['style']['zIndex']='51');if(_0xa7aa0)_0xa7aa0['style']['bottom']='56px';{_0x41688d['toggle']=function(_0x4fa4bb,_0x3c8889){if(!_0x41688d['on']||!_0xa7aa0)return toggleDiagInfoBase['apply'](_0x4fa4bb,_0x3c8889);if(_0x25a5f2)return;if(_0xa7aa0['style']['display']!=='none')return toggleDiagInfoBase['apply'](_0x4fa4bb,_0x3c8889);_0x25a5f2=!![],_0xa7aa0['style']['display']='block',_0xa7aa0['textContent']='진단\x20계산\x20중…\x20(스타일을\x20고른\x20뒤\x20처음\x20열\x20때는\x20몇\x20초\x20걸립니다)';var _0x29997a=_0x8b404c();_0xbe4c38(function(){try{_0xa7aa0['style']['display']='none',toggleDiagInfoBase();var _0x35b27f=_0xa7aa0['textContent'],_0x5c19e6=Math['round'](_0x8b404c()-_0x29997a);_0x35b27f='[진단\x20패널\x20여는\x20데\x20'+_0x5c19e6+'ms]\x0a'+_0x35b27f,_0x41688d['lastPanel']=_0x35b27f,_0x15072c(_0x35b27f),_0x3b2e66(_0xa7aa0,function(){return _0x15072c(_0x41688d['lastPanel']);},null);}catch(_0x2d9eb6){_0xa7aa0['style']['display']='block',_0xa7aa0['textContent']='진단\x20실패:\x20'+(_0x2d9eb6&&_0x2d9eb6['message']),console['warn'](_0x3e0930+'\x20진단\x20패널\x20실패',_0x2d9eb6);}finally{setTimeout(function(){_0x25a5f2=![];},0x190);}});};}{_0x41688d['trackSetup']=function(_0x24a2db){if(!_0x41688d['on'])return _0x24a2db();var _0x3099cf={'at':_0x12a038(),'h0':_0x2165c9(),'peak':_0x2165c9(),'h1':null,'ms':null,'lines':null,'hair':''};_0x1aa2e8['push'](_0x3099cf);while(_0x1aa2e8['length']>0x4)_0x1aa2e8['shift']();var _0x5e2b04=_0x8b404c(),_0x1b4b9e=0x0,_0x57c963=setInterval(function(){var _0x391cc2=_0x2165c9();if(_0x391cc2!=null&&(_0x3099cf['peak']==null||_0x391cc2>_0x3099cf['peak']))_0x3099cf['peak']=_0x391cc2;if(++_0x1b4b9e>0xf0)clearInterval(_0x57c963);},0xfa),_0x390ce1=function(){_0x3099cf['ms']=_0x8b404c()-_0x5e2b04,setTimeout(function(){clearInterval(_0x57c963),_0x3099cf['h1']=_0x2165c9();if(_0x3099cf['h1']!=null&&_0x3099cf['h1']>_0x3099cf['peak'])_0x3099cf['peak']=_0x3099cf['h1'];try{var _0x2bc9b9=_0x1ae138['MOBILE_DIET']&&_0x1ae138['MOBILE_DIET']['status']&&_0x1ae138['MOBILE_DIET']['status']()['pre3D'];if(_0x2bc9b9)_0x3099cf['hair']='헤어:\x20받아\x20씀\x20'+_0x2bc9b9['hit']+'\x20/\x20이어서\x20'+_0x2bc9b9['resumed']+'\x20/\x20진입\x20때\x20만듦\x20'+_0x2bc9b9['cold']+'\x20/\x20원래\x20방식\x20'+_0x2bc9b9['fallback'];}catch(_0x7c9581){}if(_0x475656()==='model3d')_0x3099cf['lines']=_0x1df563();_0x15072c(null);},0x9c4);},_0x2ac74a;try{_0x2ac74a=_0x24a2db();}catch(_0x1bdbd8){_0x390ce1();throw _0x1bdbd8;}if(_0x2ac74a&&typeof _0x2ac74a['then']==='function')_0x2ac74a['then'](_0x390ce1,_0x390ce1);else _0x390ce1();return _0x2ac74a;};}return console['log'](_0x3e0930+'\x20설치\x20—\x20촬영\x20화면\x20밖\x20카메라\x20끔\x20·\x20진단\x20버튼\x20키움/먼저\x20그림\x20·\x20[복사]\x20·\x203D\x20진입\x20기록.\x20'+'글자\x20꺼내기\x20DIAG_TOOLS.text()\x20·\x20마지막\x20기록\x20DIAG_TOOLS.last()\x20·\x20끄기\x20DIAG_TOOLS.on=false\x20/\x20.camOff=false'),_0x41688d;}());function drawOrientationFieldDebug(_0x12cdb3,_0x24b928,_0x22a42f){const _0xef5a42=_0x22a42f['orientation'];if(!_0xef5a42)return;const _0x451c3b=_0x22a42f['maskW'],_0xd9a62a=_0x22a42f['maskH'];if(!_0x451c3b||!_0xd9a62a)return;const _0x182347=_0x3f9699=>_0x24b928['dx']+_0x3f9699/_0x451c3b*_0x24b928['dw'],_0x2286bb=_0x32eedf=>_0x24b928['dy']+_0x32eedf/_0xd9a62a*_0x24b928['dh'],_0x5da5fc=0x2,_0x18528d=Math['max'](0x2,_0x24b928['dw']/_0x451c3b*_0x5da5fc*1.1);_0x12cdb3['save'](),_0x12cdb3['lineCap']='round',_0x12cdb3['lineWidth']=Math['max'](0x1,_0x24b928['dw']/_0x451c3b*0.9);for(let _0x41efa2=0x0;_0x41efa2<_0x451c3b;_0x41efa2+=_0x5da5fc){const _0x38cd28=_0xef5a42[_0x41efa2];if(!_0x38cd28||_0x38cd28['length']===0x0)continue;for(const _0xa7d3a6 of _0x38cd28){const _0x5c1dd1=_0x182347(_0x41efa2),_0x145684=_0x2286bb(_0xa7d3a6['y']),_0x2ab021=Math['cos'](_0xa7d3a6['angle'])*_0x18528d,_0xd3ec28=Math['sin'](_0xa7d3a6['angle'])*_0x18528d,_0xcee446=Math['max'](0x0,Math['min'](0x1,_0xa7d3a6['coherence']));_0x12cdb3['strokeStyle']='hsl('+_0xcee446*0x78+',\x2090%,\x2055%)',_0x12cdb3['globalAlpha']=0.85,_0x12cdb3['beginPath'](),_0x12cdb3['moveTo'](_0x5c1dd1-_0x2ab021,_0x145684-_0xd3ec28),_0x12cdb3['lineTo'](_0x5c1dd1+_0x2ab021,_0x145684+_0xd3ec28),_0x12cdb3['stroke']();}}_0x12cdb3['restore']();}function countValidCols(_0x2b5898){let _0x9a59de=0x0;for(let _0x52a2bf=0x0;_0x52a2bf<_0x2b5898['length'];_0x52a2bf++){if(_0x2b5898[_0x52a2bf]>=0x0)_0x9a59de++;}return _0x9a59de;}function buildStrandOpts(_0x13af4a,_0x855880,_0x41b17c){const {curl:_0x28f6c7,volume:_0x1c0b3b,thickness:_0x5d2319}=_0x41b17c?{'curl':0x0,'volume':0x32,'thickness':0x32}:state['sliders'][_0x855880],_0x142287=_0x41b17c?Object['fromEntries'](Object['entries'](state['sections'])['map'](([_0x41baee,_0x3ca4cd])=>[_0x41baee,{..._0x3ca4cd,'length':SECTIONS[_0x41baee]&&SECTIONS[_0x41baee]['defaults']&&typeof SECTIONS[_0x41baee]['defaults']['length']==='number'?SECTIONS[_0x41baee]['defaults']['length']:0x32,'line':0x32,'layer':0x0,'technique':'uniform','curl':0x0,'texture':0x0,'color':null}])):state['sections'];return{'curl':_0x28f6c7,'volume':_0x1c0b3b,'thickness':_0x5d2319,'styling':_0x41b17c?neutralStyling():state['styling'],'angle':_0x855880,'sections':_0x142287,'color':_0x41b17c?_0x13af4a['avgColor']:(state['selectedStyle']?state['selectedStyle']['colorHex']:null)||_0x13af4a['avgColor'],'avgColorsBySection':!state['selectedStyle']?_0x13af4a['avgColorsBySection']:null,'colorPalette':!state['selectedStyle']?_0x13af4a['colorPalette']:null,'scalpColor':_0x13af4a['scalpColor']||null,'orientation':_0x13af4a['orientation'],'orientMaskW':_0x13af4a['maskW'],'orientMaskH':_0x13af4a['maskH'],'maskInf':_0x13af4a,'capturePaths':!![]};}function renderFrame(_0x1f9ae6,_0x32aa77,_0x5551b4){if(ADJUST3D['_skipFrame'](_0x1f9ae6))return;typeof faceLandmarkerReady!=='undefined'&&faceLandmarkerReady&&refineSectionBoundaries(_0x32aa77);syncCanvasSize(_0x1f9ae6);const _0x2780b4=_0x1f9ae6['getContext']('2d'),_0x367539=_0x1f9ae6['width'],_0x3d1ca8=_0x1f9ae6['height'];if(_0x367539===0x0||_0x3d1ca8===0x0){setTimeout(()=>renderFrame(_0x1f9ae6,_0x32aa77,_0x5551b4),0x32);return;}let _0x297c8f=![];const _0x3a818a=(_0x16f701,_0x40b0e2)=>{if(_0x297c8f)return;_0x297c8f=!![];if(_0x5551b4&&typeof _0x5551b4['onDone']==='function')_0x5551b4['onDone']({'fit':_0x16f701||null,'hairLayer':_0x40b0e2||null});};getCachedImg(_0x32aa77,_0x251138=>{_0x2780b4['clearRect'](0x0,0x0,_0x367539,_0x3d1ca8);const _0x4d41ff=state['hairCanvases'][_0x32aa77],_0x4a8432=state['baseCanvases'][_0x32aa77],_0x29a192=state['hairMasks'][_0x32aa77];if(state['debugShowField']&&_0x29a192&&_0x29a192['orientation']){const _0x4ba42f=computeFit(_0x251138['width'],_0x251138['height'],_0x367539,_0x3d1ca8);_0x2780b4['drawImage'](_0x251138,_0x4ba42f['dx'],_0x4ba42f['dy'],_0x4ba42f['dw'],_0x4ba42f['dh']),drawOrientationFieldDebug(_0x2780b4,_0x4ba42f,_0x29a192),_0x3a818a(_0x4ba42f,null);return;}if(state['debugShowMask']&&_0x4d41ff&&_0x29a192){const _0x3a992a=computeFit(_0x251138['width'],_0x251138['height'],_0x367539,_0x3d1ca8);_0x2780b4['drawImage'](_0x251138,_0x3a992a['dx'],_0x3a992a['dy'],_0x3a992a['dw'],_0x3a992a['dh']),_0x2780b4['save'](),_0x2780b4['globalAlpha']=0.6;const _0x4ce112=getReasonCanvas(_0x29a192);if(_0x4ce112)_0x2780b4['drawImage'](_0x4ce112,_0x3a992a['dx'],_0x3a992a['dy'],_0x3a992a['dw'],_0x3a992a['dh']);else{const _0x2663b8=document['createElement']('canvas');_0x2663b8['width']=_0x4d41ff['width'],_0x2663b8['height']=_0x4d41ff['height'];const _0x51ecfd=_0x2663b8['getContext']('2d');_0x51ecfd['drawImage'](_0x4d41ff,0x0,0x0),_0x51ecfd['globalCompositeOperation']='source-in',_0x51ecfd['fillStyle']='#ff2d55',_0x51ecfd['fillRect'](0x0,0x0,_0x2663b8['width'],_0x2663b8['height']),_0x2780b4['drawImage'](_0x2663b8,_0x3a992a['dx'],_0x3a992a['dy'],_0x3a992a['dw'],_0x3a992a['dh']);}_0x2780b4['restore'](),_0x3a818a(_0x3a992a,null);return;}if(_0x4d41ff&&_0x4a8432&&_0x29a192&&_0x29a192['scalpY']){const _0x3db3a9=_0x5551b4&&_0x5551b4['resultFit']?computeResultSourceFit(_0x251138,_0x29a192,_0x32aa77,_0x367539,_0x3d1ca8):computeFit(_0x251138['width'],_0x251138['height'],_0x367539,_0x3d1ca8),_0x478750=_0x5551b4&&_0x5551b4['resultFit']?_0x3db3a9:zoomFitToHair(_0x3db3a9,_0x29a192,_0x367539,_0x3d1ca8),_0x5d30d9=getHoleFillCanvas(_0x32aa77,_0x4a8432,_0x29a192);if(_0x5d30d9)_0x2780b4['save'](),_0x2780b4['imageSmoothingEnabled']=!![],_0x2780b4['drawImage'](_0x5d30d9,_0x478750['dx'],_0x478750['dy'],_0x478750['dw'],_0x478750['dh']),_0x2780b4['restore']();else{const _0x2b50cd=document['createElement']('canvas');_0x2b50cd['width']=_0x4a8432['width'],_0x2b50cd['height']=_0x4a8432['height'];const _0x30f898=_0x2b50cd['getContext']('2d');_0x30f898['fillStyle']=_0x29a192&&_0x29a192['scalpColor']||'rgb(224,178,148)',_0x30f898['fillRect'](0x0,0x0,_0x2b50cd['width'],_0x2b50cd['height']),_0x2780b4['drawImage'](_0x2b50cd,_0x478750['dx'],_0x478750['dy'],_0x478750['dw'],_0x478750['dh']),warnHoleFillOnce(_0x32aa77);}_0x2780b4['drawImage'](getCleanBaseCanvas(_0x4a8432,_0x29a192),_0x478750['dx'],_0x478750['dy'],_0x478750['dw'],_0x478750['dh']);const _0x4b921c=state['debugShowRaw'],_0x1c7b39=_0x29a192['w'],_0x56cde8=_0x29a192['h'],_0x392cb4=_0x29a192['scalpY'],_0x33b5c1=_0x29a192['hairEndY'],_0x2edbad=countValidCols(_0x392cb4);if(_0x2edbad>_0x1c7b39*0.05){const _0x59b728=!_0x4b921c&&state['hair3Dneutral']&&state['hair3Dneutral']['viewCal']&&state['hair3Dneutral']['viewCal'][_0x32aa77];if(!_0x4b921c&&!_0x59b728&&!(_0x5551b4&&_0x5551b4['onDone'])&&typeof healMissingViewCal==='function')try{healMissingViewCal(_0x32aa77);}catch(_0x2bd35e){console['warn']('[viewCal\x20누락]\x20복구\x20실패:',_0x2bd35e);}const _0x371948=!!(_0x5551b4&&typeof _0x5551b4['onDone']==='function'),_0x22bc2e=_0x371948?((()=>{const _0xc3b6e9=document['createElement']('canvas');return _0xc3b6e9['width']=_0x2780b4['canvas']['width'],_0xc3b6e9['height']=_0x2780b4['canvas']['height'],CANVAS_POOL['made']++,_0xc3b6e9;})()):scratchCanvas('hairLayer',_0x2780b4['canvas']['width'],_0x2780b4['canvas']['height']);_0x22bc2e['_sizeRef']=_0x2780b4['canvas'];const _0x20b55c=_0x22bc2e['getContext']('2d'),_0x4f8c9e=_0x59b728&&state['hairQuilt']&&projectHairQuiltToView(_0x20b55c,_0x478750,_0x32aa77,_0x29a192);!_0x4f8c9e&&!(_0x59b728&&projectHair3DToView(_0x20b55c,_0x478750,_0x32aa77,_0x29a192))&&(PROJ_FALLBACK['n']++,PROJ_FALLBACK['lastAngle']=_0x32aa77,drawHairStrands(_0x20b55c,_0x478750,_0x392cb4,_0x33b5c1,_0x1c7b39,_0x56cde8,_0x4d41ff,buildStrandOpts(_0x29a192,_0x32aa77,_0x4b921c)));const _0x5df689=applyHairLayerClip(_0x22bc2e,_0x4d41ff,_0x478750,_0x2780b4['canvas']['width'],_0x2780b4['canvas']['height'],_0x4b921c,_0x32aa77);measureRenderVsPhoto(_0x22bc2e,_0x29a192,_0x478750,_0x2780b4['canvas']['width'],_0x2780b4['canvas']['height'],_0x32aa77,_0x5df689),_0x2780b4['drawImage'](_0x22bc2e,0x0,0x0),_0x3a818a(_0x478750,_0x22bc2e);}_0x3a818a(_0x478750,null);}else{if(_0x251138){const _0x52ea04=_0x5551b4&&_0x5551b4['resultFit']?computeResultSourceFit(_0x251138,_0x29a192,_0x32aa77,_0x367539,_0x3d1ca8):computeFit(_0x251138['width'],_0x251138['height'],_0x367539,_0x3d1ca8);_0x2780b4['drawImage'](_0x251138,_0x52ea04['dx'],_0x52ea04['dy'],_0x52ea04['dw'],_0x52ea04['dh']),_0x3a818a(_0x52ea04,null);}else{_0x2780b4['fillStyle']='#211D19',_0x2780b4['fillRect'](0x0,0x0,_0x367539,_0x3d1ca8);const _0xf9a685=_0x1f9ae6['getBoundingClientRect']()['width']||_0x367539;_0x2780b4['fillStyle']='#52483D',_0x2780b4['font']=Math['round'](0xd*(_0x367539/Math['max'](0x1,_0xf9a685)))+'px\x20Inter',_0x2780b4['textAlign']='center',_0x2780b4['fillText']('이\x20각도의\x20사진이\x20없습니다',_0x367539/0x2,_0x3d1ca8/0x2),_0x3a818a(null,null);}}});}function renderAdjustFrameBase(){if(window['DIAG_VERBOSE'])console['log']('[진단·조정렌더]\x20view='+state['currentViewAngle']+'\x20활성섹션='+state['activePanelSection']+'\x20crown.len='+(state['sections']['crown']&&state['sections']['crown']['length'])+'\x20front.len='+(state['sections']['front']&&state['sections']['front']['length'])+'\x20rawMode='+state['debugShowRaw']);renderFrame(document['getElementById']('adjustCanvas'),state['currentViewAngle']),logSectionColumnCounts(state['currentViewAngle']),scheduleHair3DRefresh();}function renderAdjustFrame(){const _0x971c7c=TWO_PASS['_inFrame'](this,arguments,function(){const _0x4318d1=performance['now']();try{return renderAdjustFrameBase['apply'](this,arguments);}finally{if(typeof MOBILE_DIET!=='undefined')MOBILE_DIET['afterRenderAdjust'](performance['now']()-_0x4318d1);}});return ADJUST3D['_afterAdjustFrame'](),COMB3D['_syncBtn'](),PHOTO_CHECK['_syncUi'](),_0x971c7c;}let _hair3DRefreshTimer=null;function scheduleHair3DRefreshBase(){if(_hair3DRefreshTimer)return;_hair3DRefreshTimer=setTimeout(()=>{_hair3DRefreshTimer=null;try{if(!state['hair3Dneutral'])buildNeutralHair3D(()=>refreshDevMini3D());else refreshDevMini3D();}catch(_0x4d44da){console['warn']('3D\x20미니뷰\x20갱신\x20실패:',_0x4d44da);}},0x78);}function scheduleHair3DRefresh(){if(TWO_PASS['_skipMini']())return;if(typeof MOBILE_DIET!=='undefined'&&MOBILE_DIET['deferMini']())return;return scheduleHair3DRefreshBase['apply'](this,arguments);}let _secDistAt=0x0;function logSectionColumnCounts(_0x82bceb){const _0x58bb82=state['hairMasks']&&state['hairMasks'][_0x82bceb];if(!_0x58bb82||!_0x58bb82['scalpY'])return;if(MOBILE_PERF['gateSecDist']&&!window['DIAG_VERBOSE']){const _0x2e75df=Date['now']();if(window['_lastSecDistLog']&&window['_lastSecDistLog'][_0x82bceb]&&_0x2e75df-_secDistAt<0x3e8)return;_secDistAt=_0x2e75df;}const _0x548823={'crown':0x0,'front':0x0,'temple':0x0,'side':0x0,'occipital':0x0,'nape':0x0},_0x46fa8e=_0x58bb82['w'],_0x1b95e1=_0x58bb82['h'];let _0x41bf46=0x0;const _0x491d68=[0x0,0.2,0.4,0.6,0.8];for(let _0x223ea4=0x0;_0x223ea4<_0x46fa8e;_0x223ea4++){const _0x1b0044=_0x58bb82['scalpY'][_0x223ea4];if(_0x1b0044<0x0)continue;const _0x254ddb=_0x58bb82['hairEndY']&&_0x58bb82['hairEndY'][_0x223ea4]>=0x0?_0x58bb82['hairEndY'][_0x223ea4]:_0x1b0044;_0x491d68['forEach'](_0x2aca4e=>{const _0xc6deeb=_0x1b0044+(_0x254ddb-_0x1b0044)*_0x2aca4e;_0x41bf46++;const _0x4d4dd8=resolveSectionId(_0x82bceb,_0x223ea4/_0x46fa8e,_0xc6deeb/_0x1b95e1);if(_0x548823[_0x4d4dd8]!==undefined)_0x548823[_0x4d4dd8]++;});}const _0x3e932a='[진단·섹션분포]\x20'+_0x82bceb+'\x20뿌리기준(깊이5지점×컬럼)='+_0x41bf46+'\x20|\x20'+Object['entries'](_0x548823)['map'](([_0x17388f,_0x364df0])=>_0x17388f+'='+_0x364df0+'('+(_0x41bf46?Math['round'](_0x364df0/_0x41bf46*0x64):0x0)+'%)')['join']('\x20');window['_lastSecDistLog']=window['_lastSecDistLog']||{},(window['_lastSecDistLog'][_0x82bceb]!==_0x3e932a||window['DIAG_VERBOSE'])&&(window['_lastSecDistLog'][_0x82bceb]=_0x3e932a,console['log'](_0x3e932a));}var PHOTO_CHECK=(function(){'use strict';var _0x4219a9=window,_0x432406='[원본\x20대조]',_0x4570a7=Object['assign']({'on':!![],'exportCols':0x1e0,'cols':0xc8,'tolCm':0.6,'extRun':0x3,'skip':[],'trim':![],'trimTolCm':0x1,'trimOut':0.08,'trimTail':0.03,'keepPts':0x3,'dir':!![],'fixDir':![],'dirCoh':0.2,'dir3Coh':0.5,'dirMinSeg':0x3,'dirWarn':0x1e,'dirNbr':0x4,'dirScalp':1.25,'dirNormMin':0.35,'dirLayer':0.13,'dirFixLayer':0.3,'dirSample':0x1770,'dirFore':0.5,'dirSmooth':0.2,'dirSegTol':0xf,'dirGain':0x1,'dirGrip':0.12,'lenSlack':0x3,'neckOcc':!![],'neckLenCm':0xa,'neckRadCm':5.25,'farOcc':!![],'farJawK':0.85,'farFcMin':0x0,'occ':![],'facing':!![],'facingMin':-0.15},_0x4219a9['PHOTO_CHECK']||{}),_0x4755e6=_0x4570a7['stats']={'at':null,'views':[],'strands':0x0,'ms':0x0,'err':null,'trimCut':0x0,'trimLen':0x0,'trimMs':0x0,'trimWhy':'','fixStr':0x0,'fixSeg':0x0,'fixMs':0x0,'fixWhy':'','fixPush':0x0},_0xedb67f=0x0;function _0x5d136f(){try{return performance['now']();}catch(_0x316942){return Date['now']();}}function _0x5c27b4(_0x35b2c2,_0x9d6375,_0x35d70a,_0x2fb3a5){var _0x5cdd67=Math['max'](0x28,_0x35d70a['cols']|0x0),_0x61951d=_0x35b2c2['iw']/_0x5cdd67,_0x5cb154=_0x5cdd67,_0x2ad83d=Math['max'](0x1,Math['ceil'](_0x35b2c2['ih']/_0x61951d)),_0x3aeebc=_0x5cb154*_0x2ad83d,_0x66b734=new Uint8Array(_0x3aeebc),_0x4422df,_0x4e5a3d,_0x44c569=0x0;for(_0x4e5a3d=0x0;_0x4e5a3d<_0x2ad83d;_0x4e5a3d++)for(_0x4422df=0x0;_0x4422df<_0x5cb154;_0x4422df++)_0x35b2c2['smp']['at']((_0x4422df+0.5)*_0x61951d,(_0x4e5a3d+0.5)*_0x61951d)>0x0&&(_0x66b734[_0x4e5a3d*_0x5cb154+_0x4422df]=0x1,_0x44c569++);var _0x383ff5=_0x61951d*_0x35b2c2['s']*_0x9d6375['cm'],_0x42e149=Math['max'](0x1,Math['round'](_0x2fb3a5/Math['max'](0.000001,_0x383ff5)));return{'cam':_0x35b2c2,'cell':_0x61951d,'gw':_0x5cb154,'gh':_0x2ad83d,'M':_0x66b734,'nPhoto':_0x44c569,'cellCm':_0x383ff5,'tol':_0x42e149,'MD':_0x5a21c8(_0x66b734,_0x5cb154,_0x2ad83d,_0x42e149)};}function _0x5a21c8(_0x2da943,_0x5433d5,_0x3d0a9a,_0x3da2ab){if(!(_0x3da2ab>0x0))return _0x2da943;var _0x41e9cc=_0x5433d5*_0x3d0a9a,_0x4fcce2=new Uint8Array(_0x41e9cc),_0x11a4e0=new Uint8Array(_0x41e9cc),_0x3ba308,_0x58eae8,_0x219424,_0x2abc36;for(_0x58eae8=0x0;_0x58eae8<_0x3d0a9a;_0x58eae8++){_0x2abc36=-0x3b9aca00;for(_0x3ba308=0x0;_0x3ba308<_0x5433d5;_0x3ba308++){if(_0x2da943[_0x58eae8*_0x5433d5+_0x3ba308])_0x2abc36=_0x3ba308;if(_0x3ba308-_0x2abc36<=_0x3da2ab)_0x4fcce2[_0x58eae8*_0x5433d5+_0x3ba308]=0x1;}_0x2abc36=0x3b9aca00;for(_0x3ba308=_0x5433d5-0x1;_0x3ba308>=0x0;_0x3ba308--){if(_0x2da943[_0x58eae8*_0x5433d5+_0x3ba308])_0x2abc36=_0x3ba308;if(_0x2abc36-_0x3ba308<=_0x3da2ab)_0x4fcce2[_0x58eae8*_0x5433d5+_0x3ba308]=0x1;}}for(_0x3ba308=0x0;_0x3ba308<_0x5433d5;_0x3ba308++){_0x2abc36=-0x3b9aca00;for(_0x58eae8=0x0;_0x58eae8<_0x3d0a9a;_0x58eae8++){_0x219424=_0x58eae8*_0x5433d5+_0x3ba308;if(_0x4fcce2[_0x219424])_0x2abc36=_0x58eae8;if(_0x58eae8-_0x2abc36<=_0x3da2ab)_0x11a4e0[_0x219424]=0x1;}_0x2abc36=0x3b9aca00;for(_0x58eae8=_0x3d0a9a-0x1;_0x58eae8>=0x0;_0x58eae8--){_0x219424=_0x58eae8*_0x5433d5+_0x3ba308;if(_0x4fcce2[_0x219424])_0x2abc36=_0x58eae8;if(_0x2abc36-_0x58eae8<=_0x3da2ab)_0x11a4e0[_0x219424]=0x1;}}return _0x11a4e0;}function _0x1fb456(_0xe56e50,_0x47a518,_0x4de6e2,_0x4909e3,_0xae70bc,_0x1ed2e8){var _0x40fbd5=_0xe56e50['R'],_0x548fc9=_0x4de6e2,_0x2b250d=_0x4909e3-_0x47a518['CY'],_0x3ff576=_0xae70bc;_0x1ed2e8[0x0]=(_0x40fbd5[0x0]*_0x548fc9+_0x40fbd5[0x1]*_0x2b250d+_0x40fbd5[0x2]*_0x3ff576)/_0xe56e50['s']+_0xe56e50['cx'],_0x1ed2e8[0x1]=_0xe56e50['crownY']+(_0x47a518['yTop']-(_0x40fbd5[0x3]*_0x548fc9+_0x40fbd5[0x4]*_0x2b250d+_0x40fbd5[0x5]*_0x3ff576+_0x47a518['CY']))/_0xe56e50['sy'];if(!_0x4570a7['occ']){if(!_0x4570a7['facing'])return 0x1;var _0x2d64c8=Math['hypot'](_0x548fc9,_0x3ff576),_0x5161cb=Math['hypot'](_0x40fbd5[0x6],_0x40fbd5[0x8]);if(_0x2d64c8<0.000001||_0x5161cb<0.000001)return 0x1;return(_0x548fc9*_0x40fbd5[0x6]+_0x3ff576*_0x40fbd5[0x8])/(_0x2d64c8*_0x5161cb)>=_0x4570a7['facingMin']?0x1:0x0;}var _0x407d2f=_0x4570a7['facingBodyFix']!==![]&&_0x47a518['yBody']!=null&&_0x4909e3<_0x47a518['yBody']?_0x47a518['yBody']-_0x47a518['CY']:_0x2b250d;if(_0x40fbd5[0x6]*_0x548fc9+_0x40fbd5[0x7]*_0x407d2f+_0x40fbd5[0x8]*_0x3ff576<0x0){if(_0x4909e3<_0x47a518['yBody']){if(!(_0x4570a7['neckOcc']&&_0x47a518['yNeck']!=null&&_0x4909e3>=_0x47a518['yNeck']))return 0x0;var _0x9b7aa=_0x40fbd5[0x6],_0x467668=_0x40fbd5[0x8],_0x27e831=_0x9b7aa*_0x9b7aa+_0x467668*_0x467668,_0xd8a583=0x2*(_0x548fc9*_0x9b7aa+_0x3ff576*_0x467668),_0x5c8a2a=_0x548fc9*_0x548fc9+_0x3ff576*_0x3ff576-_0x47a518['rNeck']*_0x47a518['rNeck'],_0x373fe1=_0xd8a583*_0xd8a583-0x4*_0x27e831*_0x5c8a2a;if(_0x5c8a2a>0x0&&_0x27e831>1e-9&&_0x373fe1>0x0&&(-_0xd8a583+Math['sqrt'](_0x373fe1))/(0x2*_0x27e831)>0.0001)return 0x0;return 0x1;}var _0x27a9cd=_0x40fbd5[0x6],_0x4b9f86=_0x40fbd5[0x7],_0x1eb53f=_0x40fbd5[0x8],_0x14405a=_0x27a9cd*_0x27a9cd/_0x47a518['a2']+_0x4b9f86*_0x4b9f86/_0x47a518['b2']+_0x1eb53f*_0x1eb53f/_0x47a518['c2'],_0x3b37a0=0x2*(_0x548fc9*_0x27a9cd/_0x47a518['a2']+_0x2b250d*_0x4b9f86/_0x47a518['b2']+_0x3ff576*_0x1eb53f/_0x47a518['c2']),_0x56475a=_0x548fc9*_0x548fc9/_0x47a518['a2']+_0x2b250d*_0x2b250d/_0x47a518['b2']+_0x3ff576*_0x3ff576/_0x47a518['c2']-0.96,_0x4d9ef1=_0x3b37a0*_0x3b37a0-0x4*_0x14405a*_0x56475a;if(_0x4d9ef1>0x0&&(-_0x3b37a0+Math['sqrt'](_0x4d9ef1))/(0x2*_0x14405a)>0.0001)return 0x0;if(_0x4570a7['farOcc']!==![]&&_0x2b76f8(_0x47a518,_0x548fc9,_0x2b250d,_0x3ff576,_0x27a9cd,_0x4b9f86,_0x1eb53f))return 0x0;}return 0x1;}function _0x2b76f8(_0x14cc13,_0x221851,_0x5c5623,_0x11309e,_0x9f4eb8,_0x559e6f,_0x479a2b){var _0x5a7dfb=Math['sqrt'](_0x14cc13['a2']),_0x1c6838=Math['sqrt'](_0x14cc13['b2']),_0x517f75=Math['sqrt'](_0x14cc13['c2']),_0x3a095b=_0x221851/_0x5a7dfb,_0x5d9307=_0x5c5623/_0x1c6838,_0x458201=_0x11309e/_0x517f75,_0x2ce6f0=Math['sqrt'](_0x3a095b*_0x3a095b+_0x5d9307*_0x5d9307+_0x458201*_0x458201)||0x1;if((_0x3a095b*_0x9f4eb8+_0x5d9307*_0x559e6f+_0x458201*_0x479a2b)/_0x2ce6f0<_0x4570a7['farFcMin'])return!![];var _0x746a36=_0x4570a7['farJawK'],_0x214dbe=_0x5a7dfb*_0x746a36,_0x4e8745=_0x517f75*_0x746a36,_0x5cc42a=_0x14cc13['yBody']-_0x14cc13['CY'],_0x13f29f=(_0x14cc13['yNeck']!=null?_0x14cc13['yNeck']:_0x14cc13['yBody'])-_0x14cc13['CY'],_0x283566=_0x14cc13['rNeck']||0x0,_0x4dd407,_0x91b87f,_0x14fe03,_0x2eae55;for(var _0x2effae=0x1;_0x2effae<=0x28;_0x2effae++){_0x4dd407=_0x2effae*0.02,_0x91b87f=_0x221851+_0x9f4eb8*_0x4dd407,_0x14fe03=_0x5c5623+_0x559e6f*_0x4dd407,_0x2eae55=_0x11309e+_0x479a2b*_0x4dd407;if(_0x14fe03<0x0&&_0x14fe03>=_0x5cc42a&&_0x91b87f*_0x91b87f/(_0x214dbe*_0x214dbe)+_0x2eae55*_0x2eae55/(_0x4e8745*_0x4e8745)<0x1)return!![];if(_0x14fe03<0x0&&_0x14fe03>=_0x13f29f&&_0x283566>0x0&&_0x91b87f*_0x91b87f+_0x2eae55*_0x2eae55<_0x283566*_0x283566)return!![];}return![];}function _0x31c27c(_0x33bf77){return{'CY':_0x33bf77['CY'],'yTop':_0x33bf77['yTop'],'a2':_0x33bf77['a']*_0x33bf77['a'],'b2':_0x33bf77['b']*_0x33bf77['b'],'c2':_0x33bf77['c']*_0x33bf77['c'],'yBody':_0x33bf77['CY']-0.7*_0x33bf77['b'],'cm':_0x33bf77['cm']>0x0?_0x33bf77['cm']:0x13,'yNeck':_0x33bf77['CY']-0.7*_0x33bf77['b']-_0x4570a7['neckLenCm']/(_0x33bf77['cm']>0x0?_0x33bf77['cm']:0x13),'rNeck':_0x4570a7['neckRadCm']/(_0x33bf77['cm']>0x0?_0x33bf77['cm']:0x13)};}function _0x3cb2d6(_0x422f10,_0x441378,_0x4256af,_0x3c0f9a){var _0x3070dc=new Int32Array(_0x4256af),_0x1fb467=new Int32Array(_0x441378),_0x5818f7,_0x59402c,_0x45673c={'top':-0x1,'bottom':-0x1,'left':-0x1,'right':-0x1};for(_0x59402c=0x0;_0x59402c<_0x4256af;_0x59402c++)for(_0x5818f7=0x0;_0x5818f7<_0x441378;_0x5818f7++)_0x422f10[_0x59402c*_0x441378+_0x5818f7]&&(_0x3070dc[_0x59402c]++,_0x1fb467[_0x5818f7]++);for(_0x59402c=0x0;_0x59402c<_0x4256af;_0x59402c++)if(_0x3070dc[_0x59402c]>=_0x3c0f9a){_0x45673c['top']=_0x59402c;break;}for(_0x59402c=_0x4256af-0x1;_0x59402c>=0x0;_0x59402c--)if(_0x3070dc[_0x59402c]>=_0x3c0f9a){_0x45673c['bottom']=_0x59402c;break;}for(_0x5818f7=0x0;_0x5818f7<_0x441378;_0x5818f7++)if(_0x1fb467[_0x5818f7]>=_0x3c0f9a){_0x45673c['left']=_0x5818f7;break;}for(_0x5818f7=_0x441378-0x1;_0x5818f7>=0x0;_0x5818f7--)if(_0x1fb467[_0x5818f7]>=_0x3c0f9a){_0x45673c['right']=_0x5818f7;break;}return _0x45673c;}function _0x536f9e(_0x1100db,_0x29f34f,_0x4dec83,_0x250c26){var _0x43d777=_0x31c27c(_0x4dec83),_0x3395b4=[],_0x52fb33=[0x0,0x0],_0x3e631b,_0xeb8043,_0x105c2e,_0xf1c9a0;for(_0x3e631b=0x0;_0x3e631b<_0x29f34f['length'];_0x3e631b++){var _0x1f6b44=_0x5c27b4(_0x29f34f[_0x3e631b],_0x43d777,_0x250c26,_0x250c26['tolCm']),_0x322844=_0x1f6b44['cam'],_0x113cda=_0x1f6b44['gw'],_0x3620d6=_0x1f6b44['gh'],_0x4c7951=_0x1f6b44['cell'],_0xec954b=new Uint8Array(_0x113cda*_0x3620d6),_0x2a62fa=0x0;for(_0xeb8043=0x0;_0xeb8043<_0x1100db['length'];_0xeb8043++){var _0x47b29b=_0x1100db[_0xeb8043]&&(_0x1100db[_0xeb8043]['pts']||_0x1100db[_0xeb8043]);if(!_0x47b29b||_0x47b29b['length']<0x2)continue;var _0x688147=_0x1fb456(_0x322844,_0x43d777,_0x47b29b[0x0]['x'],_0x47b29b[0x0]['y'],_0x47b29b[0x0]['z'],_0x52fb33),_0xbcacf9=_0x52fb33[0x0],_0x64a49=_0x52fb33[0x1],_0x12c502,_0xd726dc,_0x5c0185;for(_0x105c2e=0x1;_0x105c2e<_0x47b29b['length'];_0x105c2e++){_0x12c502=_0x1fb456(_0x322844,_0x43d777,_0x47b29b[_0x105c2e]['x'],_0x47b29b[_0x105c2e]['y'],_0x47b29b[_0x105c2e]['z'],_0x52fb33),_0xd726dc=_0x52fb33[0x0],_0x5c0185=_0x52fb33[0x1];if(_0x688147&&_0x12c502){var _0x3d0f6e=Math['max'](0x1,Math['ceil'](Math['max'](Math['abs'](_0xd726dc-_0xbcacf9),Math['abs'](_0x5c0185-_0x64a49))/(_0x4c7951*0.7)));for(_0xf1c9a0=0x0;_0xf1c9a0<=_0x3d0f6e;_0xf1c9a0++){var _0x56558c=Math['floor']((_0xbcacf9+(_0xd726dc-_0xbcacf9)*_0xf1c9a0/_0x3d0f6e)/_0x4c7951),_0x439561=Math['floor']((_0x64a49+(_0x5c0185-_0x64a49)*_0xf1c9a0/_0x3d0f6e)/_0x4c7951);if(_0x56558c>=0x0&&_0x439561>=0x0&&_0x56558c<_0x113cda&&_0x439561<_0x3620d6)_0xec954b[_0x439561*_0x113cda+_0x56558c]=0x1;}_0x2a62fa++;}_0x688147=_0x12c502,_0xbcacf9=_0xd726dc,_0x64a49=_0x5c0185;}}var _0x3208ea=_0x3c994e(_0x5a21c8(_0xec954b,_0x113cda,_0x3620d6,0x1),_0x113cda,_0x3620d6,0x1),_0x44bc93=_0x5a21c8(_0x3208ea,_0x113cda,_0x3620d6,_0x1f6b44['tol']),_0x1a6963=new Uint8Array(_0x113cda*_0x3620d6),_0x498fe3=new Uint8Array(_0x113cda*_0x3620d6),_0x56d897=0x0,_0x58a52d=0x0,_0x3459b5=0x0,_0x4e98ea=0x0,_0x3391b9=0x0,_0x3f8124=_0x1f6b44['M'],_0x5939cd=_0x1f6b44['MD'];for(_0x105c2e=0x0;_0x105c2e<_0x113cda*_0x3620d6;_0x105c2e++){if(_0x3208ea[_0x105c2e])_0x56d897++;if(_0x3208ea[_0x105c2e]&&_0x3f8124[_0x105c2e])_0x4e98ea++;if(_0x3208ea[_0x105c2e]||_0x3f8124[_0x105c2e])_0x3391b9++;_0x3208ea[_0x105c2e]&&!_0x5939cd[_0x105c2e]&&(_0x1a6963[_0x105c2e]=0x1,_0x58a52d++),_0x3f8124[_0x105c2e]&&!_0x44bc93[_0x105c2e]&&(_0x498fe3[_0x105c2e]=0x1,_0x3459b5++);}var _0x5d6fb7=_0x3cb2d6(_0x3f8124,_0x113cda,_0x3620d6,_0x250c26['extRun']),_0x2c56c3=_0x3cb2d6(_0x3208ea,_0x113cda,_0x3620d6,_0x250c26['extRun']),_0x201a65=_0x1f6b44['cellCm'],_0x3d2dba=_0x4c7951*_0x322844['sy']*_0x43d777['cm'],_0x4afaab=_0x5d6fb7['top']>=0x0&&_0x2c56c3['top']>=0x0;_0x3395b4['push']({'angle':_0x322844['angle'],'gw':_0x113cda,'gh':_0x3620d6,'cell':_0x4c7951,'cellCm':_0x201a65,'M':_0x3f8124,'H':_0x3208ea,'over':_0x1a6963,'under':_0x498fe3,'nPhoto':_0x1f6b44['nPhoto'],'nHair':_0x56d897,'nOver':_0x58a52d,'nUnder':_0x3459b5,'iou':_0x3391b9?_0x4e98ea/_0x3391b9:0x0,'overPct':_0x1f6b44['nPhoto']?_0x58a52d/_0x1f6b44['nPhoto']:0x0,'underPct':_0x1f6b44['nPhoto']?_0x3459b5/_0x1f6b44['nPhoto']:0x0,'segs':_0x2a62fa,'ext':_0x4afaab?{'top':(_0x5d6fb7['top']-_0x2c56c3['top'])*_0x3d2dba,'bottom':_0x5d6fb7['bottom']>=_0x3620d6-0x2?null:(_0x2c56c3['bottom']-_0x5d6fb7['bottom'])*_0x3d2dba,'left':(_0x5d6fb7['left']-_0x2c56c3['left'])*_0x201a65,'right':(_0x2c56c3['right']-_0x5d6fb7['right'])*_0x201a65}:null});}return _0x3395b4;}function _0x3c994e(_0x1af930,_0x5e0fd9,_0x366172,_0x513a30){var _0x24c175=_0x5e0fd9*_0x366172,_0x3200bf=new Uint8Array(_0x24c175),_0x1a2641;for(_0x1a2641=0x0;_0x1a2641<_0x24c175;_0x1a2641++)_0x3200bf[_0x1a2641]=_0x1af930[_0x1a2641]?0x0:0x1;var _0x6c2215=_0x5a21c8(_0x3200bf,_0x5e0fd9,_0x366172,_0x513a30);for(_0x1a2641=0x0;_0x1a2641<_0x24c175;_0x1a2641++)_0x6c2215[_0x1a2641]=_0x6c2215[_0x1a2641]?0x0:0x1;return _0x6c2215;}function _0x376ff3(_0x888968,_0x259791,_0x36ee0c,_0x380c95,_0x360ace){var _0x9f0332=_0x888968['length'],_0x49c235,_0x5c72a4,_0x1995b2=-0x1,_0x1d226d=0x0,_0xaec025,_0x2cb1d5,_0xf3353a,_0x19be62,_0x5f2144,_0x3678df;for(_0x49c235=0x1;_0x49c235<_0x9f0332;_0x49c235++){_0x5f2144=_0x888968[_0x49c235],_0xaec025=![];for(_0x5c72a4=0x0;_0x5c72a4<_0x259791['length'];_0x5c72a4++){_0x2cb1d5=_0x259791[_0x5c72a4];if(!_0x1fb456(_0x2cb1d5['cam'],_0x36ee0c,_0x5f2144['x'],_0x5f2144['y'],_0x5f2144['z'],_0x360ace))continue;_0xf3353a=Math['floor'](_0x360ace[0x0]/_0x2cb1d5['cell']),_0x19be62=Math['floor'](_0x360ace[0x1]/_0x2cb1d5['cell']);if(_0xf3353a<0x0||_0x19be62<0x0||_0xf3353a>=_0x2cb1d5['gw']||_0x19be62>=_0x2cb1d5['gh'])continue;if(!_0x2cb1d5['MD'][_0x19be62*_0x2cb1d5['gw']+_0xf3353a]){_0xaec025=!![];break;}}if(_0xaec025){_0x1995b2<0x0&&(_0x1995b2=_0x49c235,_0x1d226d=0x0);_0x3678df=_0x888968[_0x49c235-0x1],_0x1d226d+=Math['sqrt']((_0x5f2144['x']-_0x3678df['x'])*(_0x5f2144['x']-_0x3678df['x'])+(_0x5f2144['y']-_0x3678df['y'])*(_0x5f2144['y']-_0x3678df['y'])+(_0x5f2144['z']-_0x3678df['z'])*(_0x5f2144['z']-_0x3678df['z']));if(_0x1d226d>=_0x380c95['trimOut'])return Math['max'](_0x380c95['keepPts'],_0x1995b2);}else _0x1995b2=-0x1;}if(_0x1995b2>=0x0&&_0x1d226d>=_0x380c95['trimTail'])return Math['max'](_0x380c95['keepPts'],_0x1995b2);return _0x9f0332;}var _0x3746e9=Math['PI']/0x2;function _0x5ac7a8(_0x13243c){while(_0x13243c>_0x3746e9)_0x13243c-=Math['PI'];while(_0x13243c<=-_0x3746e9)_0x13243c+=Math['PI'];return _0x13243c;}function _0x45d6fb(_0x5a9cba,_0x4439db,_0x315e07,_0x3d6341){var _0x38f066=_0x315e07['a2']?_0x315e07:_0x31c27c(_0x315e07),_0x51a97f=[],_0x422071=[0x0,0x0],_0x5b22bf,_0x533009,_0x1fda01,_0x4efcdb=Math['max'](0x1,Math['ceil'](_0x5a9cba['length']/Math['max'](0x1f4,_0x3d6341['dirSample']||0x1770)));for(_0x5b22bf=0x0;_0x5b22bf<_0x4439db['length'];_0x5b22bf++){var _0x2d31ca=_0x4439db[_0x5b22bf];if(typeof _0x2d31ca['dirAt']!=='function')continue;var _0x1b67ea=Math['max'](0x28,_0x3d6341['cols']|0x0),_0x472503=_0x2d31ca['iw']/_0x1b67ea,_0x2fa234=_0x1b67ea,_0x4f9b23=Math['max'](0x1,Math['ceil'](_0x2d31ca['ih']/_0x472503)),_0x3769f4=_0x2fa234*_0x4f9b23,_0x4f81c3=_0x2d31ca['R'],_0x2f7d4a=new Float32Array(_0x3769f4)['fill'](-0x3b9aca00),_0x44b20c=new Float32Array(_0x3769f4),_0x117953=new Float32Array(_0x3769f4),_0x349635=new Uint16Array(_0x3769f4),_0x3172d4,_0x1f36b7,_0x1da8a8,_0x397823,_0x1708c2,_0x267acf,_0x29e19d,_0x5afb6a,_0x23ce5f,_0x443fdd,_0x101fdc,_0x470258,_0x44b036,_0x3abe01,_0x411757,_0x57585b,_0x3b5adb,_0x533305,_0x2be250,_0x58d520,_0x372f23;for(_0x3172d4=0x0;_0x3172d4<0x2;_0x3172d4++)for(_0x533009=0x0;_0x533009<_0x5a9cba['length'];_0x533009+=_0x4efcdb){_0x1f36b7=_0x5a9cba[_0x533009]&&(_0x5a9cba[_0x533009]['pts']||_0x5a9cba[_0x533009]);if(!_0x1f36b7||_0x1f36b7['length']<0x3)continue;_0x29e19d=_0x1f36b7['length'];if(_0x3172d4){_0x23ce5f=0x0;for(_0x1fda01=0x1;_0x1fda01<_0x29e19d;_0x1fda01++)_0x23ce5f+=Math['hypot'](_0x1f36b7[_0x1fda01]['x']-_0x1f36b7[_0x1fda01-0x1]['x'],_0x1f36b7[_0x1fda01]['y']-_0x1f36b7[_0x1fda01-0x1]['y'],_0x1f36b7[_0x1fda01]['z']-_0x1f36b7[_0x1fda01-0x1]['z']);_0x5afb6a=_0x23ce5f>0x0?Math['round'](_0x3d6341['dirSmooth']/(_0x23ce5f/(_0x29e19d-0x1))):0x1;if(!(_0x5afb6a>=0x1))_0x5afb6a=0x1;else{if(_0x5afb6a>0x10)_0x5afb6a=0x10;}}for(_0x1fda01=0x1;_0x1fda01<_0x29e19d;_0x1fda01++){_0x1da8a8=_0x1f36b7[_0x1fda01],_0x397823=_0x1f36b7[_0x1fda01-0x1];var _0x182f04=(_0x1da8a8['x']+_0x397823['x'])*0.5,_0x41c389=(_0x1da8a8['y']+_0x397823['y'])*0.5,_0xeb1efc=(_0x1da8a8['z']+_0x397823['z'])*0.5;if(!_0x1fb456(_0x2d31ca,_0x38f066,_0x182f04,_0x41c389,_0xeb1efc,_0x422071))continue;_0x101fdc=Math['floor'](_0x422071[0x0]/_0x472503),_0x470258=Math['floor'](_0x422071[0x1]/_0x472503);if(_0x101fdc<0x0||_0x470258<0x0||_0x101fdc>=_0x2fa234||_0x470258>=_0x4f9b23)continue;_0x44b036=_0x470258*_0x2fa234+_0x101fdc,_0x443fdd=_0x4f81c3[0x6]*_0x182f04+_0x4f81c3[0x7]*(_0x41c389-_0x38f066['CY'])+_0x4f81c3[0x8]*_0xeb1efc;if(!_0x3172d4){if(_0x443fdd>_0x2f7d4a[_0x44b036])_0x2f7d4a[_0x44b036]=_0x443fdd;continue;}if(_0x443fdd<_0x2f7d4a[_0x44b036]-_0x3d6341['dirLayer'])continue;_0x1708c2=_0x1f36b7[_0x1fda01-0x1-_0x5afb6a<0x0?0x0:_0x1fda01-0x1-_0x5afb6a],_0x267acf=_0x1f36b7[_0x1fda01+_0x5afb6a>_0x29e19d-0x1?_0x29e19d-0x1:_0x1fda01+_0x5afb6a],_0x3abe01=_0x267acf['x']-_0x1708c2['x'],_0x411757=_0x267acf['y']-_0x1708c2['y'],_0x57585b=_0x267acf['z']-_0x1708c2['z'],_0x3b5adb=Math['sqrt'](_0x3abe01*_0x3abe01+_0x411757*_0x411757+_0x57585b*_0x57585b);if(!(_0x3b5adb>1e-9))continue;_0x533305=(_0x4f81c3[0x0]*_0x3abe01+_0x4f81c3[0x1]*_0x411757+_0x4f81c3[0x2]*_0x57585b)/_0x2d31ca['s'],_0x2be250=(_0x4f81c3[0x3]*_0x3abe01+_0x4f81c3[0x4]*_0x411757+_0x4f81c3[0x5]*_0x57585b)/_0x2d31ca['sy'],_0x58d520=Math['sqrt'](_0x533305*_0x533305+_0x2be250*_0x2be250);if(_0x58d520*Math['sqrt'](_0x2d31ca['s']*_0x2d31ca['sy'])<_0x3d6341['dirFore']*_0x3b5adb)continue;_0x372f23=Math['atan2'](_0x2be250,_0x533305),_0x44b20c[_0x44b036]+=Math['cos'](0x2*_0x372f23),_0x117953[_0x44b036]+=Math['sin'](0x2*_0x372f23);if(_0x349635[_0x44b036]<0xffff)_0x349635[_0x44b036]++;}}var _0x14bc2b=new Float32Array(_0x3769f4)['fill'](NaN),_0x26acc3=new Float32Array(_0x3769f4)['fill'](NaN),_0x22fc4e=new Uint8Array(_0x3769f4),_0x1093ef=0x0,_0x5d282b=[],_0x190870=[],_0x1b5fce=_0x3d6341['dirWarn']*Math['PI']/0xb4,_0x130978,_0x930613,_0x1099c4,_0x534241,_0x48e22f;for(_0x930613=0x0;_0x930613<_0x4f9b23;_0x930613++)for(_0x130978=0x0;_0x130978<_0x2fa234;_0x130978++){_0x44b036=_0x930613*_0x2fa234+_0x130978;if(_0x349635[_0x44b036]<_0x3d6341['dirMinSeg'])continue;_0x48e22f=Math['sqrt'](_0x44b20c[_0x44b036]*_0x44b20c[_0x44b036]+_0x117953[_0x44b036]*_0x117953[_0x44b036])/_0x349635[_0x44b036];if(_0x48e22f<_0x3d6341['dir3Coh'])continue;_0x534241=_0x2d31ca['dirAt']((_0x130978+0.5)*_0x472503,(_0x930613+0.5)*_0x472503);if(!_0x534241)continue;_0x190870['push'](_0x534241[0x1]);if(!(_0x534241[0x1]>=_0x3d6341['dirCoh']))continue;_0x1099c4=_0x5ac7a8(_0x534241[0x0]-0.5*Math['atan2'](_0x117953[_0x44b036],_0x44b20c[_0x44b036])),_0x1093ef++,_0x5d282b['push'](Math['abs'](_0x1099c4)),_0x26acc3[_0x44b036]=_0x1099c4,Math['abs'](_0x1099c4)>=_0x1b5fce&&(_0x22fc4e[_0x44b036]=0x1,_0x14bc2b[_0x44b036]=_0x534241[0x0]);}var _0xc2c7ee=new Uint8Array(_0x3769f4),_0x56edb5=0x0,_0x416a65,_0x1f564a,_0x1446a1;for(_0x930613=0x0;_0x930613<_0x4f9b23;_0x930613++)for(_0x130978=0x0;_0x130978<_0x2fa234;_0x130978++){_0x44b036=_0x930613*_0x2fa234+_0x130978;if(!_0x22fc4e[_0x44b036])continue;_0x1446a1=0x0;for(_0x1f564a=-0x1;_0x1f564a<=0x1;_0x1f564a++)for(_0x416a65=-0x1;_0x416a65<=0x1;_0x416a65++){if(_0x130978+_0x416a65<0x0||_0x930613+_0x1f564a<0x0||_0x130978+_0x416a65>=_0x2fa234||_0x930613+_0x1f564a>=_0x4f9b23)continue;if(_0x22fc4e[_0x44b036+_0x1f564a*_0x2fa234+_0x416a65])_0x1446a1++;}if(_0x1446a1>=_0x3d6341['dirNbr'])_0xc2c7ee[_0x44b036]=0x1,_0x56edb5++;else _0x14bc2b[_0x44b036]=NaN;}_0x5d282b['sort'](function(_0xfaf143,_0x2521fe){return _0xfaf143-_0x2521fe;}),_0x190870['sort'](function(_0x3daeb5,_0x588214){return _0x3daeb5-_0x588214;}),_0x51a97f['push']({'cam':_0x2d31ca,'angle':_0x2d31ca['angle'],'cell':_0x472503,'gw':_0x2fa234,'gh':_0x4f9b23,'Z':_0x2f7d4a,'TP':_0x14bc2b,'MIS':_0xc2c7ee,'compared':_0x1093ef,'off':_0x56edb5,'medDeg':_0x5d282b['length']?_0x5d282b[_0x5d282b['length']>>0x1]*0xb4/Math['PI']:null,'cohMed':_0x190870['length']?_0x190870[_0x190870['length']>>0x1]:null,'cohSeen':_0x190870['length']});}return _0x51a97f;}var _0x3785ef=new Float64Array(0x3*0x40),_0x1a5be6=new Float64Array(0x4*0x40);function _0x736de1(_0x465ad4,_0x28c638,_0x3a338c,_0x195255,_0x456299,_0x1935b6){var _0xbb37e2=_0x465ad4['length'],_0x372697=_0xbb37e2-0x1,_0x4125c3,_0x1173ec,_0xccdb8c,_0x2e23fc,_0x33c05e,_0x5c7449,_0x1c8506=0x0,_0x2644b7,_0x365eb3=![],_0x56c982=_0xbb37e2,_0x3caa6a=0x0;if(_0xbb37e2<0x3||!_0x28c638['length'])return _0x465ad4;_0x3785ef['length']<_0xbb37e2*0x3&&(_0x3785ef=new Float64Array(_0xbb37e2*0x3+0x60),_0x1a5be6=new Float64Array(_0xbb37e2*0x4+0x80));var _0x21123b=_0x3785ef,_0xa26532=_0x1a5be6,_0x13beb4,_0x37b8e3,_0x3f74a0,_0x21ba3;for(_0x4125c3=0x1;_0x4125c3<_0xbb37e2;_0x4125c3++){_0xccdb8c=_0x465ad4[_0x4125c3],_0x2e23fc=_0x465ad4[_0x4125c3-0x1],_0x13beb4=_0xccdb8c['x']-_0x2e23fc['x'],_0x37b8e3=_0xccdb8c['y']-_0x2e23fc['y'],_0x3f74a0=_0xccdb8c['z']-_0x2e23fc['z'],_0x21ba3=Math['sqrt'](_0x13beb4*_0x13beb4+_0x37b8e3*_0x37b8e3+_0x3f74a0*_0x3f74a0),_0x21ba3>1e-9?(_0xa26532[_0x4125c3*0x4]=_0x13beb4/_0x21ba3,_0xa26532[_0x4125c3*0x4+0x1]=_0x37b8e3/_0x21ba3,_0xa26532[_0x4125c3*0x4+0x2]=_0x3f74a0/_0x21ba3):(_0xa26532[_0x4125c3*0x4]=0x0,_0xa26532[_0x4125c3*0x4+0x1]=-0x1,_0xa26532[_0x4125c3*0x4+0x2]=0x0),_0xa26532[_0x4125c3*0x4+0x3]=_0x21ba3,_0x1c8506+=_0x21ba3;}_0x2644b7=_0x1c8506>0x0?Math['round'](_0x195255['dirSmooth']/(_0x1c8506/_0x372697)):0x1;if(!(_0x2644b7>=0x1))_0x2644b7=0x1;else{if(_0x2644b7>0x10)_0x2644b7=0x10;}var _0x28206a=_0x195255['dirSegTol']*Math['PI']/0xb4,_0x136df0=_0x195255['dirGrip'];for(_0x4125c3=0x1;_0x4125c3<_0xbb37e2;_0x4125c3++){_0x21123b[_0x4125c3*0x3]=0x0,_0x21123b[_0x4125c3*0x3+0x1]=0x0,_0x21123b[_0x4125c3*0x3+0x2]=0x0;if(!(_0xa26532[_0x4125c3*0x4+0x3]>1e-9))continue;_0xccdb8c=_0x465ad4[_0x4125c3],_0x2e23fc=_0x465ad4[_0x4125c3-0x1];var _0x5cc683=(_0xccdb8c['x']+_0x2e23fc['x'])*0.5,_0x460a38=(_0xccdb8c['y']+_0x2e23fc['y'])*0.5,_0x5a87e3=(_0xccdb8c['z']+_0x2e23fc['z'])*0.5,_0x2811e0=0x0,_0x5e771a=0x0,_0x140143=null,_0x29d8cd,_0x298ff2,_0x55cfdd,_0xd6b897;_0x33c05e=_0x465ad4[_0x4125c3-0x1-_0x2644b7<0x0?0x0:_0x4125c3-0x1-_0x2644b7],_0x5c7449=_0x465ad4[_0x4125c3+_0x2644b7>_0x372697?_0x372697:_0x4125c3+_0x2644b7],_0x29d8cd=_0x5c7449['x']-_0x33c05e['x'],_0x298ff2=_0x5c7449['y']-_0x33c05e['y'],_0x55cfdd=_0x5c7449['z']-_0x33c05e['z'],_0xd6b897=Math['sqrt'](_0x29d8cd*_0x29d8cd+_0x298ff2*_0x298ff2+_0x55cfdd*_0x55cfdd);if(!(_0xd6b897>1e-9))continue;for(_0x1173ec=0x0;_0x1173ec<_0x28c638['length'];_0x1173ec++){var _0x257e34=_0x28c638[_0x1173ec],_0x51f391=_0x257e34['cam'],_0x2faff7=_0x51f391['R'];if(!_0x1fb456(_0x51f391,_0x3a338c,_0x5cc683,_0x460a38,_0x5a87e3,_0x456299))continue;var _0x4d8db0=Math['floor'](_0x456299[0x0]/_0x257e34['cell']),_0x3607eb=Math['floor'](_0x456299[0x1]/_0x257e34['cell']);if(_0x4d8db0<0x0||_0x3607eb<0x0||_0x4d8db0>=_0x257e34['gw']||_0x3607eb>=_0x257e34['gh'])continue;var _0x4b037a=_0x3607eb*_0x257e34['gw']+_0x4d8db0,_0x504a5a=_0x257e34['TP'][_0x4b037a];if(_0x504a5a!==_0x504a5a)continue;if(_0x2faff7[0x6]*_0x5cc683+_0x2faff7[0x7]*(_0x460a38-_0x3a338c['CY'])+_0x2faff7[0x8]*_0x5a87e3<_0x257e34['Z'][_0x4b037a]-_0x195255['dirFixLayer'])continue;var _0x3461ab=(_0x2faff7[0x0]*_0x29d8cd+_0x2faff7[0x1]*_0x298ff2+_0x2faff7[0x2]*_0x55cfdd)/_0x51f391['s'],_0x28cea6=(_0x2faff7[0x3]*_0x29d8cd+_0x2faff7[0x4]*_0x298ff2+_0x2faff7[0x5]*_0x55cfdd)/_0x51f391['sy'],_0x515f93=Math['sqrt'](_0x3461ab*_0x3461ab+_0x28cea6*_0x28cea6)*Math['sqrt'](_0x51f391['s']*_0x51f391['sy'])/_0xd6b897;if(_0x515f93<_0x195255['dirFore']||_0x515f93<=_0x2811e0)continue;var _0xcc31e9=_0x5ac7a8(_0x504a5a-Math['atan2'](_0x28cea6,_0x3461ab));if(Math['abs'](_0xcc31e9)<_0x28206a)continue;_0x2811e0=_0x515f93,_0x5e771a=_0xcc31e9,_0x140143=_0x2faff7;}if(!_0x140143)continue;var _0x34dda9=_0x195255['dirGain'],_0x413798=_0x4125c3/_0x372697;if(_0x136df0>0x0&&_0x413798<_0x136df0)_0x34dda9*=_0x413798/_0x136df0;var _0x46e685=_0x5e771a*_0x34dda9;if(Math['abs'](_0x46e685)<0.003)continue;var _0x291b59=_0x140143[0x6],_0x137d36=_0x140143[0x7],_0x33b1ef=_0x140143[0x8],_0x9ca60a=_0x460a38-_0x3a338c['CY'],_0x40c569=Math['sqrt'](_0x5cc683*_0x5cc683/_0x3a338c['a2']+_0x9ca60a*_0x9ca60a/_0x3a338c['b2']+_0x5a87e3*_0x5a87e3/_0x3a338c['c2']);if(_0x40c569<_0x195255['dirScalp']){var _0x47e998=_0x5cc683/_0x3a338c['a2'],_0x4449ab=_0x9ca60a/_0x3a338c['b2'],_0x153df0=_0x5a87e3/_0x3a338c['c2'],_0x3e87da=Math['sqrt'](_0x47e998*_0x47e998+_0x4449ab*_0x4449ab+_0x153df0*_0x153df0);if(_0x3e87da>1e-9){_0x47e998/=_0x3e87da,_0x4449ab/=_0x3e87da,_0x153df0/=_0x3e87da;var _0x151216=_0x47e998*_0x140143[0x6]+_0x4449ab*_0x140143[0x7]+_0x153df0*_0x140143[0x8];if(Math['abs'](_0x151216)>=_0x195255['dirNormMin']){_0x291b59=_0x47e998,_0x137d36=_0x4449ab,_0x33b1ef=_0x153df0,_0x46e685=_0x46e685/_0x151216;if(_0x46e685>_0x3746e9)_0x46e685=_0x3746e9;else{if(_0x46e685<-_0x3746e9)_0x46e685=-_0x3746e9;}}}}_0x21123b[_0x4125c3*0x3]=_0x291b59*_0x46e685,_0x21123b[_0x4125c3*0x3+0x1]=_0x137d36*_0x46e685,_0x21123b[_0x4125c3*0x3+0x2]=_0x33b1ef*_0x46e685,_0x365eb3=!![];if(_0x4125c3<_0x56c982)_0x56c982=_0x4125c3;if(_0x4125c3>_0x3caa6a)_0x3caa6a=_0x4125c3;if(_0x1935b6)_0x1935b6['seg']++;}if(!_0x365eb3)return _0x465ad4;var _0x45a0d0=Math['max'](0x1,_0x56c982-0x1),_0x26cdd4=Math['min'](_0x372697,_0x3caa6a+0x1),_0x4cdcc0,_0x402d2e,_0x564fc1,_0x375194,_0x3f8b6e,_0x39cc98,_0x1d751c;_0x4cdcc0=(_0x45a0d0>0x1?_0x45a0d0-0x1:_0x45a0d0)*0x3,_0x402d2e=_0x21123b[_0x4cdcc0],_0x564fc1=_0x21123b[_0x4cdcc0+0x1],_0x375194=_0x21123b[_0x4cdcc0+0x2];for(_0x4125c3=_0x45a0d0;_0x4125c3<=_0x26cdd4;_0x4125c3++){_0x4cdcc0=_0x4125c3*0x3,_0x3f8b6e=_0x21123b[_0x4cdcc0],_0x39cc98=_0x21123b[_0x4cdcc0+0x1],_0x1d751c=_0x21123b[_0x4cdcc0+0x2],_0x4125c3<_0x372697?(_0x21123b[_0x4cdcc0]=(_0x402d2e+0x2*_0x3f8b6e+_0x21123b[_0x4cdcc0+0x3])*0.25,_0x21123b[_0x4cdcc0+0x1]=(_0x564fc1+0x2*_0x39cc98+_0x21123b[_0x4cdcc0+0x4])*0.25,_0x21123b[_0x4cdcc0+0x2]=(_0x375194+0x2*_0x1d751c+_0x21123b[_0x4cdcc0+0x5])*0.25):(_0x21123b[_0x4cdcc0]=(_0x402d2e+0x3*_0x3f8b6e)*0.25,_0x21123b[_0x4cdcc0+0x1]=(_0x564fc1+0x3*_0x39cc98)*0.25,_0x21123b[_0x4cdcc0+0x2]=(_0x375194+0x3*_0x1d751c)*0.25),_0x402d2e=_0x3f8b6e,_0x564fc1=_0x39cc98,_0x375194=_0x1d751c;}var _0x37a070=new Array(_0xbb37e2),_0x4b75e5=_0x3a338c['a2'],_0x3e2945=_0x3a338c['b2'],_0x3bf967=_0x3a338c['c2'],_0xe87aae=_0x3a338c['CY'],_0x12ee5d=1.02,_0x4f5fac=_0x3a338c['neck']||null,_0x5599d9,_0x11215f,_0x3ddc9e,_0x28525d,_0x54458e,_0x570c94,_0x523f1c,_0x18b8d5,_0x53056b,_0x305365,_0x9503c7,_0x500b93,_0x37db4c,_0xeaf99,_0x49d0aa,_0x2ff6a9,_0x3967c3,_0x375be3,_0xa109f,_0x204d2b,_0x5ab318,_0x29567a,_0x5e418d,_0x30d436,_0x4b1b80,_0x36a6c4,_0x209a43,_0x3c23a1;for(_0x4125c3=0x0;_0x4125c3<_0x45a0d0;_0x4125c3++)_0x37a070[_0x4125c3]=_0x465ad4[_0x4125c3];var _0x21542e=_0x465ad4[_0x45a0d0-0x1]['x'],_0x171cd8=_0x465ad4[_0x45a0d0-0x1]['y'],_0x11b1da=_0x465ad4[_0x45a0d0-0x1]['z'];for(_0x4125c3=_0x45a0d0;_0x4125c3<_0xbb37e2;_0x4125c3++){_0x5599d9=_0xa26532[_0x4125c3*0x4],_0x11215f=_0xa26532[_0x4125c3*0x4+0x1],_0x3ddc9e=_0xa26532[_0x4125c3*0x4+0x2],_0x21ba3=_0xa26532[_0x4125c3*0x4+0x3];_0x4125c3<=_0x26cdd4&&(_0x28525d=_0x21123b[_0x4125c3*0x3],_0x54458e=_0x21123b[_0x4125c3*0x3+0x1],_0x570c94=_0x21123b[_0x4125c3*0x3+0x2],_0x46e685=Math['sqrt'](_0x28525d*_0x28525d+_0x54458e*_0x54458e+_0x570c94*_0x570c94),_0x46e685>0.00001&&(_0x28525d/=_0x46e685,_0x54458e/=_0x46e685,_0x570c94/=_0x46e685,_0x523f1c=Math['cos'](_0x46e685),_0x18b8d5=Math['sin'](_0x46e685),_0x53056b=(_0x28525d*_0x5599d9+_0x54458e*_0x11215f+_0x570c94*_0x3ddc9e)*(0x1-_0x523f1c),_0x305365=_0x5599d9*_0x523f1c+(_0x54458e*_0x3ddc9e-_0x570c94*_0x11215f)*_0x18b8d5+_0x28525d*_0x53056b,_0x9503c7=_0x11215f*_0x523f1c+(_0x570c94*_0x5599d9-_0x28525d*_0x3ddc9e)*_0x18b8d5+_0x54458e*_0x53056b,_0x500b93=_0x3ddc9e*_0x523f1c+(_0x28525d*_0x11215f-_0x54458e*_0x5599d9)*_0x18b8d5+_0x570c94*_0x53056b,_0x5599d9=_0x305365,_0x11215f=_0x9503c7,_0x3ddc9e=_0x500b93));_0x37db4c=_0x21542e+_0x5599d9*_0x21ba3,_0xeaf99=_0x171cd8+_0x11215f*_0x21ba3,_0x49d0aa=_0x11b1da+_0x3ddc9e*_0x21ba3;if(_0x21ba3>1e-9){_0x3c23a1=_0x465ad4[_0x4125c3],_0x2ff6a9=_0x3c23a1['y']-_0xe87aae,_0x3967c3=Math['sqrt'](_0x3c23a1['x']*_0x3c23a1['x']/_0x4b75e5+_0x2ff6a9*_0x2ff6a9/_0x3e2945+_0x3c23a1['z']*_0x3c23a1['z']/_0x3bf967);if(_0x3967c3>_0x12ee5d)_0x3967c3=_0x12ee5d;_0x2ff6a9=_0xeaf99-_0xe87aae,_0x375be3=Math['sqrt'](_0x37db4c*_0x37db4c/_0x4b75e5+_0x2ff6a9*_0x2ff6a9/_0x3e2945+_0x49d0aa*_0x49d0aa/_0x3bf967);if(_0x375be3<_0x3967c3-0.000001){_0x2ff6a9=_0x171cd8-_0xe87aae,_0xa109f=_0x21542e/_0x4b75e5,_0x204d2b=_0x2ff6a9/_0x3e2945,_0x5ab318=_0x11b1da/_0x3bf967,_0x29567a=Math['sqrt'](_0xa109f*_0xa109f+_0x204d2b*_0x204d2b+_0x5ab318*_0x5ab318);_0x29567a>1e-9&&(_0xa109f/=_0x29567a,_0x204d2b/=_0x29567a,_0x5ab318/=_0x29567a,_0x5e418d=_0x5599d9*_0xa109f+_0x11215f*_0x204d2b+_0x3ddc9e*_0x5ab318,_0x5e418d<0x0&&(_0x305365=_0x5599d9-_0x5e418d*_0xa109f,_0x9503c7=_0x11215f-_0x5e418d*_0x204d2b,_0x500b93=_0x3ddc9e-_0x5e418d*_0x5ab318,_0x30d436=Math['sqrt'](_0x305365*_0x305365+_0x9503c7*_0x9503c7+_0x500b93*_0x500b93),_0x30d436>0.001&&(_0x37db4c=_0x21542e+_0x305365/_0x30d436*_0x21ba3,_0xeaf99=_0x171cd8+_0x9503c7/_0x30d436*_0x21ba3,_0x49d0aa=_0x11b1da+_0x500b93/_0x30d436*_0x21ba3)));_0x2ff6a9=_0xeaf99-_0xe87aae,_0x375be3=Math['sqrt'](_0x37db4c*_0x37db4c/_0x4b75e5+_0x2ff6a9*_0x2ff6a9/_0x3e2945+_0x49d0aa*_0x49d0aa/_0x3bf967);_0x375be3<_0x3967c3-0.000001&&_0x375be3>1e-9&&(_0x4b1b80=_0x3967c3/_0x375be3,_0x37db4c*=_0x4b1b80,_0xeaf99=_0xe87aae+_0x2ff6a9*_0x4b1b80,_0x49d0aa*=_0x4b1b80,_0x305365=_0x37db4c-_0x21542e,_0x9503c7=_0xeaf99-_0x171cd8,_0x500b93=_0x49d0aa-_0x11b1da,_0x30d436=Math['sqrt'](_0x305365*_0x305365+_0x9503c7*_0x9503c7+_0x500b93*_0x500b93),_0x30d436>1e-9&&(_0x37db4c=_0x21542e+_0x305365/_0x30d436*_0x21ba3,_0xeaf99=_0x171cd8+_0x9503c7/_0x30d436*_0x21ba3,_0x49d0aa=_0x11b1da+_0x500b93/_0x30d436*_0x21ba3));if(_0x1935b6)_0x1935b6['push']++;}}_0x36a6c4={'x':_0x37db4c,'y':_0xeaf99,'z':_0x49d0aa};if(_0x4f5fac&&_0x21ba3>1e-9)try{_0x209a43=_0x4f5fac(_0x36a6c4);if(_0x209a43&&_0x209a43!==_0x36a6c4&&_0x4f5fac(_0x465ad4[_0x4125c3])===_0x465ad4[_0x4125c3]){_0x305365=_0x209a43['x']-_0x21542e,_0x9503c7=_0x209a43['y']-_0x171cd8,_0x500b93=_0x209a43['z']-_0x11b1da,_0x30d436=Math['sqrt'](_0x305365*_0x305365+_0x9503c7*_0x9503c7+_0x500b93*_0x500b93);if(_0x30d436>1e-9)_0x36a6c4={'x':_0x21542e+_0x305365/_0x30d436*_0x21ba3,'y':_0x171cd8+_0x9503c7/_0x30d436*_0x21ba3,'z':_0x11b1da+_0x500b93/_0x30d436*_0x21ba3};}}catch(_0x323f08){}_0x21542e=_0x36a6c4['x'],_0x171cd8=_0x36a6c4['y'],_0x11b1da=_0x36a6c4['z'],_0x37a070[_0x4125c3]=_0x36a6c4;}return _0x37a070;}_0x4570a7['_core']={'dirPrep':_0x45d6fb,'fixStrand':_0x736de1,'compare':_0x536f9e,'prepCam':_0x5c27b4,'cutIndex':_0x376ff3,'mkEnv':_0x31c27c,'project':_0x1fb456,'dilate':_0x5a21c8};var _0x187150=new WeakMap();function _0x234aef(){try{return state['_hair3Dneutral']||null;}catch(_0x3a2492){return null;}}function _0x5c27b9(){try{var _0x425939=_0x234aef(),_0x4b4ecd=_0x425939&&_0x425939['occ']&&_0x425939['occ']['probe']||state['hairOcc3D']&&state['hairOcc3D']['probe'];if(!_0x4b4ecd||!_0x4b4ecd['cams'])return[];var _0x5638e0=_0x4b4ecd['cams']['filter'](function(_0x5035a3){return _0x5035a3&&_0x5035a3['smp']&&_0x5035a3['iw']>0x0&&_0x5035a3['ih']>0x0&&_0x5035a3['s']>0x0&&_0x5035a3['sy']>0x0&&_0x4570a7['skip']['indexOf'](_0x5035a3['angle'])<0x0;}),_0x325663=_0x4219a9['REGROW'],_0x2e9455=null;try{if(_0x325663&&_0x325663['camShift']&&_0x325663['camShift']['photo']===_0x425939&&!(typeof MANNEQUIN!=='undefined'&&MANNEQUIN['on']))_0x2e9455=_0x325663['camShift']['by'];}catch(_0x6d627e){_0x2e9455=null;}var _0x1f5210=function(_0x4144cd){var _0x1a5285=_0x2e9455&&_0x2e9455[_0x4144cd['angle']];return _0x1a5285?Object['assign']({},_0x4144cd,{'cx':_0x4144cd['cx']+_0x1a5285['cx'],'crownY':_0x4144cd['crownY']+_0x1a5285['crownY']}):_0x4144cd;};return _0x5638e0['map'](function(_0x454005){return _0x1f5210(_0x523763(_0x454005));});function _0x523763(_0x2d390f){var _0x349448=state['hairMasks']&&state['hairMasks'][_0x2d390f['angle']],_0x1026ec=_0x349448&&_0x349448['orientation'];if(!_0x1026ec||typeof sampleOrientation!=='function')return _0x2d390f;var _0x5ce8be=_0x187150['get'](_0x2d390f);if(_0x5ce8be&&_0x5ce8be['ori']===_0x1026ec)return _0x5ce8be['cam'];var _0x182255=_0x349448['maskW']||_0x349448['w'],_0x4a1a6f=_0x349448['maskH']||_0x349448['h'],_0x524539=_0x182255/_0x349448['w'],_0x5a3dda=_0x4a1a6f/_0x349448['h'],_0x3bb6c3=_0x2d390f['smp'],_0x574d3a=[0x0,0x0],_0x2c06bb=Object['assign']({},_0x2d390f,{'dirAt':function(_0x1e8b1e,_0x55ffb1){if(!(_0x3bb6c3['at'](_0x1e8b1e,_0x55ffb1)>0x0))return null;var _0x3dc151=null;try{_0x3dc151=sampleOrientation(_0x1026ec,_0x1e8b1e*_0x524539,_0x182255,_0x55ffb1*_0x5a3dda);}catch(_0x25ec5b){_0x3dc151=null;}if(!_0x3dc151||!isFinite(_0x3dc151['angle'])||!isFinite(_0x3dc151['coherence']))return null;return _0x574d3a[0x0]=-_0x3dc151['angle'],_0x574d3a[0x1]=_0x3dc151['coherence'],_0x574d3a;}});return _0x187150['set'](_0x2d390f,{'ori':_0x1026ec,'cam':_0x2c06bb}),_0x2c06bb;}}catch(_0x39aa91){return[];}}function _0x21a498(){try{var _0xdbd5bd=_0x234aef(),_0x21acd7=typeof getScalpEllipsoid==='function'?getScalpEllipsoid():null;if(!_0xdbd5bd||!_0x21acd7||!(_0x21acd7['a']>0x0)||!isFinite(_0xdbd5bd['CY'])||!isFinite(_0xdbd5bd['yTop']))return null;var _0x1ce4eb=0x0;try{_0x1ce4eb=typeof modelCmPerUnit==='function'?modelCmPerUnit():state['cmPerUnit']||0x0;}catch(_0x324b64){}return{'CY':_0xdbd5bd['CY'],'yTop':_0xdbd5bd['yTop'],'a':_0x21acd7['a'],'b':_0x21acd7['b'],'c':_0x21acd7['c'],'cm':_0x1ce4eb>0x0?_0x1ce4eb:0x13};}catch(_0x48d723){return null;}}function _0x5636c3(){try{if(state['specAppliedId']&&state['specAppliedId']!=='__original__')return!![];}catch(_0x4b804d){}try{if(_0x4219a9['FLOW_SPEC']&&_0x4219a9['FLOW_SPEC']['nativeState']&&_0x4219a9['FLOW_SPEC']['nativeState']['id'])return!![];}catch(_0x23f4a3){}return![];}function _0x43b065(){try{var _0x26f51a=_0x4219a9['REGROW'],_0x1f4cf8=_0x26f51a&&_0x26f51a['base']&&_0x26f51a['base']['sections'],_0x4cabf2;if(!_0x1f4cf8)return![];for(_0x4cabf2 in _0x1f4cf8)if(state['sections'][_0x4cabf2]&&isFinite(_0x1f4cf8[_0x4cabf2]['length'])&&+state['sections'][_0x4cabf2]['length']>+_0x1f4cf8[_0x4cabf2]['length']+_0x4570a7['lenSlack'])return!![];}catch(_0x14ac30){}return![];}var _0x36a69f={'front':'정면','left':'왼쪽','right':'오른쪽','back':'뒤'};function _0x51442e(_0x56691a){if(_0x36a69f[_0x56691a])return _0x36a69f[_0x56691a];var _0x510b7b=/^v(m?)(\d+)$/['exec'](_0x56691a||'');return _0x510b7b?'360\x20'+(_0x510b7b[0x1]?'−':'+')+_0x510b7b[0x2]+'°':String(_0x56691a);}var _0x14729f=['front','left','right','back'];function _0x582738(_0x554913){return _0x554913['slice']()['sort'](function(_0x48ddf5,_0x188809){var _0x10690b=_0x14729f['indexOf'](_0x48ddf5['angle']),_0x9dc697=_0x14729f['indexOf'](_0x188809['angle']);return(_0x10690b<0x0?0x63:_0x10690b)-(_0x9dc697<0x0?0x63:_0x9dc697);});}_0x4570a7['run']=function(){_0x4755e6['err']=null;try{var _0x5329a9=_0x5c27b9(),_0x2119ea=_0x21a498();if(!_0x5329a9['length']||!_0x2119ea)return _0x4755e6['err']='사진\x20카메라가\x20없음(사진\x20분석\x20전이거나\x20점유\x20프로브가\x20꺼져\x20있음)',_0x4755e6['views']=[],null;var _0x296806=_0x4219a9['STRAND_BUDGET'],_0x43c9f0=_0x296806?_0x296806['forceFull']:![],_0x4f5a5f=null,_0x21a09a=null;if(!_0x4570a7['fromAdjust']&&_0x4570a7['fromFinal']!==![]&&_0x4219a9['MOBILE_DIET']&&typeof _0x4219a9['MOBILE_DIET']['finalStrands']==='function'){try{_0x21a09a=_0x4219a9['MOBILE_DIET']['finalStrands']();}catch(_0x119956){_0x21a09a=null,console['warn'](_0x432406+'\x20완성본\x20못\x20얻음\x20—\x20전체\x20가닥으로',_0x119956);}if(_0x21a09a)_0x4f5a5f=_0x21a09a['list'];}if(!_0x4f5a5f){if(_0x296806&&!_0x4570a7['fromAdjust'])_0x296806['forceFull']=!![];try{_0x4f5a5f=computeAdjustedHair3DStrands();}finally{if(_0x296806)_0x296806['forceFull']=_0x43c9f0;}}_0x4755e6['src']=_0x21a09a?'3D\x20결과\x20화면\x20최종('+_0x21a09a['how']+')':_0x296806&&!_0x4570a7['fromAdjust']?'3D\x20결과(전체\x20가닥\x20·\x20완성본\x20아님)':'조정\x20화면\x20가닥';if(!_0x4f5a5f||!_0x4f5a5f['length'])return _0x4755e6['err']='가닥이\x20없음',_0x4755e6['views']=[],null;var _0x4a86e5=_0x5d136f(),_0x2c1e11=_0x582738(_0x536f9e(_0x4f5a5f,_0x5329a9,_0x2119ea,_0x4570a7));if(_0x4570a7['dir'])try{_0x45d6fb(_0x4f5a5f,_0x5329a9,_0x2119ea,_0x4570a7)['forEach'](function(_0xca6fdb){var _0x2d5c35=_0x2c1e11['filter'](function(_0x5092d5){return _0x5092d5['angle']===_0xca6fdb['angle'];})[0x0];if(_0x2d5c35)_0x2d5c35['dir']={'MIS':_0xca6fdb['MIS'],'compared':_0xca6fdb['compared'],'off':_0xca6fdb['off'],'medDeg':_0xca6fdb['medDeg'],'cohMed':_0xca6fdb['cohMed'],'cohSeen':_0xca6fdb['cohSeen']};});}catch(_0x4cbe56){_0x4755e6['err']='결\x20대조\x20실패:\x20'+(_0x4cbe56&&_0x4cbe56['message']||_0x4cbe56);}_0x4755e6['ms']=_0x5d136f()-_0x4a86e5,_0x4755e6['views']=_0x2c1e11,_0x4755e6['strands']=_0x4f5a5f['length'],_0x4755e6['at']=new Date()['toTimeString']()['slice'](0x0,0x8),_0x4755e6['style']=_0x5636c3(),_0x4755e6['trimOn']=!!(_0x4570a7['trim']&&_0x47b0a0());if(_0x4570a7['fixDir'])_0x3b258b();try{console['log'](_0x4570a7['lines']()['join']('\x0a'));}catch(_0x421ebe){}return _0x2c1e11;}catch(_0x3ef972){return _0x4755e6['err']=String(_0x3ef972&&_0x3ef972['message']||_0x3ef972),_0x4755e6['views']=[],null;}};function _0x2b18f9(_0xc6518e){return(_0xc6518e>=0x0?'+':'−')+Math['abs'](_0xc6518e)['toFixed'](0x1);}function _0x469670(_0x35071f){var _0x43d473=_0x51442e(_0x35071f['angle'])+'\x20—\x20겹침\x20'+Math['round'](_0x35071f['iou']*0x64)+'%\x20·\x20넘침\x20'+(_0x35071f['overPct']*0x64)['toFixed'](0x1)+'%\x20·\x20빔\x20'+(_0x35071f['underPct']*0x64)['toFixed'](0x1)+'%';if(_0x35071f['ext'])_0x43d473+='\x20·\x20윤곽\x20끝(cm\x20·\x20+는\x203D가\x20더\x20나감)\x20위\x20'+_0x2b18f9(_0x35071f['ext']['top'])+'\x20/\x20아래\x20'+(_0x35071f['ext']['bottom']==null?'사진\x20밖':_0x2b18f9(_0x35071f['ext']['bottom']))+'\x20/\x20사진\x20왼쪽\x20'+_0x2b18f9(_0x35071f['ext']['left'])+'\x20/\x20사진\x20오른쪽\x20'+_0x2b18f9(_0x35071f['ext']['right']);if(_0x35071f['dir'])_0x43d473+='\x20·\x20결:\x20비교한\x20칸\x20'+_0x35071f['dir']['compared']+'\x20·\x20어긋난\x20뭉치\x20칸\x20'+_0x35071f['dir']['off']+(_0x35071f['dir']['compared']?'('+(_0x35071f['dir']['off']/_0x35071f['dir']['compared']*0x64)['toFixed'](0x1)+'%)':'')+(_0x35071f['dir']['medDeg']!=null?'\x20·\x20어긋남\x20중앙\x20'+_0x35071f['dir']['medDeg']['toFixed'](0x0)+'°':'')+(_0x35071f['dir']['cohMed']!=null?'\x20·\x20사진\x20결\x20또렷함\x20중앙\x20'+_0x35071f['dir']['cohMed']['toFixed'](0x2)+'(칸\x20'+_0x35071f['dir']['cohSeen']+')':'');else{if(_0x4570a7['dir'])_0x43d473+='\x20·\x20결:\x20이\x20사진은\x20결\x20정보\x20없음';}return _0x43d473;}_0x4570a7['lines']=function(){var _0x3dc8be=[];if(!_0x4755e6['at']&&!_0x4755e6['err'])return _0x3dc8be['push'](_0x432406+'\x20아직\x20안\x20함\x20—\x20조정\x20화면의\x20[원본\x20대조]\x20버튼\x20·\x20윤곽\x20밖\x20잘라내기\x20'+(_0x4570a7['trim']?'켜짐':'꺼짐')),_0x3dc8be;if(_0x4755e6['err'])return _0x3dc8be['push'](_0x432406+'\x20⚠\x20'+_0x4755e6['err']),_0x3dc8be;return _0x3dc8be['push'](_0x432406+'\x20'+_0x4755e6['at']+'\x20·\x20'+(_0x4755e6['src']||'')+'\x20가닥\x20'+_0x4755e6['strands']+'개\x20·\x20사진\x20'+_0x4755e6['views']['length']+'장\x20·\x20'+Math['round'](_0x4755e6['ms'])+'ms\x20·\x20여유\x20'+_0x4570a7['tolCm']+'cm\x20·\x20비율은\x20사진의\x20머리\x20넓이\x20대비'+'\x20·\x20가림\x20'+(_0x4570a7['occ']?'모형\x20씀(두피\x20타원·턱/귀·목\x20기둥)':_0x4570a7['facing']?'<b>카메라\x20보기</b>\x20—\x20카메라를\x20향한\x20쪽\x20점만(cos\x20≥\x20'+_0x4570a7['facingMin']+'\x20·\x20예전\x20모든\x20점\x20PHOTO_CHECK.facing=false)':'안\x20씀\x20—\x20모든\x20점을\x20그대로\x20비춤(넘침에\x20뒤쪽\x20머리도\x20들어감\x20·\x20예전\x20PHOTO_CHECK.occ=true)')+(_0x4755e6['style']?'\x20·\x20⚠\x20스타일이\x20걸려\x20있음(원본과\x20다른\x20것이\x20당연)':'')+'\x20·\x20윤곽\x20밖\x20잘라내기\x20'+(_0x4570a7['trim']?_0x4755e6['trimWhy']?'쉼('+_0x4755e6['trimWhy']+')':'켜짐\x20—\x20자른\x20가닥\x20'+_0x4755e6['trimCut']+'개\x20·\x20잘라\x20낸\x20길이\x20합\x20'+Math['round'](_0x4755e6['trimLen']*(_0x21a498()?_0x21a498()['cm']:0x13))+'cm\x20·\x20'+Math['round'](_0x4755e6['trimMs'])+'ms':'꺼짐')+'\x20·\x20결\x20맞추기\x20'+(_0x4570a7['fixDir']?_0x4755e6['fixWhy']?'쉼('+_0x4755e6['fixWhy']+')':'켜짐\x20—\x20돌린\x20가닥\x20'+_0x4755e6['fixStr']+'개(마디\x20'+_0x4755e6['fixSeg']+'\x20·\x20두상에\x20막혀\x20눕힌\x20마디\x20'+_0x4755e6['fixPush']+')\x20·\x20'+Math['round'](_0x4755e6['fixMs'])+'ms\x20·\x20기준\x20'+_0x4570a7['dirWarn']+'°\x20·\x20사진\x20결\x20또렷함\x20'+_0x4570a7['dirCoh']+'\x20이상':'꺼짐')),_0x4755e6['views']['forEach'](function(_0x17a000){_0x3dc8be['push']('\x20\x20\x20'+_0x469670(_0x17a000));}),_0x3dc8be;};function _0x47b0a0(){_0x4755e6['trimWhy']='';if(!_0x4570a7['on']||!_0x4570a7['trim'])return![];if(_0x5636c3())return _0x4755e6['trimWhy']='스타일이\x20걸려\x20있음',![];if(_0x43b065())return _0x4755e6['trimWhy']='길이를\x20원본보다\x20늘림',![];return!![];}var _0xe76a42=new WeakMap(),_0x408b44=null;function _0x198a93(_0x282c9e){var _0xe9f707=_0xe76a42['get'](_0x282c9e);if(_0xe9f707&&_0xe9f707['ver']===_0xedb67f)return _0xe9f707['out'];var _0x4785f3=_0x5c27b9(),_0x4b0acb=_0x21a498();if(!_0x4785f3['length']||!_0x4b0acb||!_0x282c9e||!_0x282c9e['length'])return _0x282c9e;var _0x2df99a=_0x5d136f(),_0x254af6=_0x31c27c(_0x4b0acb),_0x786146=_0x4785f3['map'](function(_0xe6cb84){return _0x5c27b4(_0xe6cb84,_0x254af6,_0x4570a7,_0x4570a7['trimTolCm']);}),_0xfa6f9f=[0x0,0x0],_0x499040=_0x282c9e['length'],_0x3bcd51=new Array(_0x499040),_0x5dfc52,_0x4ca610,_0x15f6b5,_0x238e83,_0x4e0644,_0x335845=0x0,_0x4e0b2c=0x0;for(_0x5dfc52=0x0;_0x5dfc52<_0x499040;_0x5dfc52++){_0x4ca610=_0x282c9e[_0x5dfc52],_0x15f6b5=_0x4ca610&&_0x4ca610['pts'],_0x3bcd51[_0x5dfc52]=_0x4ca610;if(!_0x15f6b5||_0x15f6b5['length']<=_0x4570a7['keepPts'])continue;_0x238e83=_0x376ff3(_0x15f6b5,_0x786146,_0x254af6,_0x4570a7,_0xfa6f9f);if(_0x238e83>=_0x15f6b5['length'])continue;for(_0x4e0644=_0x238e83;_0x4e0644<_0x15f6b5['length'];_0x4e0644++)_0x4e0b2c+=Math['hypot'](_0x15f6b5[_0x4e0644]['x']-_0x15f6b5[_0x4e0644-0x1]['x'],_0x15f6b5[_0x4e0644]['y']-_0x15f6b5[_0x4e0644-0x1]['y'],_0x15f6b5[_0x4e0644]['z']-_0x15f6b5[_0x4e0644-0x1]['z']);var _0xad3d9=_0x15f6b5['slice'](0x0,_0x238e83);try{_0xad3d9['_pre']=_0x15f6b5['_pre']&&_0x15f6b5['_pre']['length']===_0x15f6b5['length']?_0x15f6b5['_pre']['slice'](0x0,_0x238e83):_0xad3d9;}catch(_0x51eb0d){}var _0x27cac4=Object['assign']({},_0x4ca610,{'pts':_0xad3d9});try{if(_0x4ca610['colors']&&_0x4ca610['colors']['length']===_0x15f6b5['length'])_0x27cac4['colors']=_0x4ca610['colors']['slice'](0x0,_0x238e83);if(_0x4ca610['srcColors']&&_0x4ca610['srcColors']['length']===_0x15f6b5['length'])_0x27cac4['srcColors']=_0x4ca610['srcColors']['slice'](0x0,_0x238e83);}catch(_0x4fa4f5){}_0x3bcd51[_0x5dfc52]=_0x27cac4,_0x335845++;}return _0x4755e6['trimCut']=_0x335845,_0x4755e6['trimLen']=_0x4e0b2c,_0x4755e6['trimMs']=_0x5d136f()-_0x2df99a,_0xe76a42['set'](_0x282c9e,{'ver':_0xedb67f,'out':_0x3bcd51}),_0x3bcd51;}function _0x3b258b(){_0x4755e6['fixWhy']='';if(!_0x4570a7['on']||!_0x4570a7['fixDir'])return![];if(_0x5636c3())return _0x4755e6['fixWhy']='스타일이\x20걸려\x20있음',![];return!![];}var _0xf1b1ce=new WeakMap();function _0x339261(_0xcde69d){var _0x27a738=_0xf1b1ce['get'](_0xcde69d);if(_0x27a738&&_0x27a738['ver']===_0xedb67f)return _0x27a738['out'];var _0x171fc5=_0x5c27b9()['filter'](function(_0xf90147){return typeof _0xf90147['dirAt']==='function';}),_0x534be1=_0x21a498();if(!_0x171fc5['length']||!_0x534be1||!_0xcde69d||!_0xcde69d['length'])return _0xcde69d;var _0x55f541=_0x5d136f(),_0x375874=_0x31c27c(_0x534be1),_0x3ae1ec=_0x45d6fb(_0xcde69d,_0x171fc5,_0x375874,_0x4570a7)['filter'](function(_0x37e705){return _0x37e705['off']>0x0;}),_0x35f502=[0x0,0x0],_0x3dac6f={'seg':0x0,'push':0x0};try{_0x375874['neck']=_0x4219a9['REGROW']&&typeof _0x4219a9['REGROW']['neckPush']==='function'?_0x4219a9['REGROW']['neckPush']:null;}catch(_0x52571b){_0x375874['neck']=null;}var _0x3b7c13=_0xcde69d['length'],_0x23f54b=_0xcde69d,_0x386358,_0x3f473b,_0x2ebf9c,_0x55dffb,_0x9323ed=0x0;if(_0x3ae1ec['length']){_0x23f54b=new Array(_0x3b7c13);for(_0x386358=0x0;_0x386358<_0x3b7c13;_0x386358++){_0x3f473b=_0xcde69d[_0x386358],_0x2ebf9c=_0x3f473b&&_0x3f473b['pts'],_0x23f54b[_0x386358]=_0x3f473b;if(!_0x2ebf9c||_0x2ebf9c['length']<0x3)continue;_0x55dffb=_0x736de1(_0x2ebf9c,_0x3ae1ec,_0x375874,_0x4570a7,_0x35f502,_0x3dac6f);if(_0x55dffb===_0x2ebf9c)continue;try{_0x55dffb['_pre']=_0x2ebf9c['_pre']||_0x2ebf9c;}catch(_0x5ec7d1){}_0x23f54b[_0x386358]=Object['assign']({},_0x3f473b,{'pts':_0x55dffb}),_0x9323ed++;}}return _0x4755e6['fixStr']=_0x9323ed,_0x4755e6['fixSeg']=_0x3dac6f['seg'],_0x4755e6['fixPush']=_0x3dac6f['push'],_0x4755e6['fixMs']=_0x5d136f()-_0x55f541,_0xf1b1ce['set'](_0xcde69d,{'ver':_0xedb67f,'out':_0x23f54b}),_0x23f54b;}_0x4570a7['_apply']=function(_0x5ceaa8){try{if(_0x4570a7['trim']||_0x4570a7['fixDir']){var _0x425186=_0x234aef();if(_0x408b44&&_0x425186!==_0x408b44)return _0x4570a7['trim']=![],_0x4570a7['fixDir']=![],_0x408b44=null,_0xedb67f++,_0x1bbea5(),_0x5ceaa8;if(_0x4570a7['fixDir']&&_0x3b258b())_0x5ceaa8=_0x339261(_0x5ceaa8);if(_0x4570a7['trim']&&_0x47b0a0())_0x5ceaa8=_0x198a93(_0x5ceaa8);}}catch(_0x1af226){_0x4755e6['err']=String(_0x1af226&&_0x1af226['message']||_0x1af226);}return _0x5ceaa8;},_0x4570a7['_cams']=function(){return _0x5c27b9();},_0x4570a7['_env']=function(){return _0x21a498();},_0x4570a7['_sigTail']=function(){try{return'|pc'+(_0x4570a7['on']&&(_0x4570a7['trim']||_0x4570a7['fixDir'])?_0xedb67f+(_0x5636c3()?'s':(_0x4570a7['trim']?_0x43b065()?'l':'t':'')+(_0x4570a7['fixDir']?'d':'')):0x0);}catch(_0x117508){return'';}};function _0x2323be(){try{if(typeof ADJ_CACHE!=='undefined'&&ADJ_CACHE['bump'])ADJ_CACHE['bump']();}catch(_0x2981ec){}try{if(typeof currentScreen!=='undefined'&&currentScreen==='adjust'&&typeof renderAdjustFrame==='function')renderAdjustFrame();}catch(_0x130124){}}_0x4570a7['setFixDir']=function(_0x311dc3){return _0x4570a7['fixDir']=_0x311dc3==null?!_0x4570a7['fixDir']:!!_0x311dc3,_0x408b44=_0x4570a7['trim']||_0x4570a7['fixDir']?_0x234aef():null,_0xedb67f++,_0x2323be(),_0x1bbea5(),_0x4570a7['fixDir'];},_0x4570a7['setTrim']=function(_0x178490){return _0x4570a7['trim']=_0x178490==null?!_0x4570a7['trim']:!!_0x178490,_0x408b44=_0x4570a7['trim']||_0x4570a7['fixDir']?_0x234aef():null,_0xedb67f++,_0x2323be(),_0x1bbea5(),_0x4570a7['trim'];},_0x4570a7['refresh']=function(){_0xedb67f++,_0x2323be();};var _0x4f834a=0x2000;function _0x14341c(_0x615342){return _0x615342=Math['round'](_0x615342*_0x4f834a),_0x615342<-0x7fff?-0x7fff:_0x615342>0x7fff?0x7fff:_0x615342;}function _0x5c4d95(_0x223204,_0xa1b79a){var _0x17480a=[],_0x216e28,_0x5d0868,_0x11ad64,_0x3ecb2d,_0x359604,_0xbac199;for(_0x216e28=0x0;_0x216e28<_0x223204['length'];_0x216e28++){_0x11ad64=_0x223204[_0x216e28]&&_0x223204[_0x216e28]['pts'],_0x3ecb2d=_0x11ad64?_0x11ad64['length']:0x0;if(!_0x3ecb2d)continue;_0xbac199=_0xa1b79a>0x1?Math['floor']((_0x3ecb2d-0x1)/_0xa1b79a)+0x1+((_0x3ecb2d-0x1)%_0xa1b79a?0x1:0x0):_0x3ecb2d;if(_0xbac199>0xffff)_0xbac199=0xffff;_0x359604=0x0;for(_0x5d0868=0x0;_0x5d0868<_0x3ecb2d&&_0x359604<_0xbac199;_0x5d0868+=_0xa1b79a){_0x17480a['push'](_0x11ad64[_0x5d0868]['t']===undefined?-0x1:_0x11ad64[_0x5d0868]['t']),_0x359604++;}_0x359604<_0xbac199&&(_0x17480a['push'](_0x11ad64[_0x3ecb2d-0x1]['t']===undefined?-0x1:_0x11ad64[_0x3ecb2d-0x1]['t']),_0x359604++);}return new Float64Array(_0x17480a);}function _0x3c6f9d(_0x57b9de,_0x2d0944,_0x2348fc){var _0x4c0dae=_0x57b9de['length'],_0x476494=new Uint16Array(_0x4c0dae),_0x271f0f=new Uint8Array(_0x4c0dae),_0x204e1c=new Uint8Array(_0x4c0dae),_0x2592b9=0x0,_0x47d5cf,_0x5b42d9,_0x5c9a41,_0x24a524,_0x499b00;for(_0x47d5cf=0x0;_0x47d5cf<_0x4c0dae;_0x47d5cf++){_0x5c9a41=_0x57b9de[_0x47d5cf]&&_0x57b9de[_0x47d5cf]['pts'],_0x24a524=_0x5c9a41?_0x5c9a41['length']:0x0,_0x499b00=_0x24a524?_0x2d0944>0x1?Math['floor']((_0x24a524-0x1)/_0x2d0944)+0x1+((_0x24a524-0x1)%_0x2d0944?0x1:0x0):_0x24a524:0x0;if(_0x499b00>0xffff)_0x499b00=0xffff;_0x476494[_0x47d5cf]=_0x499b00,_0x2592b9+=_0x499b00;}var _0xa392a2=new Int16Array(_0x2592b9*0x3),_0x4df7b8=0x0,_0x5a4e04,_0x42b3ed;for(_0x47d5cf=0x0;_0x47d5cf<_0x4c0dae;_0x47d5cf++){_0x5a4e04=_0x57b9de[_0x47d5cf],_0x5c9a41=_0x5a4e04&&_0x5a4e04['pts'];if(!_0x5c9a41)continue;_0x24a524=_0x5c9a41['length'],_0x42b3ed=0x0;for(_0x5b42d9=0x0;_0x5b42d9<_0x24a524&&_0x42b3ed<_0x476494[_0x47d5cf];_0x5b42d9+=_0x2d0944){_0xa392a2[_0x4df7b8++]=_0x14341c(_0x5c9a41[_0x5b42d9]['x']),_0xa392a2[_0x4df7b8++]=_0x14341c(_0x5c9a41[_0x5b42d9]['y']),_0xa392a2[_0x4df7b8++]=_0x14341c(_0x5c9a41[_0x5b42d9]['z']),_0x42b3ed++;}_0x42b3ed<_0x476494[_0x47d5cf]&&(_0xa392a2[_0x4df7b8++]=_0x14341c(_0x5c9a41[_0x24a524-0x1]['x']),_0xa392a2[_0x4df7b8++]=_0x14341c(_0x5c9a41[_0x24a524-0x1]['y']),_0xa392a2[_0x4df7b8++]=_0x14341c(_0x5c9a41[_0x24a524-0x1]['z']),_0x42b3ed++),_0x271f0f[_0x47d5cf]=_0x2348fc?_0x2348fc(_0x5a4e04['sec']):0xff,_0x204e1c[_0x47d5cf]=(_0x5a4e04['mannequin']?0x1:0x0)|(_0x5a4e04['fringe']?0x2:0x0)|(_0x5a4e04['regrown']?0x4:0x0);}return{'cnt':_0x476494,'sec':_0x271f0f,'fl':_0x204e1c,'D':_0xa392a2['subarray'](0x0,_0x4df7b8)};}_0x4570a7['buildExport']=function(){var _0x285df9=[],_0x4c19ef=[],_0x1d03f4=0x0,_0x26d975=_0x4219a9['REGROW'],_0x5b76b9=_0x4219a9['FLOW_SPEC'],_0x2d0f8d=_0x4219a9['COMB3D'],_0x200565=_0x21a498(),_0x5a6b78=_0x5c27b9();function _0x2f25f2(_0x6abfe4,_0x4f8c4a,_0x14f493){var _0x4a9bfc=new Uint8Array(_0x4f8c4a['buffer'],_0x4f8c4a['byteOffset'],_0x4f8c4a['byteLength']);_0x285df9['push'](Object['assign']({'name':_0x6abfe4,'off':_0x1d03f4,'len':_0x4a9bfc['length'],'type':_0x4f8c4a['constructor']['name']},_0x14f493||{})),_0x4c19ef['push'](_0x4a9bfc),_0x1d03f4+=_0x4a9bfc['length'],_0x1d03f4%0x2&&(_0x4c19ef['push'](new Uint8Array(0x1)),_0x1d03f4++);}var _0x24885e=[];try{_0x24885e=SECTION_ORDER['slice']();}catch(_0x530a86){}function _0x46e759(_0xaa7a3f){var _0x2ac1e2=_0x24885e['indexOf'](_0xaa7a3f);return _0x2ac1e2<0x0?0xff:_0x2ac1e2;}var _0xf7085b={'magic':'GYDBG','v':0x1,'at':new Date()['toISOString'](),'ua':typeof navigator!=='undefined'?navigator['userAgent']:'','qs':_0x4f834a,'env':_0x200565,'sections':null,'styling':null,'order':_0x24885e,'notes':[]};try{if(typeof STAGE_TAG!=='undefined')_0xf7085b['tagViews']=STAGE_TAG['views']['slice']();}catch(_0x433edb){}try{_0xf7085b['sections']=JSON['parse'](JSON['stringify'](state['sections'])),_0xf7085b['styling']=JSON['parse'](JSON['stringify'](state['stylingByView']||state['styling']||null)),_0xf7085b['fade']=state['fade']||null,_0xf7085b['view']=state['currentViewAngle'];}catch(_0x1d5592){}try{_0xf7085b['mq']=!!MANNEQUIN['on'],_0xf7085b['specApplied']=state['specAppliedId']||null,_0xf7085b['curl']=state['_globalCurl'];}catch(_0x490778){}try{_0xf7085b['native']=_0x5b76b9&&_0x5b76b9['nativeState']?{'id':_0x5b76b9['nativeState']['id'],'shaped':_0x5b76b9['nativeState']['shaped']}:null;}catch(_0x22af4f){}try{_0xf7085b['comb']=_0x2d0f8d?{'samples':_0x2d0f8d['samples']['length'],'sweeps':_0x2d0f8d['sweeps']?_0x2d0f8d['sweeps']['length']:0x0,'level':_0x2d0f8d['sweepLevel']}:null;}catch(_0x1ba6d7){}try{_0xf7085b['cfg']=_0x5b76b9?JSON['parse'](JSON['stringify'](_0x5b76b9,function(_0x299ce0,_0x39140f){return typeof _0x39140f==='function'||_0x299ce0==='stats'||_0x299ce0==='_core'||_0x299ce0==='nativeState'||_0x299ce0==='_st'?undefined:_0x39140f;})):null;}catch(_0x313bb6){}try{_0xf7085b['pc']={'trim':_0x4570a7['trim'],'fixDir':_0x4570a7['fixDir']};}catch(_0x241c3c){}try{if(typeof DEVICE_AUDIT!=='undefined')_0xf7085b['devices']=DEVICE_AUDIT['list']();}catch(_0x326ac3){}try{if(_0x26d975&&_0x26d975['model']&&_0x26d975['model']['strands']&&_0x26d975['model']['strands']['length']){var _0x447957=_0x3c6f9d(_0x26d975['model']['strands'],0x2,_0x46e759);_0x2f25f2('rg.cnt',_0x447957['cnt']),_0x2f25f2('rg.sec',_0x447957['sec']),_0x2f25f2('rg.pts',_0x447957['D'],{'stride':0x2});try{_0x2f25f2('rg.tag',_0x5c4d95(_0x26d975['model']['strands'],0x2),{'stride':0x2});}catch(_0xdfcc77){}_0xf7085b['regrown']={'n':_0x26d975['model']['strands']['length'],'on':!!_0x26d975['on'],'CY':_0x26d975['model']['CY']};}else _0xf7085b['notes']['push']('다시\x20기른\x20모델\x20없음');}catch(_0x119af0){_0xf7085b['notes']['push']('rg:\x20'+_0x119af0['message']);}try{var _0x40ecaf=_0x26d975&&_0x26d975['src']&&_0x26d975['src']['strands'];if(_0x40ecaf&&_0x40ecaf['length']){var _0x14ce92=_0x3c6f9d(_0x40ecaf,0x2,_0x46e759),_0x5b3777=new Uint8Array(_0x40ecaf['length']),_0x257650=new Uint8Array(_0x40ecaf['length']),_0x23a3d8=['front','left','right','back'];for(var _0x58e720=0x0;_0x58e720<_0x40ecaf['length'];_0x58e720++){_0x5b3777[_0x58e720]=_0x40ecaf[_0x58e720]&&_0x40ecaf[_0x58e720]['mirrored']?0x1:0x0;var _0x15717a=_0x40ecaf[_0x58e720]?_0x23a3d8['indexOf'](_0x40ecaf[_0x58e720]['srcAngle']):-0x1;_0x257650[_0x58e720]=_0x15717a<0x0?0xff:_0x15717a;}_0x2f25f2('lift.cnt',_0x14ce92['cnt']),_0x2f25f2('lift.sec',_0x14ce92['sec']),_0x2f25f2('lift.mir',_0x5b3777),_0x2f25f2('lift.view',_0x257650),_0x2f25f2('lift.pts',_0x14ce92['D'],{'stride':0x2});try{_0x2f25f2('lift.tag',_0x5c4d95(_0x40ecaf,0x2),{'stride':0x2});}catch(_0x187576){}_0xf7085b['lift']={'n':_0x40ecaf['length'],'view':'lift.view\x200\x20front\x201\x20left\x202\x20right\x203\x20back\x20255\x20기타','stat':_0x26d975['liftStat']||null};}}catch(_0x160fd2){_0xf7085b['notes']['push']('lift:\x20'+_0x160fd2['message']);}try{if(_0x26d975&&_0x26d975['model']&&_0x26d975['model']['strands']&&_0x26d975['model']['strands']['length']){var _0x4ce38d=_0x26d975['model']['strands'],_0x54fe7e=_0x4ce38d['length'],_0x9bff75={'mask':0x1,'cap':0x2,'tip':0x3,'max':0x4},_0x2245eb=new Uint8Array(_0x54fe7e*0x4),_0x12a54b=new Float32Array(_0x54fe7e*0x8),_0x4f2d18=[],_0x28a8b7=[],_0x291bfa=0x0,_0x1adfd7,_0x1645fe;for(_0x1adfd7=0x0;_0x1adfd7<_0x54fe7e;_0x1adfd7++){_0x1645fe=_0x4ce38d[_0x1adfd7]&&_0x4ce38d[_0x1adfd7]['rg'];if(!_0x1645fe)continue;_0x2245eb[_0x1adfd7*0x4]=_0x9bff75[_0x1645fe['stop']]||0x0,_0x2245eb[_0x1adfd7*0x4+0x1]=_0x1645fe['free']?0x1:0x0,_0x2245eb[_0x1adfd7*0x4+0x2]=_0x1645fe['est0']|0x0,_0x2245eb[_0x1adfd7*0x4+0x3]=_0x1645fe['trace']?0x1:0x0,_0x12a54b[_0x1adfd7*0x8]=_0x1645fe['sOn']||0x0,_0x12a54b[_0x1adfd7*0x8+0x1]=_0x1645fe['sFree']||0x0,_0x12a54b[_0x1adfd7*0x8+0x2]=_0x1645fe['cap']||0x0,_0x12a54b[_0x1adfd7*0x8+0x3]=_0x1645fe['stp']||0x0,_0x12a54b[_0x1adfd7*0x8+0x4]=_0x1645fe['nEst']||0x0,_0x12a54b[_0x1adfd7*0x8+0x5]=_0x1645fe['nBack']||0x0,_0x12a54b[_0x1adfd7*0x8+0x6]=_0x1645fe['nNeck']||0x0,_0x12a54b[_0x1adfd7*0x8+0x7]=typeof _0x1645fe['den']==='number'?_0x1645fe['den']:-0x1,_0x1645fe['trace']&&_0x291bfa<0x5b8d80&&(_0x4f2d18['push'](_0x1645fe['trace']),_0x28a8b7['push'](_0x1adfd7,_0x1645fe['trace']['length']),_0x291bfa+=_0x1645fe['trace']['length']);}var _0x42778f=new Float32Array(_0x54fe7e),_0x1bfdef=new Uint8Array(_0x54fe7e);for(_0x1adfd7=0x0;_0x1adfd7<_0x54fe7e;_0x1adfd7++){_0x1645fe=_0x4ce38d[_0x1adfd7]&&_0x4ce38d[_0x1adfd7]['rg'];if(!_0x1645fe)continue;_0x42778f[_0x1adfd7]=typeof _0x1645fe['t']==='number'?_0x1645fe['t']:-0x1,_0x1bfdef[_0x1adfd7]=_0x1645fe['flip']|0x0;}_0x2f25f2('rg.mi',_0x2245eb),_0x2f25f2('rg.mf',_0x12a54b),_0x2f25f2('rg.t',_0x42778f),_0x2f25f2('rg.flip',_0x1bfdef),_0xf7085b['rgMeta']={'mi':'stop(1영역밖\x202길이상한\x203끝높이\x204걸음상한),free,est0,traced','mf':'sOn,sFree,cap,stp,nEst,nBack,nNeck,den','t':'뿌리\x20자리\x20두께(모델\x20단위)','flip':'0\x20안\x20뒤집음\x201\x20뒤집음\x202\x20얇아서\x20안\x20뒤집음(아래\x20그대로)\x203\x20얇아서\x20옆으로\x20눕힘','traced':_0x4f2d18['length'],'trace':'걸음마다\x2011값:\x20단계(0두피위\x201두피밖\x202곧게내림),결못읽음,쓴사진수,주로쓴사진(0..),결또렷함%,사진끼리벌어진각°,막음(1앞쏠림\x202목),머리영역표,x,y,z'};if(_0x4f2d18['length']){var _0x84bd25=new Float32Array(_0x291bfa),_0x22666b=0x0;_0x4f2d18['forEach'](function(_0x38b73c){_0x84bd25['set'](_0x38b73c,_0x22666b),_0x22666b+=_0x38b73c['length'];}),_0x2f25f2('rg.trace',_0x84bd25),_0x2f25f2('rg.traceIdx',new Uint32Array(_0x28a8b7));}try{var _0x39c332={};Object['keys'](_0x26d975)['forEach'](function(_0x11b12f){var _0x4b0888=_0x26d975[_0x11b12f];if(typeof _0x4b0888==='number'||typeof _0x4b0888==='boolean'||typeof _0x4b0888==='string')_0x39c332[_0x11b12f]=_0x4b0888;}),_0xf7085b['regrowCfg']=_0x39c332;}catch(_0x391dbc){}}var _0x237fe7=state['_hair3Dneutral']&&state['_hair3Dneutral']['roots'];if(_0x237fe7&&_0x237fe7['den']){_0x2f25f2('roots.den',new Float32Array(_0x237fe7['den']));if(_0x237fe7['est'])_0x2f25f2('roots.est',new Uint8Array(_0x237fe7['est']));_0xf7085b['roots']={'NT':_0x237fe7['NT'],'NP':_0x237fe7['NP'],'b':_0x237fe7['b']};}}catch(_0x5c9f70){_0xf7085b['notes']['push']('rgMeta:\x20'+_0x5c9f70['message']);}try{var _0x299b70=state['hair3Dneutral'];if(_0x299b70&&_0x299b70['strands']&&_0x299b70['strands']['length']){var _0x383c39=_0x299b70['strands']['length'],_0x208014=new Int16Array(_0x383c39*0x3),_0x5a5722=new Uint8Array(_0x383c39),_0x28aac5=new Uint8Array(_0x383c39),_0x1e0825,_0x1a20c1,_0x5c12d7;for(_0x1e0825=0x0;_0x1e0825<_0x383c39;_0x1e0825++){_0x1a20c1=_0x299b70['strands'][_0x1e0825],_0x5c12d7=_0x1a20c1&&_0x1a20c1['pts']&&_0x1a20c1['pts'][0x0];if(!_0x5c12d7)continue;_0x208014[_0x1e0825*0x3]=_0x14341c(_0x5c12d7['x']),_0x208014[_0x1e0825*0x3+0x1]=_0x14341c(_0x5c12d7['y']),_0x208014[_0x1e0825*0x3+0x2]=_0x14341c(_0x5c12d7['z']),_0x5a5722[_0x1e0825]=_0x46e759(_0x1a20c1['sec']),_0x28aac5[_0x1e0825]=(_0x1a20c1['mannequin']?0x1:0x0)|(_0x1a20c1['fringe']?0x2:0x0)|(_0x1a20c1['regrown']?0x4:0x0);}_0x2f25f2('cur.root',_0x208014),_0x2f25f2('cur.sec',_0x5a5722),_0x2f25f2('cur.fl',_0x28aac5),_0xf7085b['current']={'n':_0x383c39,'mannequin':!!_0x299b70['mannequin'],'CY':_0x299b70['CY']};}}catch(_0x5308c1){_0xf7085b['notes']['push']('cur:\x20'+_0x5308c1['message']);}try{var _0x56cf01=_0x4219a9['READ_STEPS']&&_0x4219a9['READ_STEPS']['rg0'];if(_0x56cf01&&_0x56cf01['length']){var _0x31d30a=_0x56cf01['map'](function(_0x6840ea){if(!_0x6840ea)return null;var _0x3af515=new Array(_0x6840ea['length']/0x3);for(var _0x26745e=0x0;_0x26745e<_0x3af515['length'];_0x26745e++)_0x3af515[_0x26745e]={'x':_0x6840ea[_0x26745e*0x3],'y':_0x6840ea[_0x26745e*0x3+0x1],'z':_0x6840ea[_0x26745e*0x3+0x2]};return{'pts':_0x3af515};}),_0xdaa4e0=_0x3c6f9d(_0x31d30a,0x2,null);_0x2f25f2('rg0.cnt',_0xdaa4e0['cnt']),_0x2f25f2('rg0.pts',_0xdaa4e0['D'],{'stride':0x2,'note':'정렬\x20전(같은\x20순서\x20·\x20rg.*와\x20짝)'}),_0xf7085b['readSteps']={'align':_0x4219a9['READ_STEPS']['align'],'cfg':{'bridge':_0x4219a9['READ_STEPS']['bridge'],'fill':_0x4219a9['READ_STEPS']['fill'],'localAlign':_0x4219a9['READ_STEPS']['localAlign'],'lookPx':_0x4219a9['READ_STEPS']['lookPx'],'resumePx':_0x4219a9['READ_STEPS']['resumePx'],'tol':_0x4219a9['READ_STEPS']['tol']}};}}catch(_0x36f9eb){_0xf7085b['notes']['push']('rg0:\x20'+_0x36f9eb['message']);}try{var _0x2d89de=_0x5b76b9&&_0x5b76b9['active']?_0x5b76b9['active']():null;if(_0x2d89de&&_0x2d89de['d']){_0xf7085b['flow']={'v':_0x2d89de['v'],'cs':_0x2d89de['cs'],'bin':_0x2d89de['bin'],'lmax':_0x2d89de['lmax'],'n':_0x2d89de['n']};var _0x560950=new TextEncoder()['encode'](_0x2d89de['d']);_0x2f25f2('flow.d',_0x560950,{'enc':'base64-text'});}else _0xf7085b['notes']['push']('걸린\x20결\x20표\x20없음');}catch(_0x29eaa8){_0xf7085b['notes']['push']('flow:\x20'+_0x29eaa8['message']);}try{var _0x5bfb0e=_0x5b76b9&&_0x5b76b9['fromRegrown']?_0x5b76b9['fromRegrown']():null;if(_0x5bfb0e&&_0x5bfb0e['d']&&!(_0xf7085b['flow']&&_0x2d89de&&_0x5bfb0e['d']===_0x2d89de['d']))_0xf7085b['flowOwn']={'v':_0x5bfb0e['v'],'cs':_0x5bfb0e['cs'],'bin':_0x5bfb0e['bin'],'lmax':_0x5bfb0e['lmax'],'n':_0x5bfb0e['n']},_0x2f25f2('flowOwn.d',new TextEncoder()['encode'](_0x5bfb0e['d']),{'enc':'base64-text'});else{if(_0x5bfb0e&&_0x5bfb0e['d'])_0xf7085b['flowOwn']='same';}}catch(_0x16f596){_0xf7085b['notes']['push']('flowOwn:\x20'+_0x16f596['message']);}try{var _0x41c0c0=typeof getStyleSpec==='function'&&state['specAppliedId']?getStyleSpec(state['specAppliedId']):null;if(_0x41c0c0)_0xf7085b['spec']={'base':_0x41c0c0['base']||null,'flowBase':_0x41c0c0['flowBase']||null,'flowLen':_0x41c0c0['flowLen']||null,'tipAt':_0x41c0c0['tipAt']||null,'lenCm':_0x41c0c0['lenCm']||null,'styling':_0x41c0c0['styling']||null,'perm':_0x41c0c0['perm']||null};}catch(_0x3c3edf){}try{var _0xbf20fd=computeAdjustedHair3DStrands();if(_0xbf20fd&&_0xbf20fd['length']){var _0x5a5d29=_0x3c6f9d(_0xbf20fd,0x1,_0x46e759);_0x2f25f2('draw.cnt',_0x5a5d29['cnt']),_0x2f25f2('draw.sec',_0x5a5d29['sec']),_0x2f25f2('draw.fl',_0x5a5d29['fl']),_0x2f25f2('draw.pts',_0x5a5d29['D']);try{_0x2f25f2('draw.tag',_0x5c4d95(_0xbf20fd,0x1));}catch(_0x5a9d5b){}_0xf7085b['drawn']={'n':_0xbf20fd['length']};}}catch(_0x505ea4){_0xf7085b['notes']['push']('draw:\x20'+_0x505ea4['message']);}try{_0xf7085b['cams']=[],_0x5a6b78['forEach'](function(_0x43ea74,_0x402838){var _0x5666fa=Math['max'](0x28,(_0x4570a7['exportCols']||_0x4570a7['cols'])|0x0),_0x1e89e2=_0x43ea74['iw']/_0x5666fa,_0xd6be31=_0x5666fa,_0xd97867=Math['max'](0x1,Math['ceil'](_0x43ea74['ih']/_0x1e89e2)),_0x2fd2e3=new Uint8Array(_0xd6be31*_0xd97867),_0x1ecb26=new Int8Array(_0xd6be31*_0xd97867),_0x2a7499=new Uint8Array(_0xd6be31*_0xd97867),_0x38e9f8,_0xa5850d,_0x7e82ab;for(_0xa5850d=0x0;_0xa5850d<_0xd97867;_0xa5850d++)for(_0x38e9f8=0x0;_0x38e9f8<_0xd6be31;_0x38e9f8++){if(_0x43ea74['smp']['at']((_0x38e9f8+0.5)*_0x1e89e2,(_0xa5850d+0.5)*_0x1e89e2)>0x0)_0x2fd2e3[_0xa5850d*_0xd6be31+_0x38e9f8]=0x1;typeof _0x43ea74['dirAt']==='function'&&(_0x7e82ab=_0x43ea74['dirAt']((_0x38e9f8+0.5)*_0x1e89e2,(_0xa5850d+0.5)*_0x1e89e2),_0x7e82ab&&(_0x1ecb26[_0xa5850d*_0xd6be31+_0x38e9f8]=Math['max'](-0x7f,Math['min'](0x7f,Math['round'](_0x5ac7a8(_0x7e82ab[0x0])/_0x3746e9*0x7f))),_0x2a7499[_0xa5850d*_0xd6be31+_0x38e9f8]=Math['max'](0x0,Math['min'](0xff,Math['round'](_0x7e82ab[0x1]*0xff)))));}_0xf7085b['cams']['push']({'angle':_0x43ea74['angle'],'R':Array['prototype']['slice']['call'](_0x43ea74['R']),'cx':_0x43ea74['cx'],'s':_0x43ea74['s'],'sy':_0x43ea74['sy'],'crownY':_0x43ea74['crownY'],'iw':_0x43ea74['iw'],'ih':_0x43ea74['ih'],'gw':_0xd6be31,'gh':_0xd97867,'cell':_0x1e89e2,'hasDir':typeof _0x43ea74['dirAt']==='function'}),_0x2f25f2('cam'+_0x402838+'.mask',_0x2fd2e3),_0x2f25f2('cam'+_0x402838+'.ang',_0x1ecb26,{'scale':'x/127*90deg'}),_0x2f25f2('cam'+_0x402838+'.coh',_0x2a7499,{'scale':'x/255'});try{var _0x22ad38=typeof GLARE_ADD!=='undefined'&&GLARE_ADD['photo']?GLARE_ADD['photo'][_0x43ea74['angle']]:null;if(_0x22ad38&&_0x22ad38['url']){var _0x415fdf=_0x22ad38['url']['slice'](_0x22ad38['url']['indexOf'](',')+0x1),_0x12325a=atob(_0x415fdf),_0x534822=new Uint8Array(_0x12325a['length']);for(var _0x4c8e0a=0x0;_0x4c8e0a<_0x12325a['length'];_0x4c8e0a++)_0x534822[_0x4c8e0a]=_0x12325a['charCodeAt'](_0x4c8e0a);_0x2f25f2('cam'+_0x402838+'.jpg',_0x534822,{'w':_0x22ad38['w'],'h':_0x22ad38['h'],'mode':_0x22ad38['mode'],'enc':'jpeg'});}}catch(_0x3bf672){_0xf7085b['notes']['push']('photo\x20cam'+_0x402838+':\x20'+_0x3bf672['message']);}try{var _0x4fd5a1=_0x4219a9['SEG_CONF']&&_0x4219a9['SEG_CONF']['byView']&&_0x4219a9['SEG_CONF']['byView'][_0x43ea74['angle']];if(_0x4fd5a1&&_0x4fd5a1['map']){var _0xdad117=new Uint8Array(_0xd6be31*_0xd97867),_0x4f0a48=_0x4fd5a1['w']/_0x43ea74['iw'],_0x564bea=_0x4fd5a1['h']/_0x43ea74['ih'];for(_0xa5850d=0x0;_0xa5850d<_0xd97867;_0xa5850d++)for(_0x38e9f8=0x0;_0x38e9f8<_0xd6be31;_0x38e9f8++)_0xdad117[_0xa5850d*_0xd6be31+_0x38e9f8]=_0x4fd5a1['map'][Math['min'](_0x4fd5a1['h']-0x1,Math['floor']((_0xa5850d+0.5)*_0x1e89e2*_0x564bea))*_0x4fd5a1['w']+Math['min'](_0x4fd5a1['w']-0x1,Math['floor']((_0x38e9f8+0.5)*_0x1e89e2*_0x4f0a48))];_0x2f25f2('cam'+_0x402838+'.conf',_0xdad117,{'scale':'x/255\x20·\x20세그멘테이션\x20머리\x20확신도(기준\x20'+_0x4fd5a1['thr']+')'});}}catch(_0x2f0ba2){_0xf7085b['notes']['push']('conf\x20cam'+_0x402838+':\x20'+_0x2f0ba2['message']);}try{var _0x2fdb0d=_0x4219a9['READ_STEPS']&&_0x4219a9['READ_STEPS']['byView']&&_0x4219a9['READ_STEPS']['byView'][_0x43ea74['angle']];if(_0x2fdb0d&&_0x2fdb0d['raw']){var _0x49ea45=new Int8Array(_0xd6be31*_0xd97867),_0x594605=new Uint8Array(_0xd6be31*_0xd97867),_0x91b97f=new Uint8Array(_0xd6be31*_0xd97867),_0x59572c=_0x2fdb0d['w']/_0x43ea74['iw'],_0x47e2f7=_0x2fdb0d['h']/_0x43ea74['ih'],_0x5d31c9,_0x73b6c5,_0x11ef9d;for(_0xa5850d=0x0;_0xa5850d<_0xd97867;_0xa5850d++)for(_0x38e9f8=0x0;_0x38e9f8<_0xd6be31;_0x38e9f8++){_0x5d31c9=Math['min'](_0x2fdb0d['w']-0x1,Math['floor']((_0x38e9f8+0.5)*_0x1e89e2*_0x59572c)),_0x73b6c5=Math['min'](_0x2fdb0d['h']-0x1,Math['floor']((_0xa5850d+0.5)*_0x1e89e2*_0x47e2f7)),_0x11ef9d=_0x73b6c5*_0x2fdb0d['w']+_0x5d31c9,_0x49ea45[_0xa5850d*_0xd6be31+_0x38e9f8]=_0x2fdb0d['raw'][_0x11ef9d],_0x594605[_0xa5850d*_0xd6be31+_0x38e9f8]=_0x2fdb0d['coh'][_0x11ef9d],_0x91b97f[_0xa5850d*_0xd6be31+_0x38e9f8]=_0x2fdb0d['est'][_0x11ef9d];}_0x2f25f2('cam'+_0x402838+'.angRaw',_0x49ea45,{'scale':'x/127*90deg','conv':'04\x20이미지\x20좌표(y\x20아래)'}),_0x2f25f2('cam'+_0x402838+'.cohRaw',_0x594605,{'scale':'x/255'}),_0x2f25f2('cam'+_0x402838+'.est',_0x91b97f,{'values':'0\x20읽음\x201\x20건넘\x202\x20채움\x203\x20끝\x20경계\x20이어\x20감'}),_0xf7085b['cams'][_0xf7085b['cams']['length']-0x1]['readSteps']=_0x2fdb0d['stats'];if(_0x2fdb0d['cmp']&&!_0x2fdb0d['cmp']['err']){var _0x39e588=Object['assign']({},_0x2fdb0d['cmp']);delete _0x39e588['snap'],_0xf7085b['cams'][_0xf7085b['cams']['length']-0x1]['compare']=_0x39e588;var _0x32b0f1=_0x2fdb0d['cmp']['snap'];if(_0x32b0f1){var _0x1147bb=_0x32b0f1['w']/_0x43ea74['iw'],_0x7440cf=_0x32b0f1['h']/_0x43ea74['ih'],_0xd672e4=new Int8Array(_0xd6be31*_0xd97867),_0x481b72=new Int8Array(_0xd6be31*_0xd97867),_0x439bc9=new Uint8Array(_0xd6be31*_0xd97867),_0x18a519=new Uint8Array(_0xd6be31*_0xd97867),_0x526ac5;for(_0xa5850d=0x0;_0xa5850d<_0xd97867;_0xa5850d++)for(_0x38e9f8=0x0;_0x38e9f8<_0xd6be31;_0x38e9f8++){_0x526ac5=Math['min'](_0x32b0f1['h']-0x1,Math['floor']((_0xa5850d+0.5)*_0x1e89e2*_0x7440cf))*_0x32b0f1['w']+Math['min'](_0x32b0f1['w']-0x1,Math['floor']((_0x38e9f8+0.5)*_0x1e89e2*_0x1147bb)),_0xd672e4[_0xa5850d*_0xd6be31+_0x38e9f8]=_0x32b0f1['angST'][_0x526ac5],_0x439bc9[_0xa5850d*_0xd6be31+_0x38e9f8]=_0x32b0f1['cohST'][_0x526ac5];if(_0x32b0f1['angGB'])_0x481b72[_0xa5850d*_0xd6be31+_0x38e9f8]=_0x32b0f1['angGB'][_0x526ac5];if(_0x32b0f1['cohGB'])_0x18a519[_0xa5850d*_0xd6be31+_0x38e9f8]=_0x32b0f1['cohGB'][_0x526ac5];}_0x2f25f2('cam'+_0x402838+'.angST',_0xd672e4,{'scale':'x/127*90deg','conv':'04\x20이미지\x20좌표(y\x20아래)'}),_0x2f25f2('cam'+_0x402838+'.cohST',_0x439bc9,{'scale':'x/255'}),_0x32b0f1['angGB']&&(_0x2f25f2('cam'+_0x402838+'.angGB',_0x481b72,{'scale':'x/127*90deg','conv':'04\x20이미지\x20좌표(y\x20아래)'}),_0x2f25f2('cam'+_0x402838+'.cohGB',_0x18a519,{'scale':'x/255\x20·\x20필터\x20반응\x20대비'}));}}}}catch(_0x2bead1){_0xf7085b['notes']['push']('readSteps\x20cam'+_0x402838+':\x20'+_0x2bead1['message']);}});}catch(_0x54f336){_0xf7085b['notes']['push']('cams:\x20'+_0x54f336['message']);}_0xf7085b['parts']=_0x285df9;var _0x3d0f9a=new TextEncoder()['encode'](JSON['stringify'](_0xf7085b)),_0x3d82a4=(0x4-(0x7+0x4+_0x3d0f9a['length'])%0x4)%0x4,_0x5892dd=new Uint8Array(0x7+0x4+_0x3d0f9a['length']+_0x3d82a4),_0x130435=_0x5892dd['length']+_0x1d03f4;_0x5892dd['set'](new TextEncoder()['encode']('GYDBG1\x0a'),0x0),new DataView(_0x5892dd['buffer'])['setUint32'](0x7,_0x3d0f9a['length']+_0x3d82a4,!![]),_0x5892dd['set'](_0x3d0f9a,0xb);for(var _0x39e106=0x0;_0x39e106<_0x3d82a4;_0x39e106++)_0x5892dd[0xb+_0x3d0f9a['length']+_0x39e106]=0x20;var _0x2f5afc=new Uint8Array(_0x130435),_0x4736bf=_0x5892dd['length'];return _0x2f5afc['set'](_0x5892dd,0x0),_0x4c19ef['forEach'](function(_0x234e4e){_0x2f5afc['set'](_0x234e4e,_0x4736bf),_0x4736bf+=_0x234e4e['length'];}),{'bytes':_0x2f5afc,'header':_0xf7085b};},_0x4570a7['exportData']=function(){var _0x2b51fc=_0x4570a7['buildExport'](),_0x4b63a7=new Date(),_0x231c16=function(_0x2e9ead){return(_0x2e9ead<0xa?'0':'')+_0x2e9ead;},_0x1eaff5='gyeol-debug-'+_0x4b63a7['getFullYear']()+_0x231c16(_0x4b63a7['getMonth']()+0x1)+_0x231c16(_0x4b63a7['getDate']())+'-'+_0x231c16(_0x4b63a7['getHours']())+_0x231c16(_0x4b63a7['getMinutes']());function _0x48d967(_0x464f83,_0x5b42bf,_0x338689){var _0x360b2d=document['createElement']('a'),_0x144315=URL['createObjectURL'](_0x464f83);_0x360b2d['href']=_0x144315,_0x360b2d['download']=_0x5b42bf,_0x360b2d['style']['display']='none',document['body']['appendChild'](_0x360b2d),_0x360b2d['click'](),setTimeout(function(){try{document['body']['removeChild'](_0x360b2d),URL['revokeObjectURL'](_0x144315);}catch(_0x418f57){}},0xfa0);var _0x3905ff={'name':_0x5b42bf,'size':_0x464f83['size'],'gz':_0x338689};console['log'](_0x432406+'\x20진단\x20데이터\x20저장\x20—\x20'+_0x5b42bf+'\x20·\x20'+(_0x464f83['size']/0x100000)['toFixed'](0x1)+'MB\x20·\x20다시\x20기른\x20가닥\x20'+(_0x2b51fc['header']['regrown']?_0x2b51fc['header']['regrown']['n']:0x0)+'\x20·\x20그려진\x20가닥\x20'+(_0x2b51fc['header']['drawn']?_0x2b51fc['header']['drawn']['n']:0x0)+'\x20·\x20사진\x20'+(_0x2b51fc['header']['cams']?_0x2b51fc['header']['cams']['length']:0x0)+'장'+(_0x2b51fc['header']['notes']['length']?'\x20·\x20⚠\x20'+_0x2b51fc['header']['notes']['join']('\x20/\x20'):''));try{if(typeof showToast==='function')showToast(_0x1170d9('저장했습니다:\x20'+_0x5b42bf+'\x20('+(_0x464f83['size']/0x100000)['toFixed'](0x1)+'MB)\x20—\x20내려받기\x20폴더에서\x20이\x20파일을\x20보내\x20주세요','Saved:\x20'+_0x5b42bf+'\x20('+(_0x464f83['size']/0x100000)['toFixed'](0x1)+'MB)\x20—\x20send\x20this\x20file\x20from\x20your\x20Downloads\x20folder'));}catch(_0x2c2b02){}return _0x3905ff;}try{if(typeof CompressionStream==='function'){var _0x27612c=new Blob([_0x2b51fc['bytes']])['stream']()['pipeThrough'](new CompressionStream('gzip'));return new Response(_0x27612c)['blob']()['then'](function(_0x240f68){return _0x48d967(new Blob([_0x240f68],{'type':'application/octet-stream'}),_0x1eaff5+'.gydbg.gz',!![]);},function(){return _0x48d967(new Blob([_0x2b51fc['bytes']],{'type':'application/octet-stream'}),_0x1eaff5+'.gydbg',![]);});}}catch(_0x1573d9){}return Promise['resolve'](_0x48d967(new Blob([_0x2b51fc['bytes']],{'type':'application/octet-stream'}),_0x1eaff5+'.gydbg',![]));};var _0x4ea60a=null,_0xdabafa=null,_0x4cc865={};function _0x7c7b42(){try{return uiLang==='ko'?'ko':'en';}catch(_0x436473){return'ko';}}function _0x1170d9(_0x42af1e,_0x37e711){return _0x7c7b42()==='ko'?_0x42af1e:_0x37e711;}function _0x1bbea5(){try{if(_0x4ea60a)_0x4ea60a['style']['display']=_0x4570a7['on']&&_0x5c27b9()['length']?'':'none';if(_0xdabafa){var _0x2f9f5b=_0xdabafa['querySelector']('#pcTrimBtn');_0x2f9f5b&&(_0x2f9f5b['textContent']=_0x4570a7['trim']?_0x1170d9('윤곽\x20밖\x20잘라내기\x20ON','Trim\x20outside\x20outline\x20ON'):_0x1170d9('윤곽\x20밖\x20잘라내기\x20OFF','Trim\x20outside\x20outline\x20OFF'),_0x2f9f5b['style']['background']=_0x4570a7['trim']?'#c9874a':'#3a322b');var _0xe143c2=_0xdabafa['querySelector']('#pcDirBtn');_0xe143c2&&(_0xe143c2['textContent']=_0x4570a7['fixDir']?_0x1170d9('결\x20맞추기\x20ON','Match\x20grain\x20ON'):_0x1170d9('결\x20맞추기\x20OFF','Match\x20grain\x20OFF'),_0xe143c2['style']['background']=_0x4570a7['fixDir']?'#c9874a':'#3a322b');}}catch(_0x1620de){}}function _0x5844a0(_0x18a518,_0x31f3aa){var _0x51fb47=null;try{_0x51fb47=state['shots']&&state['shots'][_0x18a518];}catch(_0x1ee115){}if(!_0x51fb47||typeof _0x51fb47!=='string')return _0x31f3aa(null);var _0x37c7aa=_0x4cc865[_0x18a518];if(_0x37c7aa&&_0x37c7aa['src']===_0x51fb47)return _0x31f3aa(_0x37c7aa['img']);var _0x543a75=new Image();_0x543a75['onload']=function(){_0x4cc865[_0x18a518]={'src':_0x51fb47,'img':_0x543a75},_0x31f3aa(_0x543a75);},_0x543a75['onerror']=function(){_0x31f3aa(null);},_0x543a75['src']=_0x51fb47;}function _0xbe1709(_0x4b5812,_0x4db67f,_0x50dc57){var _0x3d2816,_0x44f234,_0x39e480,_0x4781c7=_0x4db67f['gw'],_0x14c037=_0x4db67f['gh'],_0x3c3366=-0x1,_0x36fc72=-0x1;for(_0x44f234=0x0;_0x44f234<_0x4db67f['gh'];_0x44f234++)for(_0x3d2816=0x0;_0x3d2816<_0x4db67f['gw'];_0x3d2816++)if(_0x4db67f['M'][_0x44f234*_0x4db67f['gw']+_0x3d2816]||_0x4db67f['H'][_0x44f234*_0x4db67f['gw']+_0x3d2816]){if(_0x3d2816<_0x4781c7)_0x4781c7=_0x3d2816;if(_0x3d2816>_0x3c3366)_0x3c3366=_0x3d2816;if(_0x44f234<_0x14c037)_0x14c037=_0x44f234;if(_0x44f234>_0x36fc72)_0x36fc72=_0x44f234;}_0x3c3366<0x0&&(_0x4781c7=0x0,_0x14c037=0x0,_0x3c3366=_0x4db67f['gw']-0x1,_0x36fc72=_0x4db67f['gh']-0x1);var _0x39080b=Math['max'](0x4,Math['round'](0.08*Math['max'](_0x3c3366-_0x4781c7,_0x36fc72-_0x14c037)));_0x4781c7=Math['max'](0x0,_0x4781c7-_0x39080b),_0x14c037=Math['max'](0x0,_0x14c037-_0x39080b),_0x3c3366=Math['min'](_0x4db67f['gw']-0x1,_0x3c3366+_0x39080b),_0x36fc72=Math['min'](_0x4db67f['gh']-0x1,_0x36fc72+_0x39080b);var _0x4b8540=_0x3c3366-_0x4781c7+0x1,_0x2a24e4=_0x36fc72-_0x14c037+0x1,_0x695ea1=0x168,_0x120f6b=_0x695ea1/_0x4b8540,_0x1e9b21=Math['round'](_0x2a24e4*_0x120f6b);_0x4b5812['width']=_0x695ea1,_0x4b5812['height']=_0x1e9b21,_0x4b5812['style']['width']='100%';var _0x183323=_0x4b5812['getContext']('2d');function _0x54fdc0(_0x31417a,_0x51c413){_0x183323['fillRect']((_0x31417a-_0x4781c7)*_0x120f6b,(_0x51c413-_0x14c037)*_0x120f6b,_0x120f6b+0.5,_0x120f6b+0.5);}function _0x1ede09(_0x4d46d2){if(!_0x4d46d2){_0x183323['fillStyle']='#2b2622',_0x183323['fillRect'](0x0,0x0,_0x695ea1,_0x1e9b21),_0x183323['fillStyle']='#8d8478';for(_0x44f234=_0x14c037;_0x44f234<=_0x36fc72;_0x44f234++)for(_0x3d2816=_0x4781c7;_0x3d2816<=_0x3c3366;_0x3d2816++)if(_0x4db67f['M'][_0x44f234*_0x4db67f['gw']+_0x3d2816])_0x54fdc0(_0x3d2816,_0x44f234);}else _0x183323['fillStyle']='rgba(0,0,0,0.25)',_0x183323['fillRect'](0x0,0x0,_0x695ea1,_0x1e9b21);for(_0x44f234=_0x14c037;_0x44f234<=_0x36fc72;_0x44f234++)for(_0x3d2816=_0x4781c7;_0x3d2816<=_0x3c3366;_0x3d2816++){_0x39e480=_0x44f234*_0x4db67f['gw']+_0x3d2816;if(_0x4db67f['dir']&&_0x4db67f['dir']['MIS'][_0x39e480])_0x183323['fillStyle']='rgba(255,214,60,0.85)',_0x54fdc0(_0x3d2816,_0x44f234);else{if(_0x4db67f['over'][_0x39e480])_0x183323['fillStyle']='rgba(235,60,50,0.85)',_0x54fdc0(_0x3d2816,_0x44f234);else{if(_0x4db67f['under'][_0x39e480])_0x183323['fillStyle']='rgba(50,130,245,0.80)',_0x54fdc0(_0x3d2816,_0x44f234);else{if(_0x4db67f['H'][_0x39e480]&&!_0x4db67f['M'][_0x39e480])_0x183323['fillStyle']='rgba(235,60,50,0.25)',_0x54fdc0(_0x3d2816,_0x44f234);else _0x4db67f['H'][_0x39e480]&&_0x4db67f['M'][_0x39e480]&&(_0x3d2816>0x0&&!_0x4db67f['H'][_0x39e480-0x1]||_0x3d2816<_0x4db67f['gw']-0x1&&!_0x4db67f['H'][_0x39e480+0x1]||_0x44f234>0x0&&!_0x4db67f['H'][_0x39e480-_0x4db67f['gw']]||_0x44f234<_0x4db67f['gh']-0x1&&!_0x4db67f['H'][_0x39e480+_0x4db67f['gw']])&&(_0x183323['fillStyle']='rgba(255,255,255,0.55)',_0x54fdc0(_0x3d2816,_0x44f234));}}}}}_0x5844a0(_0x4db67f['angle'],function(_0x4aaf08){var _0x5a3e68=![];try{if(_0x4aaf08&&_0x50dc57&&Math['abs'](_0x4aaf08['naturalWidth']/_0x4aaf08['naturalHeight']/(_0x50dc57['iw']/_0x50dc57['ih'])-0x1)<0.03){var _0x4d677d=_0x4aaf08['naturalWidth']/_0x4db67f['gw'],_0x461f94=_0x4aaf08['naturalHeight']/(_0x50dc57['ih']/_0x4db67f['cell']);_0x183323['drawImage'](_0x4aaf08,_0x4781c7*_0x4d677d,_0x14c037*_0x461f94,_0x4b8540*_0x4d677d,_0x2a24e4*_0x461f94,0x0,0x0,_0x695ea1,_0x1e9b21),_0x5a3e68=!![];}}catch(_0x4c0a3d){_0x5a3e68=![];}_0x1ede09(_0x5a3e68);});}function _0x919133(){if(!_0xdabafa)return;var _0x3920b8=_0xdabafa['querySelector']('#pcBody'),_0xbdfbc9=_0xdabafa['querySelector']('#pcHead'),_0x343f19=_0x4570a7['run'](),_0x39445c=_0x5c27b9();_0x3920b8['innerHTML']='';if(!_0x343f19){_0xbdfbc9['textContent']=_0x432406+'\x20'+(_0x4755e6['err']||'');return;}var _0x4c9014=_0x343f19['slice']()['sort'](function(_0x1085be,_0x436d37){return _0x436d37['overPct']+_0x436d37['underPct']-(_0x1085be['overPct']+_0x1085be['underPct']);})[0x0],_0x170bf4=_0x343f19['reduce'](function(_0x38ddfd,_0x1f3ba0){return _0x38ddfd+_0x1f3ba0['iou'];},0x0)/_0x343f19['length'];_0xbdfbc9['textContent']=_0x1170d9('사진\x20'+_0x343f19['length']+'장\x20평균\x20겹침\x20'+Math['round'](_0x170bf4*0x64)+'%\x20·\x20가장\x20다른\x20사진:\x20'+_0x51442e(_0x4c9014['angle'])+(_0x4755e6['style']?'\x20·\x20⚠\x20스타일이\x20걸려\x20있어\x20원본과\x20다른\x20것이\x20당연합니다':'')+(_0x4570a7['trim']&&_0x4755e6['trimWhy']?'\x20·\x20잘라내기\x20쉼('+_0x4755e6['trimWhy']+')':'')+(_0x4570a7['fixDir']&&!_0x4755e6['fixWhy']?'\x20·\x20결\x20맞추기로\x20돌린\x20가닥\x20'+_0x4755e6['fixStr']+'개':'')+(_0x4570a7['fixDir']&&_0x4755e6['fixWhy']?'\x20·\x20결\x20맞추기\x20쉼('+_0x4755e6['fixWhy']+')':''),_0x343f19['length']+'\x20photos\x20·\x20mean\x20overlap\x20'+Math['round'](_0x170bf4*0x64)+'%\x20·\x20most\x20different:\x20'+_0x4c9014['angle']+(_0x4755e6['style']?'\x20·\x20⚠\x20a\x20style\x20is\x20applied':'')),_0x343f19['forEach'](function(_0x101e93){var _0x3aad70=document['createElement']('div');_0x3aad70['style']['cssText']='background:#1f1b18;border-radius:8px;padding:6px;';var _0x22d282=document['createElement']('canvas');_0x22d282['style']['cssText']='display:block;border-radius:5px;';var _0x5861ad=document['createElement']('div');_0x5861ad['style']['cssText']='font-size:11px;line-height:1.45;color:#e8dfd2;margin-top:5px;';var _0x39b48e=_0x101e93['ext'];_0x5861ad['innerHTML']='<b>'+_0x51442e(_0x101e93['angle'])+'</b>\x20·\x20'+_0x1170d9('겹침','overlap')+'\x20'+Math['round'](_0x101e93['iou']*0x64)+'%<br><span\x20style=\x22color:#ff8a80\x22>'+_0x1170d9('넘침','over')+'\x20'+(_0x101e93['overPct']*0x64)['toFixed'](0x1)+'%</span>\x20·\x20<span\x20style=\x22color:#8ab4ff\x22>'+_0x1170d9('빔','missing')+'\x20'+(_0x101e93['underPct']*0x64)['toFixed'](0x1)+'%</span>'+(_0x101e93['dir']?'<br><span\x20style=\x22color:#ffd63c\x22>'+_0x1170d9('결\x20어긋난\x20뭉치','grain\x20off')+'\x20'+(_0x101e93['dir']['compared']?(_0x101e93['dir']['off']/_0x101e93['dir']['compared']*0x64)['toFixed'](0x1):'0')+'%</span>\x20<span\x20style=\x22color:#9d9284\x22>('+_0x1170d9('비교한\x20칸','cells\x20compared')+'\x20'+_0x101e93['dir']['compared']+')</span>':'')+(_0x39b48e?'<br>'+_0x1170d9('위','top')+'\x20'+_0x2b18f9(_0x39b48e['top'])+'\x20·\x20'+_0x1170d9('아래','bottom')+'\x20'+(_0x39b48e['bottom']==null?'–':_0x2b18f9(_0x39b48e['bottom']))+'\x20·\x20'+_0x1170d9('좌','L')+'\x20'+_0x2b18f9(_0x39b48e['left'])+'\x20·\x20'+_0x1170d9('우','R')+'\x20'+_0x2b18f9(_0x39b48e['right'])+'\x20cm':''),_0x3aad70['appendChild'](_0x22d282),_0x3aad70['appendChild'](_0x5861ad),_0x3920b8['appendChild'](_0x3aad70),_0xbe1709(_0x22d282,_0x101e93,_0x39445c['filter'](function(_0x5bf508){return _0x5bf508['angle']===_0x101e93['angle'];})[0x0]);}),_0x1bbea5();}_0x4570a7['open']=function(){!_0xdabafa&&(_0xdabafa=document['createElement']('div'),_0xdabafa['id']='photoCheckPanel',_0xdabafa['style']['cssText']='position:fixed;inset:0;z-index:9000;background:rgba(10,8,7,0.88);overflow:auto;padding:12px;box-sizing:border-box;font-family:inherit;',_0xdabafa['innerHTML']='<div\x20style=\x22max-width:1180px;margin:0\x20auto;\x22>'+'<div\x20style=\x22display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;\x22>'+'<b\x20style=\x22color:#f3e9da;font-size:15px;\x22>'+_0x1170d9('원본\x20대조','Compare\x20with\x20photos')+'</b>'+'<span\x20style=\x22font-size:12px;color:#d8cdbd;\x22><span\x20style=\x22color:#ff8a80\x22>■</span>\x20'+_0x1170d9('넘침\x20—\x203D에만\x20있는\x20머리','over\x20—\x20hair\x20only\x20in\x203D')+'\x20&nbsp;<span\x20style=\x22color:#8ab4ff\x22>■</span>\x20'+_0x1170d9('빔\x20—\x20사진에만\x20있는\x20머리','missing\x20—\x20hair\x20only\x20in\x20photo')+'\x20&nbsp;<span\x20style=\x22color:#ffd63c\x22>■</span>\x20'+_0x1170d9('결\x20어긋남\x20—\x20사진과\x20방향이\x20'+_0x4570a7['dirWarn']+'°\x20넘게\x20다른\x20뭉치','grain\x20off\x20by\x20more\x20than\x20'+_0x4570a7['dirWarn']+'°')+'\x20&nbsp;<span\x20style=\x22color:#fff\x22>▯</span>\x20'+_0x1170d9('3D\x20윤곽선','3D\x20outline')+'\x20·\x20'+_0x1170d9('좌/우는\x20사진에서\x20본\x20방향\x20·\x20+는\x203D가\x20더\x20나감','L/R\x20as\x20seen\x20in\x20the\x20photo\x20·\x20+\x20=\x203D\x20sticks\x20out')+'</span>'+'<span\x20style=\x22flex:1\x22></span>'+'<button\x20id=\x22pcExportBtn\x22\x20type=\x22button\x22\x20style=\x22border:0;border-radius:6px;padding:7px\x2010px;background:#2f4a66;color:#fff;font-size:12px;cursor:pointer;\x22>'+_0x1170d9('진단\x20데이터\x20저장','Save\x20debug\x20data')+'</button>'+'<button\x20id=\x22pcDirBtn\x22\x20type=\x22button\x22\x20style=\x22border:0;border-radius:6px;padding:7px\x2010px;color:#fff;font-size:12px;cursor:pointer;\x22></button>'+'<button\x20id=\x22pcTrimBtn\x22\x20type=\x22button\x22\x20style=\x22border:0;border-radius:6px;padding:7px\x2010px;color:#fff;font-size:12px;cursor:pointer;\x22></button>'+'<button\x20id=\x22pcAgainBtn\x22\x20type=\x22button\x22\x20style=\x22border:0;border-radius:6px;padding:7px\x2010px;background:#3a322b;color:#fff;font-size:12px;cursor:pointer;\x22>'+_0x1170d9('다시\x20대조','Re-run')+'</button>'+'<button\x20id=\x22pcCloseBtn\x22\x20type=\x22button\x22\x20style=\x22border:0;border-radius:6px;padding:7px\x2012px;background:#6b5d50;color:#fff;font-size:12px;cursor:pointer;\x22>'+_0x1170d9('닫기','Close')+'</button>'+'</div><div\x20id=\x22pcHead\x22\x20style=\x22font-size:12px;color:#f0c9a0;margin-bottom:8px;\x22></div>'+'<div\x20id=\x22pcBody\x22\x20style=\x22display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;\x22></div></div>',document['body']['appendChild'](_0xdabafa),_0xdabafa['querySelector']('#pcCloseBtn')['addEventListener']('click',function(){_0x4570a7['close']();}),_0xdabafa['querySelector']('#pcAgainBtn')['addEventListener']('click',function(){_0x919133();}),_0xdabafa['querySelector']('#pcTrimBtn')['addEventListener']('click',function(){_0x4570a7['setTrim'](),_0x919133();}),_0xdabafa['querySelector']('#pcDirBtn')['addEventListener']('click',function(){_0x4570a7['setFixDir'](),_0x919133();}),_0xdabafa['querySelector']('#pcExportBtn')['addEventListener']('click',function(){var _0x5da544=this;_0x5da544['disabled']=!![],_0x5da544['textContent']=_0x1170d9('저장하는\x20중…','Saving…'),Promise['resolve']()['then'](function(){return _0x4570a7['exportData']();})['then'](function(){},function(_0xf9ebf3){console['warn'](_0x432406+'\x20진단\x20데이터\x20저장\x20실패',_0xf9ebf3);})['then'](function(){_0x5da544['disabled']=![],_0x5da544['textContent']=_0x1170d9('진단\x20데이터\x20저장','Save\x20debug\x20data');});})),_0xdabafa['style']['display']='block',_0x919133();},_0x4570a7['close']=function(){if(_0xdabafa)_0xdabafa['style']['display']='none';};try{var _0x495a9c=document['querySelector']('#screen-adjust\x20.mode-bar'),_0x200cab=document['getElementById']('mannequinBtn');if(_0x495a9c){_0x4ea60a=document['createElement']('button'),_0x4ea60a['id']='photoCheckBtn',_0x4ea60a['type']='button';if(_0x200cab&&_0x200cab['className'])_0x4ea60a['className']=_0x200cab['className'];_0x4ea60a['textContent']='원본\x20대조',_0x4ea60a['title']='지금\x20화면의\x20머리를\x20원본\x20사진의\x20머리\x20윤곽과\x20겹쳐\x20봅니다',_0x4ea60a['addEventListener']('click',function(){_0x4570a7['open']();}),_0x495a9c['appendChild'](_0x4ea60a),_0x1bbea5();}}catch(_0x304c1c){console['warn'](_0x432406+'\x20버튼\x20만들기\x20실패',_0x304c1c);}return _0x4570a7['_syncUi']=function(){try{_0x1bbea5();}catch(_0x41d642){}},_0x4570a7['_afterActivate']=function(_0x22c612){try{if(_0x22c612!=='adjust')_0x4570a7['close']();_0x1bbea5();}catch(_0xe8e2e2){}},console['log'](_0x432406+'\x20설치\x20—\x20조정\x20화면의\x20[원본\x20대조]:\x20지금\x20머리를\x20사진의\x20머리\x20윤곽과\x20겹쳐\x20넘침(빨강)·빔(파랑)을\x20보여\x20줍니다.\x20결이\x20사진과\x20크게\x20다른\x20뭉치는\x20노랑.\x20콘솔에서\x20PHOTO_CHECK.run()\x20·\x20결\x20맞추기\x20PHOTO_CHECK.setFixDir(true)\x20·\x20윤곽\x20밖\x20잘라내기\x20PHOTO_CHECK.setTrim(true)'),_0x4570a7;}());
+/* ══════════════════════════════════════════════════════════
+   07b-render-compare.js — 2D·3D 대조 도장 · 해상도 단일 출처
+   원본 index.html 11386~12405행. 클래식 스크립트이므로 로드 순서가 곧
+   실행 순서다 — index.html의 <script src> 순서를 바꾸지 말 것.
+   ══════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════════
+   두 화면 대조 도장 — "3D랑 2D가 너무 다르다"를 <b>가른다</b> (2026-09-01 3차)
+   ─────────────────────────────────────────────────────────────────
+   사용자: "2D투영을 손을 봐야겠다 … 3D에서 나타나는 거랑 너무 달라."
+   영상이 보여주는 것은 <b>반대 방향의 두 극단</b>이다:
+     조정 화면(2D 투영)  — 페이드 폼파두르인데 <b>어깨까지 오는 긴 머리</b>
+     3D 두상 화면        — 같은 스타일인데 <b>거의 민머리</b>
+   그런데 코드를 따라가면 두 화면은 <b>같은 배열</b>을 받는다:
+     projectHair3DToView    → computeAdjustedHair3DStrands(null, stride)
+     buildAdjustedHair3DObject → computeAdjustedHair3DStrands()
+   둘 다 _adjGeometry → adjustStrandGeom(커트·펌·스타일링·페이드) 한 경로다.
+   즉 <b>코드가 맞다면 이 그림이 나올 수 없다.</b>
+
+   ── 그래서 추측으로 고치지 않는다 ────────────────────────────────
+   이 파일이 반복해서 당한 방식이 정확히 여기다 — 화면을 보고 원인을 찍고
+   계수를 흔드는 것. 갈래는 둘뿐이고, 숫자 하나면 갈린다:
+     ⓐ 두 화면이 <b>다른 배열</b>을 받는다   → 원인은 소스(캐시·마네킹·상태 시점)
+     ⓑ 같은 배열인데 <b>다르게 그린다</b>    → 원인은 투영(컬링·트리밍·그리기)
+   그래서 두 호출부에서 <b>같은 자</b>로 재서 도장을 찍는다. 새로 재는 게
+   아니라 이미 만들어진 배열을 훑는 것이라(가닥당 점 몇 개) 비용이 0에 가깝고,
+   프레임마다가 아니라 <b>값이 바뀔 때만</b> 찍는다.
+   자는 셋 — 가닥 수 · 호길이 중앙값(cm) · 끝높이 중앙값(두상높이 정규화).
+   길이를 cm로 재는 이유는 STYLE_SPECS·페이드가 이미 그 자로 적혀 있어서다
+   (가드 2번 = 6.4mm). 두 도장의 cm가 다르면 ⓐ, 같으면 ⓑ다.
+══════════════════════════════════════════════════════════════════ */
+const ADJ_STAMP = { on: true };
+function diagAdjSourceStamp(tag, adj){
+  if(!ADJ_STAMP.on || !adj || !adj.length) return;
+  try{
+    const cm = modelCmPerUnit();
+    const R = headHeightRef();
+    const Ls = [], Ys = [];
+    /* 표본으로 충분하다 — 중앙값이고, 전량을 훑으면 이 진단이 렌더 비용이 된다
+       (8/22에 걷어낸 그 모양). 160은 solvePoolFor가 쓰는 것과 같은 표본 수다. */
+    const step = Math.max(1, adj.length / SOLVE_SAMPLE);
+    for(let i=0; i<adj.length; i+=step){
+      const st = adj[i|0]; if(!st || !st.pts || st.pts.length < 2) continue;
+      Ls.push(arcLength3D(st.pts) * (cm || 1));
+      if(R) Ys.push((R.yTop - st.pts[st.pts.length-1].y) / R.H);
+    }
+    if(!Ls.length) return;
+    Ls.sort((a,b)=>a-b); Ys.sort((a,b)=>a-b);
+    const st = {
+      n: adj.length,
+      lenCm: +Ls[(Ls.length*0.5)|0].toFixed(2),
+      lenP90: +Ls[Math.min(Ls.length-1, (Ls.length*0.9)|0)].toFixed(2),
+      tipAt: Ys.length ? +Ys[(Ys.length*0.5)|0].toFixed(3) : null,
+      cmOk: !!cm, at: Date.now(),
+    };
+    const prev = (state._adjStamp || (state._adjStamp = {}))[tag];
+    state._adjStamp[tag] = st;
+    /* 값이 안 바뀌었으면 콘솔엔 안 찍는다(패널은 늘 최신을 읽는다). */
+    if(prev && prev.n === st.n && prev.lenCm === st.lenCm && prev.tipAt === st.tipAt) return;
+    console.log('[화면대조·' + tag + '] ' + st.n + '가닥 · 호길이 중앙 ' + st.lenCm + 'cm'
+      + '(p90 ' + st.lenP90 + ') · 끝높이 중앙 ' + (st.tipAt == null ? '—' : st.tipAt)
+      + (cm ? '' : '  ⚠ cm자 없음 — 페이드가 통째로 안 걸린다(fadeCutLen 첫 반려)'));
+  }catch(e){}
+}
+/* 패널 줄 — 두 도장을 나란히 놓고 <b>판정까지</b> 적는다. 숫자만 찍어 두면
+   폰에서 그걸 다시 읽어 판단해야 하고, 그 왕복이 이 파일이 겪은 낭비다. */
+function adjStampPanelLines(){
+  const S = state._adjStamp || {};
+  const A = S['2D투영'], B = S['미니3D'], C = S['3D화면'];
+  const out = ['[화면대조] 2D 캔버스 vs 미니3D — <b>같은 프레임</b>의 같은 배열인가'];
+  const fmt = (s)=> s ? (s.n + '가닥 · ' + s.lenCm + 'cm(p90 ' + s.lenP90 + ') · 끝높이 '
+                         + (s.tipAt == null ? '—' : s.tipAt)) : '(아직 안 그림)';
+  out.push('  2D투영 ' + fmt(A));
+  out.push('  미니3D ' + fmt(B) + (B ? '' : '  ← 3D 미리보기를 켜면 찍힙니다'));
+  if(C) out.push('  3D화면 ' + fmt(C) + '  (참고 — 다른 화면이라 시점이 다를 수 있음)');
+  if(A && B){
+    const d = Math.abs(A.lenCm - B.lenCm);
+    const rel = d / Math.max(0.01, Math.max(A.lenCm, B.lenCm));
+    out.push(rel < 0.05
+      ? '  → 소스는 같습니다(차 ' + d.toFixed(2) + 'cm). 원인은 <b>그리는 쪽</b>입니다 — 아래 늘어남을 보세요.'
+      : '  → 소스가 다릅니다(차 ' + d.toFixed(2) + 'cm). 캐시·마네킹·상태 시점 쪽입니다.');
+  } else {
+    out.push('  → 조정 화면에서 <b>3D 미리보기를 ON</b>으로 두면 두 도장이 같이 찍힙니다.');
+  }
+  /* 세로 늘어남 — 소스가 같을 때 <b>다음에 볼 숫자</b>다. 앞머리가 미니3D에선
+     눈썹, 캔버스에선 코까지 오는 그 차이를 배율 하나로 말한다. */
+  const P = state._projStretch || {};
+  const angs = Object.keys(P);
+  if(angs.length){
+    out.push('  [투영 늘어남] 1.00 = 정직 · 1.15 넘으면 세로가 늘어난 것');
+    for(const a of angs){
+      const p = P[a];
+      out.push('   ' + a.padEnd(5) + ' ' + p.stretch.toFixed(2) + '배'
+        + ' (화면 가닥 ' + p.pxMed + 'px ÷ 두상폭 ' + p.spanX + 'px, 모델비 ' + p.modelRatio + ')'
+        + (p.stretch > 1.15 ? '  ⚠' : ''));
+    }
+  }
+  if(A && !A.cmOk) out.push('  ⚠ cm자가 없습니다(modelCmPerUnit null) — 페이드가 통째로 안 걸립니다.');
+  out.push('  [2D 조정엔진] ' + (CUT2D_ENGINE.on ? '<b>켜짐</b>(조정기가 두 벌)' : '꺼짐 — 조정은 3D 한 벌')
+    + ' · 투영실패 폴백 ' + PROJ_FALLBACK.n + '회'
+    + (PROJ_FALLBACK.n ? ' (마지막 ' + PROJ_FALLBACK.lastAngle + ') ⚠ 여기선 조정이 안 걸립니다' : ' — 손실 없음'));
+  out.push('  [겹 정렬] ' + (DEPTH_SORT.byRoot ? '뿌리 깊이 — 길이를 바꿔도 순서가 안 튑니다' : '평균 깊이(예전)'));
+  /* [얼굴선] — 앞머리 라인이 <b>무엇을 기준으로</b> 서 있는가 (2026-09-03).
+     'ellipsoid'로 뜨면 화면이 좋아 보여도 그건 실측이 아니라 타원면이다.
+     측면 사진이 덜 돌아가면 그렇게 되므로, 못 가리면 안 되는 값이라 찍는다. */
+  try{
+    const _fp = getFaceProfile();
+    if(!FACE_PROFILE.on) out.push('  [얼굴선] 꺼짐 — 예전(두상 중심 z=0 · 헐 반너비)');
+    else if(!_fp) out.push('  [얼굴선] ⚠ 못 만듦 — 예전(두상 중심 z=0 · 헐 반너비)로 떨어짐');
+    else {
+      let _eA = 0; try{ _eA = getHeadEllipsoid().a; }catch(e){}
+      out.push('  [얼굴선] ' + (_fp.src === 'side' ? '<b>측면 실측</b>' : '⚠ 타원면 폴백(측면 각도 부족)')
+        + ' · 정중선 ' + FACE_PROFILE.n + '점'
+        + ' · 코높이 z=' + _fp.zAt(0.15 - 0.28).toFixed(3)
+        + ' · 눈높이 z=' + _fp.zAt(0.15).toFixed(3)
+        + ' · 폭 ' + _fp.halfX.toFixed(3) + (_eA > 0 ? '(헐 ' + (_eA*MQ_FRINGE.lineHalfX).toFixed(3) + ')' : ''));
+    }
+  }catch(e){}
+  /* ── (2026-09-02) 이 빌드가 켠 두 스위치를 <b>도장으로 찍는다</b> ─────────
+     한 빌드에 둘을 같이 넣었으므로(사용자 지시), 화면만 보고는 어느 게 무엇을
+     바꿨는지 못 가린다. 다행히 <b>보는 숫자가 서로 다르다</b> — 아래 두 줄이
+     각각 무엇을 봐야 하는지까지 같이 적는다. 4차에 "화면 라벨은 상태가 아니다"를
+     겪었으므로 라벨이 아니라 <b>실제 스위치 값</b>을 읽어 찍는다. */
+  out.push('  [커트·도달불가] ' + (CUT3D.tipUnreachableCut ? '<b>켜짐</b>' : '꺼짐(예전)')
+    + ' → 볼 곳: 위 [화면대조]의 <b>p90</b>. 길이를 내릴 때 p90이 같이 내려오면 먹은 것');
+  out.push('  [사진 한 표] ' + (VIEW_CULL.photoOverrides ? '켜짐(예전)' : '<b>꺼짐</b>')
+    + ' → 볼 곳: 아래 <b>가림 트리밍 %</b>. 측면에서 이 %가 오르고 반대편 얼굴이 드러나면 먹은 것');
+  out.push('  ⓘ 뿌리가 헤어라인이 아니라 이마에 찍히는지는 아래 <b>뿌리선 어긋남</b>을 보세요.');
+  return out;
+}
+const ADJUST_ZOOM = { on: true, pad: 0.28, max: 3.5 };
+// 헤어 마스크가 차지하는 정규화 박스(0~1). 확대 기준.
+function hairBoxOf(maskInf){
+  const mw = maskInf.w, mh = maskInf.h;
+  const scalpY = maskInf.scalpY, hairEndY = maskInf.hairEndY;
+  if(!scalpY || !mw || !mh) return null;
+  let x0=mw, x1=-1, y0=mh, y1=-1;
+  for(let x=0;x<mw;x++){
+    const sy = scalpY[x];
+    if(!(sy >= 0)) continue;
+    if(x<x0) x0=x; if(x>x1) x1=x;
+    if(sy<y0) y0=sy;
+    const ey = (hairEndY && hairEndY[x] >= 0) ? hairEndY[x] : sy;
+    if(ey>y1) y1=ey;
+  }
+  if(x1 < 0 || y1 < 0) return null;
+  return { x0:x0/mw, x1:(x1+1)/mw, y0:y0/mh, y1:(y1+1)/mh };
+}
+// fit을 머리 중심으로 확대한 새 fit. 확대할 이유가 없으면 원본을 그대로 돌려준다.
+/* ── 조정 화면 확대/이동 (2026-08-08) ────────────────────────────────
+   사용자: "3번 같은 결과화면은 확대/축소가 돼서 확인이 가능한데, 1번 같은
+   화면은 고정화면이라 두상에 맞게 들어오지 않으면 확인이 안 돼."
+   맞다. 자동 프레이밍(zoomFitToHair)은 <b>헤어 박스</b>에 맞추는데, 긴 머리면
+   박스가 어깨까지 늘어나 정작 보고 싶은 정수리가 우표만 해진다. 결과 화면은
+   RESULT_VIEW로 손잡이를 이미 갖고 있었는데 조정 화면만 없었다.
+   ※ fit이 "배율 + 평행이동"이라 여기 한 곳에서 dw/dh/dx/dy만 다시 쓰면
+     마스크 clip·가닥 투영·이식이 전부 fit을 통하므로 자동으로 따라온다
+     (ADJUST_ZOOM이 그렇게 동작한 것과 같은 이유).
+   ※ 재구성(3D)에는 전혀 관여하지 않는다 — 순수 표시 배율. */
+/* ── min이 <b>0.4에서 바닥</b>이었다 (2026-09-14) ────────────────────────────
+   사용자(남성 실기기): "이 남자 사진은 adjust 2D화면에서 지금 이상으로 작아지지
+   않아." — 녹화의 배율 표시가 정확히 <b>40%</b>에서 멈춰 있다. 손잡이가 고장난
+   게 아니라 여기 바닥에 닿은 것이다.
+   0.4는 위 주석이 말하는 문제(긴 머리면 자동 프레이밍이 어깨까지 잡아 정수리가
+   우표만 해진다)의 <b>반대쪽</b>을 못 푼다: 사진이 얼굴 위주로 크게 잡힌 경우에는
+   반대로 <b>더 줄여야</b> 두상 전체가 들어온다. 상한은 10배(=1000%)나 열어 두고
+   하한만 2.5배로 막아 둔 것이라 애초에 비대칭이었다.
+   0.15로 내린다 — fit이 이미 화면에 맞춘 배율이므로 그 15%면 두상이 프레임의
+   6분의 1로 들어와 어떤 구도든 확인이 된다. 표시 배율이 15%까지 내려간다.
+   ⚠ 순수 표시 배율이다 — 재구성(3D)에는 관여하지 않는다(위 주석과 같다).
+   되돌리기: min: 0.4 */
+const ADJUST_VIEW = { zoom: 1, panX: 0, panY: 0, min: 0.15, max: 10 };
+function adjustViewReset(){
+  // (옛 43) 조정 화면이 3D일 때는 3D 카메라를 되돌림
+  if(ADJUST3D.active() && typeof model3dViewReset === 'function'){ model3dViewReset(); try{ frameCameraToHead(); }catch(e){} return; }
+  ADJUST_VIEW.zoom = 1; ADJUST_VIEW.panX = 0; ADJUST_VIEW.panY = 0; syncAdjustZoomUI(); renderAdjustFrame(); }
+/* 커서(px,py) 아래의 그림이 <b>제자리에 있도록</b> 확대한다.
+   표시식이  p = c + (q − c)·z + pan  (q=원래 자리, c=캔버스 중심)이므로
+   같은 q가 그대로 있으려면  pan1 = p − c − (p − c − pan0)·(z1/z0). */
+function adjustViewZoomAt(next, px, py, w, h){
+  const V = ADJUST_VIEW;
+  const z0 = V.zoom, z1 = Math.max(V.min, Math.min(V.max, next));
+  if(Math.abs(z1 - z0) < 1e-4) return;
+  const cx = w/2, cy = h/2, r = z1/z0;
+  if(px == null){ px = cx; py = cy; }
+  V.panX = (px - cx) - ((px - cx) - V.panX) * r;
+  V.panY = (py - cy) - ((py - cy) - V.panY) * r;
+  V.zoom = z1;
+  syncAdjustZoomUI();
+}
+function applyAdjustView(fit, w, h){
+  const V = ADJUST_VIEW;
+  if(V.zoom === 1 && !V.panX && !V.panY) return fit;
+  const cx = w/2, cy = h/2, z = V.zoom;
+  return { ...fit,
+    dw: fit.dw * z, dh: fit.dh * z,
+    dx: cx + (fit.dx - cx) * z + V.panX,
+    dy: cy + (fit.dy - cy) * z + V.panY,
+    _userZoom: z };
+}
+
+function zoomFitToHair(fit, maskInf, w, h){
+  if(!ADJUST_ZOOM.on) return applyAdjustView(fit, w, h);
+  const box = hairBoxOf(maskInf);
+  if(!box) return applyAdjustView(fit, w, h);
+  const bw = (box.x1 - box.x0) * (1 + ADJUST_ZOOM.pad);
+  const bh = (box.y1 - box.y0) * (1 + ADJUST_ZOOM.pad);
+  if(!(bw > 0) || !(bh > 0)) return applyAdjustView(fit, w, h);
+  // 확대해도 머리가 캔버스 밖으로 안 나가는 최대 배율
+  const k = Math.min(w / (bw * fit.dw), h / (bh * fit.dh), ADJUST_ZOOM.max);
+  if(!(k > 1.02)) return applyAdjustView(fit, w, h);   // 이미 꽉 차 있으면 그대로
+  const cx = (box.x0 + box.x1) / 2, cy = (box.y0 + box.y1) / 2;
+  return applyAdjustView({ dw: fit.dw * k, dh: fit.dh * k,
+           dx: w/2 - (cx * fit.dw * k), dy: h/2 - (cy * fit.dh * k), _zoom: k }, w, h);
+}
+
+/* 조정 화면 제스처 — 휠·드래그·핀치. 결과 화면(bindResultViewGestures)과 같은 규칙.
+   캔버스 백킹스토어가 1200px 고정이고 화면 표시 크기는 다르므로, 마우스 좌표를
+   <b>백킹 픽셀로 환산</b>해서 넘긴다(안 하면 확대 기준점이 어긋난다). */
+function bindAdjustViewGestures(){
+  const canvas = document.getElementById('adjustCanvas');
+  if(!canvas || canvas._adjBound) return;
+  canvas._adjBound = true;
+  const toCanvas = (e)=>{
+    const r = canvas.getBoundingClientRect();
+    return { x:(e.clientX - r.left) * (canvas.width /(r.width ||1)),
+             y:(e.clientY - r.top ) * (canvas.height/(r.height||1)),
+             sx: canvas.width/(r.width||1), sy: canvas.height/(r.height||1) };
+  };
+  canvas.addEventListener('wheel', (e)=>{
+    e.preventDefault();
+    const p = toCanvas(e);
+    adjustViewZoomAt(ADJUST_VIEW.zoom * Math.exp(-e.deltaY * 0.0016), p.x, p.y, canvas.width, canvas.height);
+    renderAdjustFrame();
+  }, { passive:false });
+  /* (2026-08-30) 화면 터치로 빗질하던 경로를 <b>뺐다</b> — 사용자 지시
+     "이 파일에서 화면터치해서 comb 사용하는 기능 지워줘".
+     한 손가락 드래그는 이제 <b>언제나 화면 이동</b>이다(COMB.on 여부와 무관).
+     Shift+드래그 예외도 같이 사라진다 — 빗질이 없으니 구분할 게 없다.
+     엔진(combSplat·combStrand3D·combRebake…)과 슬라이더 패널의 빗질 버튼은
+     한 줄도 안 건드렸다. 획을 만드는 입력만 없어졌으므로 COMB.strokes가
+     빌 뿐이고, 이미 쌓인 획이 있으면 렌더는 그대로 반영한다. */
+  let drag = null, pinch = null;
+  const pts = new Map();
+  canvas.addEventListener('pointerdown', (e)=>{
+    canvas.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId, e);
+    if(pts.size === 1){
+      const p = toCanvas(e);
+      drag = { x:p.x, y:p.y };
+    }
+    else if(pts.size === 2){ drag = null; pinch = pinchStateOf(pts, toCanvas); }
+  });
+  canvas.addEventListener('pointermove', (e)=>{
+    if(!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, e);
+    if(pts.size === 2 && pinch){
+      const now = pinchStateOf(pts, toCanvas);
+      if(now.d > 1 && pinch.d > 1){
+        adjustViewZoomAt(ADJUST_VIEW.zoom * (now.d / pinch.d), now.cx, now.cy, canvas.width, canvas.height);
+        ADJUST_VIEW.panX += now.cx - pinch.cx; ADJUST_VIEW.panY += now.cy - pinch.cy;
+        renderAdjustFrame();
+      }
+      pinch = now; return;
+    }
+    if(!drag) return;
+    const p = toCanvas(e);
+    ADJUST_VIEW.panX += p.x - drag.x; ADJUST_VIEW.panY += p.y - drag.y;
+    drag = { x:p.x, y:p.y };
+    renderAdjustFrame();
+  });
+  const up = (e)=>{ pts.delete(e.pointerId); if(pts.size < 2) pinch = null;
+                    if(!pts.size){ drag = null; } };
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('dblclick', (e)=>{ e.preventDefault(); adjustViewReset(); });
+}
+function twoPtDist(map){
+  const [a,b] = [...map.values()];
+  return Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
+}
+function pinchStateOf(pts, toCanvas){
+  const [a,b] = [...pts.values()];
+  const pa = toCanvas(a), pb = toCanvas(b);
+  return { d: Math.hypot(pa.x-pb.x, pa.y-pb.y), cx:(pa.x+pb.x)/2, cy:(pa.y+pb.y)/2 };
+}
+function syncAdjustZoomUI(){
+  const el = document.getElementById('adjustZoomPct');
+  if(el) el.textContent = Math.round(ADJUST_VIEW.zoom * 100) + '%';
+}
+function adjustViewStep(mul){
+  if(ADJUST3D.active() && typeof model3dZoomStep === 'function') return model3dZoomStep(mul);   // (옛 43) 3D일 때는 3D 확대
+  const c = document.getElementById('adjustCanvas');
+  adjustViewZoomAt(ADJUST_VIEW.zoom * mul, null, null, c ? c.width : INPUT_RES.drawRes, c ? c.height : Math.round(INPUT_RES.drawRes*4/3));
+  renderAdjustFrame();
+}
+
+// 2D 렌더 캔버스의 devicePixelRatio 배율(2026-07-14 추가).
+// (2026-07-16 변경) 그리기 해상도를 기기 dpr에 따라 흔들리게 두지 않고
+// 가로 1200px 고정으로 통일 — 사용자 결정: "입력 해상도랑 그리기 해상도
+// 다 1200으로". 분석 입력 해상도(extractHairMask maxDim=1200)와 동일 값이라
+// 읽기·그리기 해상도가 어떤 기기에서든 항상 1:1로 일치함.
+// (이전엔 rect.width×dpr(상한 3)이라 데스크톱(dpr1)에선 CSS 폭 그대로,
+// 폰(dpr3)에서만 ~1200이 되는 기기 의존 동작이었음.)
+// 실기기에서 무거우면 DRAW_RES와 maxDim을 800으로 함께 내리는 것이 폴백.
+/* ══════════════════════════════════════════════════════════════════
+   해상도는 <b>한 곳</b>에서 정한다 (2026-08-23 6차)
+   ─────────────────────────────────────────────────────────────────
+   2026-07-14에 이미 적어 둔 폴백을 실행한다:
+     "읽는 해상도하고 그리는 해상도 둘 다 맞춰서 1200 가보고,
+      <b>무거우면 둘 다 800으로 줄이면 되지</b>"
+   그때 1200으로 올렸고, 카메라 사진(1200×1600) 실측에서 <b>375~379MB</b>가 나와
+   녹화를 시작하지도 못했다. 예고된 폴백을 쓸 때다.
+
+   ── 그런데 그때 계획에 <b>빠진 게 하나</b> 있었다 ────────────────────────
+   maxDim은 <b>분석 버퍼</b>에만 걸리고, hairC·baseC는 사진 원본 크기로 만들어진다
+   (buildHairViewCanvases). 그래서 둘을 800으로 내려도 사진이 1200×1600이면
+   보관은 그대로다. 진짜 마개는 <b>사진이 들어오는 자리</b>다 — 그래서 photoMax를
+   신설하고 촬영·업로드 두 입구에서 건다. 사진이 800 이하가 되면 maxDim은
+   자동으로 무동작이 되고, hairC·baseC도 따라 작아진다.
+
+   ── 왜 800이면 되는가 ──────────────────────────────────────────────
+   사용자: "우리 화면이 큰 게 아니라서 800으로 해."
+   폰 화면 1080 물리px, 조정 캔버스 CSS 폭 ≈383(dpr 2.75 → 물리 ≈1053).
+   800은 물리 해상도의 0.76배다 — 1:1보다 살짝 부족하지만, 이 화면에서
+   가닥 굵기가 0.9px 하한에 걸려 있는 걸 생각하면 체감 차가 작다.
+   대신 픽셀 수가 <b>1/2.25</b>(1200²→800²)이고, 사진은 1200×1600→600×800으로
+   <b>1/4</b>다. 보관·사진·버퍼가 전부 그 배율로 줄어든다.
+
+   ⚠ 셋은 <b>반드시 같이</b> 움직인다. 사진만 줄이고 drawRes를 두면 사진 레이어가
+     확대되어 뿌예지고, 반대면 없는 정보를 더 큰 캔버스에 늘려 그리는 낭비다.
+   되돌리기: 세 값을 1200으로 (그게 8/23 이전 동작이다) */
+const INPUT_RES = {
+  photoMax: 800,   // 촬영·업로드 사진의 <b>긴 변</b> 상한(px). 여기가 진짜 마개다
+  maxDim:   800,   // 분석(세그멘테이션·마스크) 해상도의 긴 변
+  drawRes:  800,   // 2D 렌더 캔버스 목표 가로 해상도
+};
+const DRAW_RES = INPUT_RES.drawRes; // 2D 렌더 캔버스 목표 가로 해상도(px) — 분석 maxDim과 반드시 함께 움직일 것
+
+/* ── 사진 한 장을 상한 안으로 (2026-08-23 6차) ────────────────────────
+   캔버스를 받아 긴 변이 photoMax를 넘으면 <b>제자리에서</b> 줄인 새 캔버스를
+   준다. 넘지 않으면 원본을 그대로 돌려준다(불필요한 재인코딩 없음).
+   ※ 촬영 경로는 이 캔버스를 _lastShotCanvas로도 보관한다 — 고품질 재인코딩
+     재시도(0.99)가 <b>줄인 뒤</b>의 픽셀을 쓰게 되는데, 그게 맞다. 저장본과
+     재시도본이 같은 해상도라야 "압축 손실이 원인이었나"를 가릴 수 있다. */
+function capShotCanvas(src){
+  const M = INPUT_RES.photoMax;
+  if(!src || !src.width || !src.height) return src;
+  const long = Math.max(src.width, src.height);
+  if(!(M > 0) || long <= M) return src;
+  const k = M / long;
+  const c = document.createElement('canvas');
+  c.width  = Math.max(1, Math.round(src.width  * k));
+  c.height = Math.max(1, Math.round(src.height * k));
+  const x = c.getContext('2d');
+  x.imageSmoothingEnabled = true;
+  try{ x.imageSmoothingQuality = 'high'; }catch(e){}
+  x.drawImage(src, 0, 0, c.width, c.height);
+  return c;
+}
+/* 업로드는 dataURL로 들어온다 — 디코드해서 줄이고 다시 인코딩한다.
+   상한 안이면 <b>원본 문자열 그대로</b> 돌려준다(재인코딩은 손실이다).
+   품질 0.94는 촬영 경로와 같은 값이다(랜드마크 감지가 압축에 민감하다는
+   2026-07-26 4차 기록 참고). */
+function capShotDataURL(dataUrl){
+  return new Promise(resolve=>{
+    if(!dataUrl || !(INPUT_RES.photoMax > 0)) return resolve(dataUrl);
+    const img = new Image();
+    img.onload = ()=>{
+      try{
+        if(Math.max(img.naturalWidth, img.naturalHeight) <= INPUT_RES.photoMax) return resolve(dataUrl);
+        const tmp = document.createElement('canvas');
+        tmp.width = img.naturalWidth; tmp.height = img.naturalHeight;
+        tmp.getContext('2d').drawImage(img, 0, 0);
+        const out = capShotCanvas(tmp);
+        tmp.width = 0; tmp.height = 0;               // 원본 크기 임시본은 바로 반납
+        resolve(out.toDataURL('image/jpeg', 0.94));
+      }catch(e){ console.warn('업로드 사진 축소 실패(원본 사용):', e); resolve(dataUrl); }
+    };
+    img.onerror = ()=> resolve(dataUrl);
+    img.src = dataUrl;
+  });
+}
+
+function syncCanvasSize(canvas){
+  const rect=canvas.getBoundingClientRect();
+  // 백킹스토어를 CSS 크기와 무관하게 가로 DRAW_RES(1200px) 고정, 세로는
+  // 표시 종횡비 유지. 좌표·fit·resScale이 전부 canvas.width 기준이라
+  // 자동으로 따라오고, 표시 크기는 CSS가 고정하므로 레이아웃 불변.
+  if(rect.width>0&&rect.height>0){
+    const w = DRAW_RES, h = Math.round(rect.height*(DRAW_RES/rect.width));
+    /* ── 같은 크기면 <b>대입하지 않는다</b> (2026-08-23) ─────────────────────
+       canvas.width는 값이 같아도 대입하는 순간 백킹스토어를 새로 잡고 화면을
+       지운다(HTML 규약: 속성 설정 = 캔버스 리셋). 이 함수는 renderFrame 첫
+       줄이라 <b>프레임마다</b> 1200×1459짜리 7MB 백킹스토어를 버리고 새로
+       잡고 있었다 — scratchCanvas가 풀에서 피하려던 바로 그 비용을, 정작
+       제일 자주 그리는 <b>본 캔버스</b>가 매번 물고 있었던 셈이다.
+       ⚠ 크기가 같아도 예전엔 캔버스가 <b>지워진</b> 채로 시작했다. 그러니
+         건너뛸 때는 손으로 지워 줘야 예전과 그림이 같다 — 이 clearRect가
+         그 짝이다(빼면 이전 프레임 위에 덧그려진다).
+       되돌리기: MOBILE_PERF.sizeSkipSame = false */
+    if(MOBILE_PERF.sizeSkipSame && canvas.width === w && canvas.height === h){
+      try{
+        const x = canvas.getContext('2d');
+        x.setTransform(1,0,0,1,0,0);
+        x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+        try{ x.filter = 'none'; }catch(e){}
+        x.clearRect(0, 0, w, h);
+      }catch(e){ canvas.width = w; canvas.height = h; }   // 못 지우면 예전 동작
+      return;
+    }
+    canvas.width = w;
+    canvas.height = h;
+  }
+}
+
+// 핵심 렌더 함수
+// 마스크 디버그 버튼 상태 동기화 (toggleMaskDebug/toggleRawDebug 양쪽에서 공용으로 사용)
+function syncMaskDebugBtn(){
+  const btn = document.getElementById('maskDebugToggle');
+  if(btn){
+    btn.classList.toggle('on', state.debugShowMask);
+    btn.textContent = state.debugShowMask ? '마스크 보기' : '가닥 보기';
+  }
+}
+// 마스크 디버그 토글: hairMaskBuf 실루엣을 색으로 채워서 그대로 보여줌(가닥 렌더링 대신)
+// — 세그멘테이션이 실제로 어디를 "머리카락"으로 잡았는지(과잉/누락) 눈으로 바로 확인하기 위함
+/* ── 디버그 뷰 토글 3종 (2026-08-02 통합) ──────────────────────────
+   마스크/원본 결/결 필드 세 뷰는 서로 배타적이다. "하나 켜면 나머지 둘 끄기"와
+   "버튼 세 개의 on 표시 맞추기"를 토글 셋이 각자 적어두고 있었다 — 한 곳만
+   고치면 어긋나는 종류의 중복이라 규칙을 여기 한 곳에 둔다.
+   ※ 버튼 <b>글자</b>는 각 토글이 하던 그대로 남긴다. 예컨대 마스크를 켜서 원본
+     결이 꺼질 때 예전에도 그 버튼 글자는 안 바꿨는데, 여기서 같이 바꿔버리면
+     화면 표시가 달라진다(동작 무변경이 우선). */
+function setDebugView(which){   // 'mask' | 'raw' | 'field' | null(전부 끔)
+  state.debugShowMask  = (which === 'mask');
+  state.debugShowRaw   = (which === 'raw');
+  state.debugShowField = (which === 'field');
+  syncMaskDebugBtn();
+  const rawBtn = document.getElementById('rawDebugToggle');
+  if(rawBtn) rawBtn.classList.toggle('on', state.debugShowRaw);
+  const fieldBtn = document.getElementById('fieldDebugToggle');
+  if(fieldBtn) fieldBtn.classList.toggle('on', state.debugShowField);
+}
+function toggleMaskDebug(){
+  setDebugView(state.debugShowMask ? null : 'mask');
+  renderAdjustFrame();
+}
+
+// 원본 결 보기 토글: 스타일/슬라이더 값을 무시하고 전 섹션을 중립값
+// (길이 50=원본 인식 길이 그대로, 볼륨 50, 컬 0)으로 렌더링해서
+// "스타일 적용 전, 결방향 인식 자체가 얼마나 자연스러운지"만 순수하게 확인하기 위함.
+// 실제 state.sections/selectedStyle은 건드리지 않고 화면 표시만 임시로 바꿈.
+function toggleRawDebug(){
+  setDebugView(state.debugShowRaw ? null : 'raw');
+  const btn = document.getElementById('rawDebugToggle');
+  if(btn) btn.textContent = state.debugShowRaw ? '스타일 보기' : '원본 결 보기';
+  const tag = document.getElementById('adjustStyleTag');
+  if(tag){
+    tag.textContent = state.debugShowRaw
+      ? '원본 결 (스타일 미적용)'
+      : (state.selectedStyle ? state.selectedStyle.name : '스타일 미선택');
+  }
+  renderAdjustFrame();
+}
+
+/* 픽셀 이식 (2026-07-27) — 가닥을 <b>그리는</b> 대신 원본 사진의 헤어 픽셀을
+   결 방향에 맞춰 회전시켜 <b>찍는다</b>.
+   (2026-08-01) 토글 버튼(#quiltDebugToggle)과 toggleQuiltDebug()를 제거하고
+   state.hairQuilt = true를 기본값으로 승격했다. 이제 이 경로가 본선이며,
+   실패 조건(캘리브레이션·결필드·원본 헤어 이미지 없음 등)에서는
+   projectHair3DToView → drawHairStrands 순으로 자동 폴백한다. 사유는
+   quiltFail()이 콘솔에 남긴다.
+   (2026-08-02 8차) <b>기본값을 false로 되돌렸다</b>. 본선은 다시 가닥 렌더
+   (projectHair3DToView)다 — 그쪽이 원본 결 보기와 같은 가닥 규칙
+   (HAIR_STRAND_LOOK)을 읽으므로, "두 화면의 가닥을 통일"이라는 요구를
+   만족하는 유일한 경로다. 이식 코드·상수는 그대로 두었으니 실험할 때는
+   콘솔에서 state.hairQuilt = true 후 화면을 다시 그리면 된다. */
+
+// 결필드 원본 디버그 토글: strand 시뮬레이션(뿌리 위치·중력·clamp 등) 전혀 거치지 않고
+// computeHairOrientationField가 실제로 뽑아낸 angle/coherence 컬럼 샘플을 가공 없이
+// 그대로 화면에 짧은 선분으로 표시 — 결이 마스크 중간·아래쪽에서 실제로 얼마나
+// 촘촘하고 신뢰할 만한지(coherence), 낮은 coherence 구간은 실제로 어떻게 나오는지를
+// strand 렌더링 로직(scalpY 시작 제약, 중력 대체 등)과 분리해서 눈으로 검증하기 위함.
+function toggleFieldDebug(){
+  setDebugView(state.debugShowField ? null : 'field');
+  renderAdjustFrame();
+
+// 진단정보: PC 콘솔(F12) 없이도 폰 화면 스크린샷 하나로 원인 파악할 수 있게
+// 핵심 상태값을 화면에 텍스트로 그대로 찍어줌. 여기서 확인할 것:
+// (1) faceLandmarkerReady가 false면 refineSectionBoundaries가 아예 안 돌고
+//     있다는 뜻(정적 기본 경계만 씀) — 그게 "왜 안 바뀌나"의 원인일 수 있음.
+// (2) 뷰 바꿔가며 눌러보면 currentViewAngle과 crown.yRange[1](두정선 y)이
+//     실제로 그 뷰마다 다른 값으로 바뀌는지 바로 보임 — 안 바뀌면 그게 버그.
+// (3) 이마 중앙(0.5, 0.30)과 귀 옆(0.1, 0.45) 두 지점을 resolveSectionId로
+//     테스트해서 각각 다른 섹션으로 나오는지 확인.
+}
+function toggleDiagInfoBase(){
+  const box = document.getElementById('diagInfoBox');
+  if(!box) return;
+  const show = box.style.display === 'none';
+  box.style.display = show ? 'block' : 'none';
+  if(!show) return;
+  const angle = state.currentViewAngle;
+  const lm = state.landmarks && state.landmarks[angle];
+  // renderFrame과 동일하게 지금 보고 있는 뷰 기준으로 다시 계산 — 이 진단창에
+  // 보이는 값이 실제 렌더링에 쓰이는 값과 항상 일치하게 함(스테일 값 방지).
+  if(typeof faceLandmarkerReady !== 'undefined' && faceLandmarkerReady && lm){
+    refineSectionBoundaries(angle);
+  }
+  let lines = [];
+  /* [성능·메모리]를 <b>맨 위로</b> (2026-08-22) — 이 상자는 max-height 200px에
+     overflow:auto다. 아래에 붙여 놨더니 폰에서 스크롤을 한참 내려야 나와서
+     정작 필요한 순간(화면이 백지가 된 직후)에 못 찍었다. 지금 급한 값이
+     맨 위에 있어야 스크린샷 한 장으로 끝난다. */
+  lines.push(perfPanelLines().join('\n'));
+  /* (2026-08-25) 성능 <b>바로 밑</b>에 스펙·포즈. 이 상자는 max-height 200px
+     스크롤이라 아래에 붙이면 스크린샷 한 장에 안 들어온다 — 8/22에 성능 줄을
+     맨 위로 올린 것과 같은 이유다. 둘 다 새로 재지 않고 지난 계산을 읽기만 한다. */
+  lines.push('');
+  /* (2026-08-29) 조각 한 줄 — 폰에는 콘솔이 없다. pieceHarness()를 콘솔에서만
+     부를 수 있으면 8/25에 [스타일스펙]이 당한 것과 같은 일이 된다(208초 녹화에
+     숫자가 한 줄도 안 남음). 그래서 <b>패널에</b> 올린다. 새로 재지 않는다 —
+     목록 길이·서명·지난 패스의 모임 최저값을 읽기만 한다. */
+  lines.push(piecePanelLines().join('\n'));
+  lines.push('');
+  /* (2026-09-01 3차) 화면대조를 <b>맨 위</b>에 둔다 — 지금 붙잡고 있는 문제라
+     스크롤 없이 바로 보여야 한다. 판정이 끝나면 아래로 내리거나 뺄 줄이다. */
+  lines.push(adjStampPanelLines().join('\n'));
+  lines.push('');
+  lines.push(specPanelLines().join('\n'));
+  lines.push('');
+  lines.push(posePanelLines().join('\n'));
+  lines.push('');
+  lines.push('angle: ' + angle);
+  lines.push('faceLandmarkerReady: ' + (typeof faceLandmarkerReady!=='undefined' ? faceLandmarkerReady : '(변수없음)'));
+  lines.push('landmarks[' + angle + '] 존재: ' + (!!lm));
+  if(lm){
+    lines.push('  earY=' + lm.earY + ' foreheadY=' + lm.foreheadY + ' chinY=' + lm.chinY);
+  }
+  lines.push('');
+  lines.push('SECTIONS 현재 경계(angle=' + angle + ' 기준):');
+  SECTION_ORDER.forEach(id=>{
+    const s = SECTIONS[id];
+    lines.push('  ' + id + ': y[' + s.yRange.map(v=>v.toFixed(3)).join(',') + '] x[' + s.xRange.map(v=>v.toFixed(3)).join(',') + ']');
+  });
+  lines.push('');
+  lines.push('resolveSectionId 테스트:');
+  lines.push('  이마중앙(0.50,0.30) -> ' + resolveSectionId(angle, 0.50, 0.30));
+  lines.push('  귀옆(0.10,0.45) -> ' + resolveSectionId(angle, 0.10, 0.45));
+  lines.push('  정수리(0.50,0.10) -> ' + resolveSectionId(angle, 0.50, 0.10));
+  lines.push('  목선(0.50,0.90) -> ' + resolveSectionId(angle, 0.50, 0.90));
+
+  /* ── 렌더/결 진단 (2026-07-26) ────────────────────────────────────
+     노트북 작업이라 콘솔을 열어 복사하기 번거롭다는 피드백. 원인 판정에 꼭
+     필요한 세 가지를 화면에 찍어 스크린샷 하나로 끝나게 한다:
+       ① 겹 끝(결불연속) 종결 비율 — 0%면 끝점을 하나도 못 잡고 있다는 뜻
+          (= 모든 가닥이 실루엣 바닥까지 관통 → 섹션이 안 나뉨)
+       ② 결 신뢰도(coherence) 분포 — 끝점 판정의 원재료가 쓸 만한지
+       ③ 다발 렌더 실측 — 화면상 머리 크기·틈·가닥 폭·솎기 */
+  const dc = window._lastDisc && window._lastDisc[angle];
+  lines.push('');
+  lines.push('겹 끝(결불연속) 종결: ' + (dc ? `${dc.cut}/${dc.n}개 (${dc.pct}%)` + (dc.pct < 5 ? '  ← 끝점 거의 못 잡음' : '') : '(아직 없음)'));
+
+  const mi = state.hairMasks && state.hairMasks[angle];
+  if(mi && mi.orientation){
+    let n=0, sum=0, hi=0, lo=0;
+    for(const col of mi.orientation){
+      if(!col) continue;
+      for(const sm of col){ n++; sum += sm.coherence;
+        if(sm.coherence > 0.3) hi++; if(sm.coherence < 0.1) lo++; }
+    }
+    lines.push('결 신뢰도: 표본 ' + n + '개, 평균 ' + (n?(sum/n).toFixed(3):'-')
+      + ' / 0.3초과 ' + (n?Math.round(hi/n*100):0) + '% / 0.1미만 ' + (n?Math.round(lo/n*100):0) + '%');
+  } else {
+    lines.push('결 신뢰도: 결필드 없음');
+  }
+
+  const bd = window._lastStrandDiag && window._lastStrandDiag[angle];
+  if(bd){
+    lines.push('');
+    lines.push('가닥 렌더(원본 결 보기와 동일 규칙):');
+    lines.push('  화면상 머리폭 ' + bd.headCss + 'px (표시배율 1/' + bd.unit + ')');
+    (bd.roles||[]).forEach(r=>{
+      lines.push('  ' + r.id + ' 굵기 ' + r.w + 'px(화면 ' + r.wCss + ') · 비중 ' + r.n + '개');
+    });
+    lines.push('  가닥 ' + bd.drawn + '개 그림 / 목표 ' + bd.target + '개 (원본 결 보기 ' + bd.rawTotal + '개)');
+    lines.push('  모델 ' + bd.total + '개 중 솎기 ' + bd.stride);
+    if(bd.rootDev){
+      const d = bd.rootDev;
+      lines.push('  뿌리선 어긋남 중앙값 ' + d.med.toFixed(0) + 'px'
+        + ' (10~90% ' + d.p10.toFixed(0) + '~' + d.p90.toFixed(0) + ', 마스크 높이 ' + d.h + ')');
+      lines.push('  원본 두피선보다 위(바깥)에 찍힌 뿌리 ' + d.above + '/' + d.n + '개');
+      if(d.med < -3) lines.push('  ← 머리가 원본보다 위에서 시작하고 있음');
+    }
+  }
+
+  /* (2026-08-31) 여기는 textContent였다 — 그래서 로그 문자열의 <b>가 <b>글자 그대로</b>
+     찍혔다(실기기 스크린샷: `얼굴 <b>평면 데칼</b> — 이유 미기록`). 강조하려고 붙인
+     태그가 오히려 한 줄을 읽기 어렵게 만들고 있었다. 태그를 지우는 대신 살린다 —
+     이 파일의 진단 문자열은 <b> 하나만 쓰고, 그건 정확히 "여기가 핵심"이라는 표시다.
+     전부 이스케이프한 뒤 <b>만 되돌리므로 사진·파일명에 <>가 섞여 들어와도 안전하다. */
+  box.innerHTML = lines.join('\n')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/&lt;b&gt;/g, '<b>').replace(/&lt;\/b&gt;/g, '</b>');
+}
+
+/* 진단 패널 열기/닫기 — 기능 단계(바깥) → toggleDiagInfoBase
+   · (옛 38 진단 도구 ②③) "계산 중…"을 먼저 그린 뒤 계산 · 계산 중 탭은 버림 · [복사] 막대 */
+function toggleDiagInfo(){
+  return DIAG_TOOLS.toggle(this, arguments);
+}
+
+/* ==========================================================================
+ * 진단 도구 — DIAG_TOOLS (2026-10-03 · 옛 38-diag-copy-cam.js)
+ *   녹화 없이 숫자 보내기 · 진단 버튼 · 카메라 끄기
+ *   붙는 자리: activateScreen(05) 끝 — afterActivate(카메라) · toggleDiagInfo(아래) · setupModel3DScreen(18) — trackSetup(3D 진입 기록)
+ *
+ * ① 카메라 끄기 — 카메라는 앱을 열 때 켜져서 한 번도 꺼지지 않았습니다(getTracks().stop() 없음).
+ *    스타일·조정·3D 화면에 있는 동안에도 센서와 영상 프레임이 계속 돌아 메모리·발열을 먹습니다.
+ *    촬영 화면을 나가면 끄고, 촬영 화면으로 돌아오면 다시 켭니다.
+ *
+ * ② 진단 버튼 — 두 가지가 겹쳐 잘 안 눌렸습니다.
+ *    · 버튼 높이가 약 22px(글자 11px + 여백 4px) — 손가락으로 맞히기 어려운 크기.
+ *    · 누르면 그 자리에서 미뤄 둔 진단 계산(28번 C: 뷰별 재풀이·실루엣 4뷰·전체 가닥)을 다 하고
+ *      나서야 패널이 그려집니다. 그동안 화면이 멈춰 있어 "안 눌렸나" 하고 다시 누르면,
+ *      쌓여 있던 두 번째 탭이 패널을 도로 닫습니다.
+ *    고침: 버튼을 키우고, 누르면 "계산 중…"을 먼저 그린 뒤 계산하고, 계산 중·직후의 탭은 버립니다.
+ *
+ * ③ 숫자를 글자로 복사 — 진단 패널에 [복사] 버튼. 화면 녹화 없이 붙여넣기로 보낼 수 있습니다.
+ *    마지막 진단 글은 localStorage에도 남깁니다(앱이 꺼져도 DIAG_TOOLS.last()로 꺼냄).
+ *
+ * ④ 3D 진입 기록 — 3D 결과 화면에 들어갈 때마다 JS힙(진입 전 → 최고 → 끝)과 걸린 시간,
+ *    그 순간의 성능 줄을 적어 둡니다. 조정 화면의 진단 → [복사]에 같이 들어갑니다.
+ *    (3D 화면의 [진단] 버튼은 2026-10-03d에 뺐습니다 — 사용자 요청)
+ *
+ * 끄기: DIAG_TOOLS.on=false (②③④) · DIAG_TOOLS.camOff=false (①)
+ * ========================================================================== */
+var DIAG_TOOLS = (function () {
+  'use strict';
+  var W = window, TAG = '[진단 도구]';
+  var T = { on: true, camOff: true };
+  var LS_KEY = 'gyeol_diag_last';
+  function now() { try { return performance.now(); } catch (e) { return Date.now(); } }
+  function scr() { try { return currentScreen; } catch (e) { return ''; } }
+  function heap() { try { var m = performance.memory; return m ? m.usedJSHeapSize / 1048576 : null; } catch (e) { return null; } }
+  function mb(v) { return v == null ? '—' : Math.round(v); }
+  function clock() { var d = new Date(); function p(n) { return (n < 10 ? '0' : '') + n; } return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); }
+  function afterPaint(fn) {
+    var raf = W.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
+    raf(function () { setTimeout(fn, 0); });
+  }
+
+  /* ────────────────────────────────────────────────────────────────────────
+   * ① 촬영 화면 밖에서는 카메라 끄기
+   * ────────────────────────────────────────────────────────────────────── */
+  var cam = T.cam = { stops: 0, restarts: 0 };
+  function camStop() {
+    try {
+      if (typeof cameraStream === 'undefined' || !cameraStream) return;
+      cameraStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      cameraStream = null;
+      try { video.srcObject = null; } catch (e) {}
+      cam.stops++;
+      console.log(TAG + ' 카메라 끔 (촬영 화면 밖)');
+    } catch (e) { console.warn(TAG + ' 카메라 끄기 실패', e); }
+  }
+  function camStart() {
+    try {
+      if (typeof cameraStream === 'undefined' || cameraStream || typeof initCamera !== 'function') return;
+      if (!cam.stops) return;                       // 우리가 끈 적이 없으면 건드리지 않음(권한 거부 등)
+      cam.restarts++;
+      var p = initCamera();
+      var after = function () {
+        if (scr() !== 'capture') return camStop();  // 켜지는 사이 다른 화면으로 갔으면 다시 끔
+        try { if (typeof updateAngleUI === 'function') updateAngleUI(); } catch (e) {}
+      };
+      if (p && typeof p.then === 'function') p.then(after, after); else after();
+    } catch (e) { console.warn(TAG + ' 카메라 다시 켜기 실패', e); }
+  }
+  /* activateScreen(05) 끝 */
+  T.afterActivate = function (name) {
+    if (T.camOff) { if (name === 'capture') camStart(); else camStop(); }
+  };
+
+  /* ────────────────────────────────────────────────────────────────────────
+   * 글자 모으기
+   * ────────────────────────────────────────────────────────────────────── */
+  // 미뤄 둔 진단 계산(28번 C)을 돌리지 않고 성능 줄만
+  function perfLinesLight() {
+    var F = W.STYLE_FAST, keep = F ? F.pending : null;
+    if (F) F.pending = null;
+    try { return (typeof W.perfPanelLines === 'function' && W.perfPanelLines()) || []; }
+    catch (e) { return ['(성능 줄 실패: ' + (e && e.message) + ')']; }
+    finally { if (F) F.pending = keep; }
+  }
+  function rankLines() {
+    var P = W.GYEOL_PERF, rows = [], k;
+    if (!P || !P.t) return [];
+    for (k in P.t) if (P.t[k].n) rows.push([k, P.t[k].ms, P.t[k].n]);
+    rows.sort(function (a, b) { return b[1] - a[1]; });
+    return rows.slice(0, 12).map(function (r) { return '  ' + r[0] + ' ' + Math.round(r[1]) + 'ms / ' + r[2] + '회'; });
+  }
+  var log3D = T.log3D = [];
+  function log3DLines() {
+    if (!log3D.length) return ['(아직 3D 화면에 들어간 적 없음)'];
+    var out = [];
+    log3D.forEach(function (e, i) {
+      out.push('#' + (i + 1) + ' ' + e.at + ' · JS힙 진입 전 ' + mb(e.h0) + ' → 최고 ' + mb(e.peak) + ' → 끝 ' + mb(e.h1) + 'MB · ' +
+        (e.ms == null ? '아직 진행 중' : '걸린 시간 ' + Math.round(e.ms) + 'ms') + (e.hair ? ' · ' + e.hair : ''));
+    });
+    var last = log3D[log3D.length - 1];
+    if (last.lines) { out.push('— 마지막 진입 직후의 성능 줄 —'); out = out.concat(last.lines); }
+    return out;
+  }
+  function header() {
+    var n = navigator, s = W.screen || {};
+    return ['결 진단 · ' + new Date().toISOString().slice(0, 10) + ' ' + clock() + ' · 화면 ' + scr(),
+      (n.userAgent || ''),
+      '화면 ' + W.innerWidth + '×' + W.innerHeight + ' @' + (W.devicePixelRatio || 1) + ' · 기기 메모리 ' + (n.deviceMemory || '?') + 'GB · 코어 ' + (n.hardwareConcurrency || '?') +
+      ' · 카메라 끔 ' + cam.stops + '회/다시 켬 ' + cam.restarts + '회'];
+  }
+  function fullText(panelText) {
+    var a = header();
+    a.push('', panelText || perfLinesLight().join('\n'));
+    a.push('', '── 3D 진입 기록 ──'); a = a.concat(log3DLines());
+    var rk = rankLines(); if (rk.length) { a.push('', '── 함수별 누적(포함 시간) ──'); a = a.concat(rk); }
+    try { if (W.MOBILE_DIET && W.MOBILE_DIET.status) a.push('', '── MOBILE_DIET.status ──', JSON.stringify(W.MOBILE_DIET.status())); } catch (e) {}
+    var txt = a.join('\n').replace(/<\/?b>/g, '');
+    try { localStorage.setItem(LS_KEY, txt.slice(0, 60000)); } catch (e) {}
+    return txt;
+  }
+  T.text = function () { return fullText(null); };
+  T.last = function () { try { return localStorage.getItem(LS_KEY); } catch (e) { return null; } };
+
+  function copyText(text, btn) {
+    var label = btn ? btn.textContent : '';
+    function flash(msg) { if (!btn) return; btn.textContent = msg; setTimeout(function () { btn.textContent = label; }, 1600); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        flash(ok ? '복사됨 ✓' : '복사 실패');
+      } catch (e) { flash('복사 실패'); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { flash('복사됨 ✓'); }, fallback);
+        return;
+      }
+    } catch (e) {}
+    fallback();
+  }
+  function mkBtn(label, fn) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    b.style.cssText = 'min-height:34px;min-width:64px;padding:6px 12px;border-radius:8px;border:1px solid #0f0;background:#062a06;color:#0f0;font:600 12px monospace;touch-action:manipulation;';
+    b.addEventListener('click', function (e) { e.stopPropagation(); fn(b); });
+    return b;
+  }
+  function addBar(box, getText, onClose) {
+    var bar = document.createElement('div');
+    bar.style.cssText = 'position:sticky;top:-8px;display:flex;gap:8px;margin:-8px -8px 6px;padding:6px 8px;background:rgba(0,0,0,0.95);z-index:1;';
+    bar.appendChild(mkBtn('복사', function (b) { copyText(getText(), b); }));
+    if (onClose) bar.appendChild(mkBtn('닫기', onClose));
+    box.insertBefore(bar, box.firstChild);
+  }
+
+  /* ────────────────────────────────────────────────────────────────────────
+   * ②③ 조정 화면 진단 버튼
+   * ────────────────────────────────────────────────────────────────────── */
+  var box = document.getElementById('diagInfoBox'), btn = document.getElementById('diagInfoToggle');
+  var busy = false;
+  if (btn) {
+    btn.style.minHeight = '40px'; btn.style.minWidth = '88px'; btn.style.padding = '10px 14px';
+    btn.style.fontSize = '12px'; btn.style.touchAction = 'manipulation'; btn.style.zIndex = '51';
+  }
+  if (box) box.style.bottom = '56px';
+  /* toggleDiagInfo(아래) 몸통 — 원래 열기/닫기는 toggleDiagInfoBase */
+  {
+    T.toggle = function (self, args) {
+      if (!T.on || !box) return toggleDiagInfoBase.apply(self, args);
+      if (busy) return;                                         // 계산 중·직후에 쌓인 탭은 버림
+      if (box.style.display !== 'none') return toggleDiagInfoBase.apply(self, args);   // 닫기
+      busy = true;
+      box.style.display = 'block';
+      box.textContent = '진단 계산 중… (스타일을 고른 뒤 처음 열 때는 몇 초 걸립니다)';
+      var t0 = now();
+      afterPaint(function () {
+        try {
+          box.style.display = 'none';
+          toggleDiagInfoBase();                                 // 원래 함수가 열고 내용을 채움
+          var panel = box.textContent, took = Math.round(now() - t0);
+          panel = '[진단 패널 여는 데 ' + took + 'ms]\n' + panel;
+          T.lastPanel = panel;
+          fullText(panel);                                      // localStorage에 남김
+          addBar(box, function () { return fullText(T.lastPanel); }, null);
+        } catch (e) {
+          box.style.display = 'block';
+          box.textContent = '진단 실패: ' + (e && e.message);
+          console.warn(TAG + ' 진단 패널 실패', e);
+        } finally { setTimeout(function () { busy = false; }, 400); }
+      });
+    };
+  }
+
+  /* ────────────────────────────────────────────────────────────────────────
+   * ④ 3D 진입 기록 + 3D 화면 진단 버튼
+   * ────────────────────────────────────────────────────────────────────── */
+  /* setupModel3DScreen(18) — inner()가 안쪽 단계(폰 다이어트 → 원래 화면 만들기) */
+  {
+    T.trackSetup = function (inner) {
+      if (!T.on) return inner();
+      var e = { at: clock(), h0: heap(), peak: heap(), h1: null, ms: null, lines: null, hair: '' };
+      log3D.push(e); while (log3D.length > 4) log3D.shift();
+      var t0 = now(), ticks = 0;
+      var iv = setInterval(function () {
+        var h = heap(); if (h != null && (e.peak == null || h > e.peak)) e.peak = h;
+        if (++ticks > 240) clearInterval(iv);                   // 최대 1분
+      }, 250);
+      var done = function () {
+        e.ms = now() - t0;
+        setTimeout(function () {                                // 얼굴 메쉬 등 뒤늦게 붙는 것까지 조금 기다림
+          clearInterval(iv);
+          e.h1 = heap(); if (e.h1 != null && e.h1 > e.peak) e.peak = e.h1;
+          try { var st = W.MOBILE_DIET && W.MOBILE_DIET.status && W.MOBILE_DIET.status().pre3D;
+            if (st) e.hair = '헤어: 받아 씀 ' + st.hit + ' / 이어서 ' + st.resumed + ' / 진입 때 만듦 ' + st.cold + ' / 원래 방식 ' + st.fallback; } catch (x) {}
+          if (scr() === 'model3d') e.lines = perfLinesLight();
+          fullText(null);                                       // 앱이 꺼져도 남도록
+        }, 2500);
+      };
+      var r;
+      try { r = inner(); } catch (x) { done(); throw x; }
+      if (r && typeof r.then === 'function') r.then(done, done); else done();
+      return r;
+    };
+  }
+
+  /* (2026-10-03d) 3D 화면의 [진단] 버튼은 뺐습니다(사용자 요청). 3D 진입 기록은 계속 남고,
+     조정 화면의 진단 → [복사]에 같이 들어갑니다. */
+
+  console.log(TAG + ' 설치 — 촬영 화면 밖 카메라 끔 · 진단 버튼 키움/먼저 그림 · [복사] · 3D 진입 기록. ' +
+    '글자 꺼내기 DIAG_TOOLS.text() · 마지막 기록 DIAG_TOOLS.last() · 끄기 DIAG_TOOLS.on=false / .camOff=false');
+  return T;
+})();
+
+
+// 결필드 원본을 가공 없이 그리는 디버그 오버레이.
+// maskInf.orientation은 buildColumnOrientationSamples가 만든 컬럼별 샘플
+// (컬럼당 최대 12개, 마스크가 있는 y구간에 걸쳐 분포)이며 좌표계는
+// maskInf.maskW × maskInf.maskH (결방향 계산 당시의 축소 해상도) 기준.
+// coherence를 색상으로 매핑(빨강=낮음/신뢰 안 됨 → 초록=높음/뚜렷함)해서
+// strand 시뮬레이션이 어떤 원본 데이터를 근거로 방향을 정하는지,
+// 특히 낮은 coherence 구간이 실제로 어떻게 나오는지를 그대로 보여준다.
+function drawOrientationFieldDebug(ctx, fit, maskInf){
+  const colSamples = maskInf.orientation;
+  if(!colSamples) return;
+  const fw = maskInf.maskW, fh = maskInf.maskH;
+  if(!fw || !fh) return;
+  const toX = ix => fit.dx + (ix/fw) * fit.dw;
+  const toY = iy => fit.dy + (iy/fh) * fit.dh;
+  // 선분 길이: 컬럼 간격(스킵 간격 포함) 대비 살짝 겹치는 정도로 — 너무 길면
+  // 이웃 컬럼끼리 뭉개지고, 너무 짧으면 방향이 안 보임.
+  const colSkip = 2; // 컬럼 2개당 1개씩만 그려서 과밀 방지
+  const halfLen = Math.max(2, (fit.dw / fw) * colSkip * 1.1);
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineWidth = Math.max(1, (fit.dw / fw) * 0.9);
+  for(let x=0; x<fw; x += colSkip){
+    const col = colSamples[x];
+    if(!col || col.length===0) continue;
+    for(const s of col){
+      const cx = toX(x), cy = toY(s.y);
+      const dx = Math.cos(s.angle) * halfLen;
+      const dy = Math.sin(s.angle) * halfLen;
+      const coh = Math.max(0, Math.min(1, s.coherence));
+      // coherence 낮음(0)=빨강 ~ 높음(1)=초록. 숨기지 않고 그대로 다 그림 — 낮은
+      // coherence 구간이 어떻게 생겼는지 확인하는 게 이 디버그 뷰의 목적이므로
+      // 알파를 coherence에 비례시켜 흐릿하게 만들지 않는다.
+      ctx.strokeStyle = `hsl(${coh*120}, 90%, 55%)`;
+      ctx.globalAlpha = 0.85;
+      ctx.beginPath();
+      ctx.moveTo(cx-dx, cy-dy);
+      ctx.lineTo(cx+dx, cy+dy);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+// 가닥 렌더 유효 컬럼 수(두피선이 잡힌 컬럼 개수) — 세그멘테이션 성공 여부 판정용.
+// renderFrame과 captureStrandPathsFor 두 곳에서 동일하게 쓰이던 계산을 통합.
+function countValidCols(scalpY){
+  let n = 0;
+  for(let i=0;i<scalpY.length;i++){ if(scalpY[i] >= 0) n++; }
+  return n;
+}
+
+// drawHairStrands에 넘길 opts 객체 생성 — renderFrame(화면)과 captureStrandPathsFor(3D 캡처)
+// 두 곳에서 색상/섹션/결방향/캡처 옵션 구성이 글자 그대로 중복돼 있던 것을 하나로 통합.
+// rawMode(원본 결 보기)일 때만 컬·섹션·스타일링·색을 중립화. 비-raw면 두 호출부가 완전히
+// 동일한 opts를 만든다(예전엔 capture가 styling을 생략하고 drawHairStrands 폴백에 의존했는데,
+// 그 폴백값이 state.styling이라 결과가 같음 → 여기서 명시적으로 넘겨도 동작 동일).
+function buildStrandOpts(maskInf, angle, rawMode){
+  const { curl, volume, thickness } = rawMode
+    ? { curl:0, volume:50, thickness:50 }
+    : state.sliders[angle];
+  const sections = rawMode
+    // length뿐 아니라 line/layer도 중립값으로 덮어씀 — front.line/nape.line/side.layer 효과가
+    // "원본 결 보기"(모든 스타일링 무력화가 목적)에 새어 들어가지 않도록. blend는 렌더링에
+    // 직접 관여하지 않는 파라미터(propagateSectionChange 전용)라 안 건드려도 무방.
+    // gyeol 신규 파라미터도 중립화: technique=uniform(층 분포 없음), curl0(스트레이트),
+    // texture0(끝단 트림 없음). color는 raw 모드에서 무시(avgColor 사용)되도록 null.
+    // (5차) 길이 중립값 변경: 배율 기준점이 "섹션 기본값=원본"으로 바뀌어서(lengthRatioFor
+    // 참고), 원본 결 보기의 중립 길이도 50 고정이 아니라 각 섹션의 기본값이어야 ratio=1.
+    ? Object.fromEntries(Object.entries(state.sections).map(([id,s])=>[id, {...s,
+        length: (SECTIONS[id] && SECTIONS[id].defaults && typeof SECTIONS[id].defaults.length==='number') ? SECTIONS[id].defaults.length : 50,
+        line:50, layer:0, technique:'uniform', curl:0, texture:0, color:null}]))
+    : state.sections;
+  return {
+    curl, volume, thickness,
+    // gyeol 스타일링(전역 마무리) — 원본 결 보기에서는 중립으로 넘김.
+    styling: rawMode ? neutralStyling() : state.styling,
+    angle, sections, // 컬럼별로 섹션을 판정해 길이를 다르게 적용하기 위함
+    color: rawMode ? maskInf.avgColor : ((state.selectedStyle ? state.selectedStyle.colorHex : null) || maskInf.avgColor),
+    // 섹션별 색상: 염색 스타일(state.selectedStyle)이 선택돼 있으면 그 염색 색을 두상 전체에
+    // 균일하게 써야 하므로 섹션별 변화를 끔 — 스타일 미적용(프리셋 없이 실측 그대로)일 때만
+    // 부위별로 실제 인식된 색을 각각 사용.
+    avgColorsBySection: (!state.selectedStyle) ? maskInf.avgColorsBySection : null,
+    colorPalette: (!state.selectedStyle) ? maskInf.colorPalette : null, // 원본 모드에서만 실측 색 분포 사용
+    // (6차) 가닥 추종 언더코트용 두피색 — renderFrame의 통짜 실루엣 칠 제거 후
+    // drawHairStrands가 가닥 경로 밑바탕에 사용(실패 시 표준 피부톤 폴백은 수신측).
+    scalpColor: maskInf.scalpColor || null,
+    orientation: maskInf.orientation,       // 결방향 컬럼 샘플 (축소해상도 좌표)
+    orientMaskW: maskInf.maskW,              // 결방향 필드가 계산된 축소 해상도 폭
+    orientMaskH: maskInf.maskH,              // 결방향 필드가 계산된 축소 해상도 높이
+    /* 가닥마다 자기 경로 위의 원본 픽셀색을 읽기 위한 참조(HAIR_PIXEL_COLOR).
+       maskInf 통째로 넘기는 이유 — photoRGB·maskW·maskH가 항상 같이 다녀야
+       좌표계가 어긋나지 않는다(따로 넘기면 한쪽만 바뀌는 사고가 난다). */
+    maskInf,
+    capturePaths: true, // 완성된 가닥 경로를 저장 → 3D가 이 경로를 그대로 들어올림
+  };
+}
+
+/* (2026-08-02) opts 추가 — 결과 화면(SCREEN 4)이 같은 렌더 경로를 그대로 쓰되
+   두 가지만 다르게 하기 위한 것. opts 없이 부르면 기존 동작과 완전히 동일하다.
+     opts.resultFit : 머리 중심 확대(zoomFitToHair) 대신 결과 화면용 프레이밍을
+                   쓴다. 두상을 오려낼 것이라 머리·목이 프레임 안에 온전히
+                   들어와야 하는데, zoomFitToHair는 확대만 하고 축소는 안 한다.
+     opts.onDone : 그리기가 끝난 뒤 { fit, hairLayer }를 넘겨준다. fit은 오려낸
+                   두상을 3D 몸과 같은 자 위에 놓는 데, hairLayer(헤어만 있는
+                   투명 레이어, 2026-08-01 도입)는 의상 위에 헤어를 다시 얹는 데
+                   쓴다 — 어깨로 내려온 머리가 옷에 덮이지 않게. */
+function renderFrame(canvas, angle, opts){
+  if(ADJUST3D._skipFrame(canvas)) return;   // (옛 43) 조정 화면이 3D면 2D 그리기 건너뜀
+  // ── 버그 수정(2026-07-13): SECTIONS 경계 미스매치 ──
+  // refineSectionBoundaries(angle)는 원래 촬영 직후 파이프라인에서 4개 뷰를
+  // 순서대로 한 번씩만 돌렸는데, SECTIONS가 뷰별로 안 나뉘고 전역 공유
+  //객체라서 나중 뷰가 이전 뷰의 경계값을 덮어씀 — 그 뒤로 어느 뷰 탭을
+  // 보든 "마지막으로 처리된 뷰 하나" 기준 경계에 고정된 채 안 바뀌고
+  // 있었음(실기기 피드백: "크라운을 만졌는데 프론트/사이드가 늘어난다" 등
+  // 전 섹션·전 뷰에 걸친 증상 전부 이걸로 설명됨). 렌더할 때마다 지금
+  // 보고 있는 뷰(angle) 기준으로 매번 다시 계산해서 항상 일치하게 함.
+  // (landmarks[angle]이 없으면 refineSectionBoundaries 자체가 안전하게
+  // no-op — 새 실패 모드 추가 아님)
+  if(typeof faceLandmarkerReady !== 'undefined' && faceLandmarkerReady){
+    refineSectionBoundaries(angle);
+  }
+  syncCanvasSize(canvas);
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  if(w===0||h===0){ setTimeout(()=>renderFrame(canvas,angle,opts),50); return; }
+
+  // 그리기 완료 통보(opts.onDone). 어느 분기로 끝나든 정확히 한 번만 부른다.
+  let doneCalled = false;
+  const done = (fit, hairLayer)=>{
+    if(doneCalled) return; doneCalled = true;
+    if(opts && typeof opts.onDone === 'function') opts.onDone({ fit: fit || null, hairLayer: hairLayer || null });
+  };
+
+  getCachedImg(angle, (img)=>{
+    ctx.clearRect(0,0,w,h);
+
+    const hairC   = state.hairCanvases[angle];
+    const baseC   = state.baseCanvases[angle];
+    const maskInf = state.hairMasks[angle];
+
+    if(state.debugShowField && maskInf && maskInf.orientation){
+      // ── 결필드 원본 디버그 뷰 ──
+      // strand 시뮬레이션(뿌리 위치 제약·중력·clamp)을 전혀 거치지 않고
+      // computeHairOrientationField가 뽑아낸 값을 그대로 표시. 원본 사진 위에
+      // 얹어서, 저장된 결방향 데이터가 마스크 전체에 걸쳐 실제로 얼마나
+      // 촘촘·신뢰할 만한지(coherence 색상)를 strand 렌더링과 분리해서 확인한다.
+      const fit = computeFit(img.width, img.height, w, h);
+      ctx.drawImage(img, fit.dx, fit.dy, fit.dw, fit.dh);
+      drawOrientationFieldDebug(ctx, fit, maskInf);
+      done(fit, null);
+      return;
+    }
+
+    if(state.debugShowMask && hairC && maskInf){
+      // ── 마스크 디버그 뷰 ──
+      // 가닥 렌더링을 완전히 건너뛰고, 원본 사진 위에 최종 결과만 단색으로 보여주는 대신,
+      // "왜 이렇게 됐는지"를 색으로 구분해서 보여준다: 빨강=최종 머리카락,
+      // 회색=얼굴박스라서 제외, 파랑=눈썹/눈/입 가드라서 제외.
+      const fit = computeFit(img.width, img.height, w, h);
+      ctx.drawImage(img, fit.dx, fit.dy, fit.dw, fit.dh); // 원본 사진 그대로
+
+      ctx.save();
+      ctx.globalAlpha = 0.6;
+      const reasonC = getReasonCanvas(maskInf);
+      if(reasonC){
+        ctx.drawImage(reasonC, fit.dx, fit.dy, fit.dw, fit.dh);
+      } else {
+        // reasonCanvas가 없는 예전 캐시 데이터 대비 폴백: 기존 단색 방식
+        const maskOverlay = document.createElement('canvas');
+        maskOverlay.width = hairC.width; maskOverlay.height = hairC.height;
+        const mCtx = maskOverlay.getContext('2d');
+        mCtx.drawImage(hairC, 0, 0);
+        mCtx.globalCompositeOperation = 'source-in';
+        mCtx.fillStyle = '#ff2d55';
+        mCtx.fillRect(0, 0, maskOverlay.width, maskOverlay.height);
+        ctx.drawImage(maskOverlay, fit.dx, fit.dy, fit.dw, fit.dh);
+      }
+      ctx.restore();
+      done(fit, null);
+      return;
+    }
+
+    if(hairC && baseC && maskInf && maskInf.scalpY){
+      // ── 세그멘테이션 성공 ──
+      // 레이어 순서:
+      // [1] baseC (원본에서 머리카락 영역이 진짜로 지워진 베이스) → 얼굴·배경만
+      // [2] 헤어컬러 언더코트 (마스크 실루엣을 평균 헤어컬러로 채움, 가닥 사이 빈틈 방지)
+      // [3] 새 가닥 (scalpY 기반, 자유롭게 아래로 뻗음)
+      // [4] 컬러 오버레이
+
+      // 머리 중심 확대(조정 화면 전용 — 재구성엔 영향 없음).
+      // 결과 화면(opts.resultFit)은 두상을 오려낼 것이라 머리·목이 프레임 안에
+      // 온전히 들어와야 한다 — 확대만 하는 zoomFitToHair 대신 축소도 하는 프레이밍.
+      const baseFit = (opts && opts.resultFit)
+        ? computeResultSourceFit(img, maskInf, angle, w, h)
+        : computeFit(img.width, img.height, w, h);
+      const fit = (opts && opts.resultFit) ? baseFit : zoomFitToHair(baseFit, maskInf, w, h);
+
+      // 이전 버그: 원본 img를 먼저 통째로 그린 뒤 baseC(머리 부분 투명)를
+      // source-over로 덮었는데, 투명 픽셀은 source-over에서 아무 효과가 없어서
+      // 원본 머리카락이 전혀 안 지워지고 그대로 남아있었음(가닥은 그 위에 얹히기만 함).
+      // → baseC 자체를 베이스로 바로 그려서 머리카락 영역을 실제로 비운다.
+      // 지워진 머리카락 자리가 검게 뚫리지 않도록 메움 배경을 먼저 깐다.
+      const fillC = getHoleFillCanvas(angle, baseC, maskInf);
+      if(fillC){
+        ctx.save(); ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(fillC, fit.dx, fit.dy, fit.dw, fit.dh);
+        ctx.restore();
+      } else {
+        /* ── 메움 실패 시의 바닥 (2026-08-02 10차) ────────────────────────
+           사용자: "이마 위쪽 세그멘테이션 안이 까맣게 보인다. 이마 피부픽셀
+           옮기는 게 안 먹네?" — 그 '까망'은 <b>아무것도 안 그린 자리</b>다.
+           baseC는 머리카락을 지운 그림이라 그 자리가 투명인데, 메움 배경
+           생성이 실패하면(두상 타원 없음·피부 표본 없음·예외) 여기서 아무것도
+           안 깔아서 페이지 배경(#1B1816)이 그대로 비쳤다. 픽셀 이식 시절엔
+           그 위에 사진 띠를 통째로 덮어 안 보였고, 가닥 렌더로 오면서 가닥
+           사이로 드러난 것이다.
+           정교한 메움이 실패해도 <b>검정은 답이 아니다</b> — 최소한 두피색
+           단색을 깔아 준다. 가닥·언더코트가 그 위에 얹히므로 티가 안 난다. */
+        const flat = document.createElement('canvas');
+        flat.width = baseC.width; flat.height = baseC.height;
+        const fx = flat.getContext('2d');
+        fx.fillStyle = (maskInf && maskInf.scalpColor) || 'rgb(224,178,148)';
+        fx.fillRect(0, 0, flat.width, flat.height);
+        ctx.drawImage(flat, fit.dx, fit.dy, fit.dw, fit.dh);
+        warnHoleFillOnce(angle);
+      }
+      /* baseC를 <b>테두리 정리해서</b> 얹는다 (2026-08-10).
+         원본 baseC에는 지운 머리의 반투명 경계 픽셀(알파 200~250)이 남아 있어,
+         메움 배경 위에 <b>검은 톱니 윤곽</b>으로 찍혔다 — 사용자가 말한
+         "렌더링 주변에 겹쳐 보이는 다른 마스크"의 절반이 이것이다.
+         정리본은 그 테두리를 버리고 몇 px 더 깎는다. 깎인 자리는 방금 깐
+         메움 배경(방향성 인페인팅)이 이미 채우고 있으므로 구멍이 안 생긴다. */
+      ctx.drawImage(getCleanBaseCanvas(baseC, maskInf), fit.dx, fit.dy, fit.dw, fit.dh);
+
+      // ── (6차) 통짜 언더코트 제거 ──
+      // 예전엔 여기서 hairC 마스크 실루엣 전체를 두피색으로 통째로 칠했음 —
+      // 사용자 지적("세그멘테이션 전체를 처음에 그려버리잖아") 그대로: 가닥을
+      // 아무리 짧게 조정해도 이 통짜 실루엣이 뒤에 남아 조정이 안 먹히는 것처럼
+      // 보이는 직접 원인이었다. 언더코트는 이제 drawHairStrands 내부에서
+      // "실제 가닥 경로를 따라" 굵은 두피색 획으로 깔린다(가닥 사이 빈틈 메움은
+      // 유지하면서, 조정된 헤어 모양을 바탕이 그대로 따라감).
+
+      // 원본 결 보기(debugShowRaw): 실제 state.sections/selectedStyle은 그대로 두고,
+      // 화면에 넘기는 값만 중립값으로 덮어씀 — 길이 50(=원본 인식 길이 그대로),
+      // 볼륨 50, 컬 0(순수 결방향만 따라감), 색상은 스타일 틴트 대신 실제 인식된 평균 헤어컬러.
+      const rawMode = state.debugShowRaw;
+      const maskW = maskInf.w, maskH = maskInf.h;
+      const scalpY   = maskInf.scalpY;
+      const hairEndY = maskInf.hairEndY;
+
+      const validCount = countValidCols(scalpY);
+
+      if(validCount > maskW * 0.05){
+        // (11차 3단계) 3D 조정 엔진 ON + 중립 모델 준비됨 → 조정창을 3D 모델의
+        // 투영으로 그림(3D=원본, 2D=투영). "3D로 조정, 2D로 표현"의 완성 —
+        // 장기적으로 비교 화면 제거하고 조정창이 곧 결과 화면. 실패/미준비 시
+        // 기존 2D 직접 렌더로 폴백(안전).
+        // (2026-07-26) β 플래그 게이트 제거 — 경로를 하나로.
+        // 사용자: "β 버튼 안 켜도 경로가 3D로 갈 수 있잖아. 경로는 동일하게 가면 되지."
+        // 맞는 지적. 플래그로 경로가 갈리면 같은 조정을 두 원리(3D 기하 변형 /
+        // 2D 재추적)로 구현해야 하고, 실제로 가르마도 두 군데에 넣어야 했다.
+        // 이제 조정은 항상 3D에서 하고 2D는 그 투영이다. 아래 drawHairStrands는
+        // 조정 경로가 아니라 폴백(중립 모델 미준비/투영 실패/원본 결 보기)이다.
+        const canProject = !rawMode && state.hair3Dneutral
+          && state.hair3Dneutral.viewCal && state.hair3Dneutral.viewCal[angle];
+        /* (2026-09-16) 이 뷰만 viewCal이 빠졌으면 폴백으로 굳히지 말고 한 번 다시 만든다
+           (buildNeutralHair3D 동시 실행 경합 — 17b NEUTRAL_BUILD 배너). 결과 화면은 제외. */
+        if(!rawMode && !canProject && !(opts && opts.onDone) && typeof healMissingViewCal === 'function'){
+          try{ healMissingViewCal(angle); }catch(e){ console.warn('[viewCal 누락] 복구 실패:', e); }
+        }
+        /* ── 헤어를 자기 <b>레이어</b>에 그린다 (2026-08-01) ────────────────
+           예전엔 세 경로(이식/가닥투영/2D폴백)가 전부 배경 사진 위에 직접 그렸다.
+           그러면 "그려진 헤어 픽셀"을 배경과 분리할 수 없어서 <b>잴 수가 없다</b>.
+           레이어로 빼면 두 가지가 한꺼번에 열린다:
+             · 비교 — 렌더 결과만 떼어 원본 사진/마스크와 대조(measureRenderVsPhoto)
+             · 클립 — 나중에 "세그멘테이션 밖에는 안 그린다"를 이 레이어에
+               destination-in <b>한 줄</b>로 걸 수 있다. 경로 세 개를 각각 고칠 필요가 없다.
+           _sizeRef: 다발 폭 역산이 화면 표시 폭을 쓰는데 오프스크린은 0을 돌려준다.
+           원본 캔버스를 물려서 렌더 결과가 레이어 도입 전과 동일하게 유지된다. */
+        /* 이 레이어는 <b>프레임마다</b> 새로 만들어지고 있었다(2026-08-22).
+           조정 화면 캔버스 크기 그대로라 폰에서 한 장에 10MB 안팎이다.
+           조정 화면은 그리고 나면 버리므로 풀에서 재사용한다.
+           결과 화면(onDone으로 hairLayer를 받아 _resultScene에 <b>보관</b>한다)만
+           예전처럼 새로 만든다 — 공유하면 다음 프레임이 덮어써서 결과가 바뀐다. */
+        const keepsLayer = !!(opts && typeof opts.onDone === 'function');
+        const hairLayer = keepsLayer
+          ? (()=>{ const c = document.createElement('canvas');
+                   c.width = ctx.canvas.width; c.height = ctx.canvas.height;
+                   CANVAS_POOL.made++; return c; })()
+          : scratchCanvas('hairLayer', ctx.canvas.width, ctx.canvas.height);
+        hairLayer._sizeRef = ctx.canvas;
+        const lctx = hairLayer.getContext('2d');
+        // (2026-07-27) 픽셀 이식 경로 — 켜져 있으면 먼저 시도하고, 실패하면 가닥 렌더로 폴백
+        const quilted = canProject && state.hairQuilt && projectHairQuiltToView(lctx, fit, angle, maskInf);
+        if(!quilted && !(canProject && projectHair3DToView(lctx, fit, angle, maskInf))){
+          /* (2026-09-01 6차) 여기가 <b>ⓒ 투영 실패 폴백</b>이다. 2D 조정 엔진을
+             끄면서 "ⓒ가 실제로 도느냐"가 손실 크기를 정하게 됐다 — 안 돌면
+             손실이 0이다. 세서 진단정보에 띄운다(추측하지 않기 위해). */
+          PROJ_FALLBACK.n++; PROJ_FALLBACK.lastAngle = angle;
+          // 가닥 오버레이 — origLen 이내는 hairCanvas 마스크로 clip, 연장분은 clip 없음(drawHairStrands 내부에서 처리)
+          drawHairStrands(lctx, fit, scalpY, hairEndY, maskW, maskH, hairC, buildStrandOpts(maskInf, angle, rawMode));
+        }
+        const clipGrow = applyHairLayerClip(hairLayer, hairC, fit, ctx.canvas.width, ctx.canvas.height, rawMode, angle);
+        measureRenderVsPhoto(hairLayer, maskInf, fit, ctx.canvas.width, ctx.canvas.height, angle, clipGrow);
+        ctx.drawImage(hairLayer, 0, 0);
+        done(fit, hairLayer); // 결과 화면이 이 레이어를 의상 위에 한 번 더 얹는다
+      }
+      done(fit, null); // 가닥이 하나도 없는 경우(위 if 미진입)에도 fit은 넘겨준다
+
+    } else if(img){
+      // ── 세그멘테이션 없음: 원본만 표시 (SVG 폴백 제거) ──
+      const fitPlain = (opts && opts.resultFit)
+        ? computeResultSourceFit(img, maskInf, angle, w, h)
+        : computeFit(img.width, img.height, w, h);
+      ctx.drawImage(img, fitPlain.dx, fitPlain.dy, fitPlain.dw, fitPlain.dh);
+      done(fitPlain, null);
+    } else {
+      ctx.fillStyle='#211D19'; ctx.fillRect(0,0,w,h);
+      const cssW = canvas.getBoundingClientRect().width || w; // 고정 1200 백킹스토어에서도 화면 표시 크기 유지
+      ctx.fillStyle='#52483D'; ctx.font=`${Math.round(13*(w/Math.max(1,cssW)))}px Inter`; ctx.textAlign='center';
+      ctx.fillText('이 각도의 사진이 없습니다', w/2, h/2);
+      done(null, null);
+    }
+  });
+}
+
+// 조정 화면(#screen-adjust)의 캔버스를 현재 각도로 다시 그리는 짧은 헬퍼 —
+// 디버그 토글 3곳에서 renderFrame(document.getElementById('adjustCanvas'), state.currentViewAngle)
+// 호출이 그대로 반복되던 것을 하나로 합침 (drawAdjustPreview는 rAF로 감싸서 별도 유지)
+function renderAdjustFrameBase(){
+  // [진단용] 조정 렌더가 실제로 실행되는지 + 어떤 섹션 길이값으로 그리는지 추적.
+  // onGySlider 로그의 값과 여기 값이 같으면 상태→렌더는 정상(문제는 길이→픽셀 매핑),
+  // 여기 로그가 안 찍히면 렌더 자체가 재실행 안 됨(currentScreen/rAF 문제).
+  // (2026-07-22) 슬라이더 틱마다 찍혀 콘솔이 넘치던 것 → 상세 모드에서만 출력.
+  if(window.DIAG_VERBOSE) console.log('[진단·조정렌더] view='+state.currentViewAngle
+    +' 활성섹션='+state.activePanelSection
+    +' crown.len='+(state.sections.crown&&state.sections.crown.length)
+    +' front.len='+(state.sections.front&&state.sections.front.length)
+    +' rawMode='+state.debugShowRaw);
+  renderFrame(document.getElementById('adjustCanvas'), state.currentViewAngle);
+  logSectionColumnCounts(state.currentViewAngle);
+  // 중립 3D 모델 확보 + 미니뷰 갱신(디바운스). 중립 모델은 고정이라 재캡처·
+  // 재리프트가 필요 없고, refreshDevMini3D는 연산자만 다시 적용한다(가벼움).
+  // (2026-07-26) β 플래그 게이트 제거 — 조정 경로가 3D 하나로 통일됐으므로
+  // 중립 모델은 플래그와 무관하게 항상 준비돼 있어야 한다(없으면 위 renderFrame이
+  // 2D 폴백으로 떨어진다). 최초 진입 1회만 무겁고 이후엔 캐시.
+  scheduleHair3DRefresh();
+}
+/* 조정 화면 그리기 — 기능 단계(바깥) → renderAdjustFrameBase(28-perf-probe가 감쌈)
+   · (옛 39 두 번 그리기) 맨 바깥 — 이 안에서 불린 투영만 TWO_PASS 대상(15)
+   · (옛 37 폰 다이어트) 걸린 시간을 기록하고(드래그 중 미룰지 판단) 한가해지면 3D 헤어 미리 만들기 */
+function renderAdjustFrame(){
+  const r = TWO_PASS._inFrame(this, arguments, function(){
+    const t0 = performance.now();
+    try{ return renderAdjustFrameBase.apply(this, arguments); }
+    finally{ if(typeof MOBILE_DIET !== 'undefined') MOBILE_DIET.afterRenderAdjust(performance.now() - t0); }
+  });
+  ADJUST3D._afterAdjustFrame();   // (옛 43) 조정 화면 3D: 탭 바뀌면 그 면으로 돌리고 헤어 갱신 예약
+  COMB3D._syncBtn();              // (옛 53) 빗질 버튼 맞춤
+  PHOTO_CHECK._syncUi();          // (옛 60) 원본 대조 버튼
+  return r;
+}
+let _hair3DRefreshTimer = null;
+function scheduleHair3DRefreshBase(){
+  if(_hair3DRefreshTimer) return;
+  _hair3DRefreshTimer = setTimeout(()=>{
+    _hair3DRefreshTimer = null;
+    try {
+      if(!state.hair3Dneutral) buildNeutralHair3D(()=>refreshDevMini3D());
+      else refreshDevMini3D();
+    } catch(e){ console.warn('3D 미니뷰 갱신 실패:', e); }
+  }, 120);
+}
+/* 미니 3D 갱신 예약 — 기능 단계(바깥) → scheduleHair3DRefreshBase
+   · (옛 39 두 번 그리기) 빠른 그림 뒤엔 건너뜀 — 완성 그림 뒤에 한 번
+   · (옛 37 폰 다이어트 ①) 슬라이더 드래그 중이면 손 뗄 때 한 번 */
+function scheduleHair3DRefresh(){
+  if(TWO_PASS._skipMini()) return;
+  if(typeof MOBILE_DIET !== 'undefined' && MOBILE_DIET.deferMini()) return;
+  return scheduleHair3DRefreshBase.apply(this, arguments);
+}
+
+// [진단용] 현재 뷰에서 각 섹션에 실제로 몇 개의 머리카락 컬럼이 배정되는지 집계.
+// "크라운만 전체를 바꾸고 나머지는 안 먹힌다"의 원인 확인용 — 정면 뷰에서 대부분
+// 컬럼이 crown으로 판정되면 crown 조정만 크게 보이고 나머지 섹션은 빈 영역이라
+// 조정해도 화면에 나타날 컬럼이 없다. renderFrame이 refineSectionBoundaries로 경계를
+// 갱신한 뒤 호출되므로 여기서 세면 현재 뷰 기준 정확.
+let _secDistAt = 0;
+function logSectionColumnCounts(angle){
+  const mi = state.hairMasks && state.hairMasks[angle];
+  if(!mi || !mi.scalpY) return;
+  /* ── ⓑ와 <b>같은 모양이 하나 더 남아 있었다</b> (2026-08-23) ────────────────
+     8/22에 measureRenderVsPhoto를 두고 "출력 조건과 계산 조건이 갈리면 반드시
+     이 낭비가 생긴다"고 적어 놨는데, 이 함수가 정확히 그것이다 — 아래에서
+     컬럼 W개 × 깊이 5지점 = 마스크 폭의 5배만큼 resolveSectionId를 돌려 놓고,
+     찍는 것은 <b>분포가 바뀔 때만</b>(_lastSecDistLog). 슬라이더를 흔드는 동안
+     초당 수십 번 계산해서 전부 버렸다. 섹션 경계는 랜드마크에서 나오므로
+     같은 뷰를 계속 그리는 동안에는 값이 바뀔 일도 거의 없다.
+     게이트를 계산 <b>앞</b>으로 옮긴다: 뷰가 바뀌었거나 1초가 지났을 때만 센다.
+     ※ 상세 모드(DIAG_VERBOSE)에서는 예전처럼 매번 — 진단을 켠 사람은 매 프레임을
+       보려는 것이다.
+     되돌리기: MOBILE_PERF.gateSecDist = false */
+  if(MOBILE_PERF.gateSecDist && !window.DIAG_VERBOSE){
+    const now = Date.now();
+    if(window._lastSecDistLog && window._lastSecDistLog[angle] && (now - _secDistAt) < 1000) return;
+    _secDistAt = now;
+  }
+  const counts = { crown:0, front:0, temple:0, side:0, occipital:0, nape:0 };
+  const W = mi.w, H = mi.h;
+  let valid = 0;
+  // (2026-07-22, 4차) 미용 이론대로 "뿌리 위치" 기준으로 집계(사용자 교정: 기준은 뿌리).
+  // 렌더도 뿌리를 준균등 분포(pow 1.1)로 심으므로 깊이 5지점 균등 샘플이 실분포에 근사.
+  // 측면 crown 편중은 분류가 아니라 두정선 높이(뷰별 parietalFrac)+겹 스택 캡으로 해소.
+  const DEPTHS = [0, 0.2, 0.4, 0.6, 0.8];
+  for(let x=0; x<W; x++){
+    const sy = mi.scalpY[x]; if(sy < 0) continue;
+    const ey = (mi.hairEndY && mi.hairEndY[x] >= 0) ? mi.hairEndY[x] : sy;
+    DEPTHS.forEach(f=>{
+      const rootY = sy + (ey - sy) * f;
+      valid++;
+      const sec = resolveSectionId(angle, x/W, rootY/H);
+      if(counts[sec] !== undefined) counts[sec]++;
+    });
+  }
+  const line = '[진단·섹션분포] '+angle+' 뿌리기준(깊이5지점×컬럼)='+valid+' | '
+    + Object.entries(counts).map(([k,v])=>k+'='+v+'('+(valid?Math.round(v/valid*100):0)+'%)').join(' ');
+  // (2026-07-22) 렌더마다 같은 내용이 반복 출력되던 것 → 분포가 "바뀔 때만" 1회 출력
+  // (섹션 경계 검증에 필요한 정보는 유지하면서 콘솔 스팸 제거).
+  window._lastSecDistLog = window._lastSecDistLog || {};
+  if(window._lastSecDistLog[angle] !== line || window.DIAG_VERBOSE){
+    window._lastSecDistLog[angle] = line;
+    console.log(line);
+  }
+}
+
+/* ────────────────────────────────────────
+   가닥 렌더링
+   - 2단계 clip: 원본 인식 길이(origLen) 이내는 hairCanvas(마스크)로 clip해서
+     마스크 밖으로 절대 안 나감 / 슬라이더로 늘어난 연장분만 clip 없이 자유롭게
+   - 두피 라인(scalpY)에서 출발, 길이·컬·볼륨 슬라이더 반영
+   - 미용 "섹션" 개념: 굵은 면 레이어 + 가는 가닥 레이어 혼합
+──────────────────────────────────────── */
+/* ────────────────────────────────────────────────────────────────
+   drawHairStrands(...) 리팩토링(2026-07-14) — 역할별 분리
+   원래 663줄짜리 함수 하나 안에 전부 중첩 정의돼 있었음. 이 함수는
+   Canvas 2D API(ctx.stroke 등)를 직접 호출하는 부분이 대부분이라,
+   Node 샌드박스엔 진짜 Canvas 구현체가 없어서 그 부분을 옮기면
+   "동작 100% 보존"을 확신 있게 검증할 방법이 없음(과거 세션에서 이미
+   이 이유로 "목차만 추가, 구조는 안 건드림"으로 결론 낸 적 있음).
+   → 이번엔 그 중 "Canvas API를 전혀 안 쓰는 순수 계산" 부분만
+   골라서 분리(=Node에서 무작위 입력으로 독립 검증 가능한 부분만):
+     createColumnStyleResolvers(...) — 컬럼(ix)별 길이배율/색상/컬배율/
+       프론트 방향바이어스 4종 계산(원래 lengthRatioFor 등 4개 중첩 함수)
+     traceStrandPath(...)            — 결방향 필드를 따라 가닥 경로
+       (좌표 배열)를 만드는 순수 함수(원래 traceStrand 중첩 함수)
+   실제로 ctx.stroke()/getImageData() 등을 호출하는 setStyle/traceStrand
+   (얇은 래퍼로 남음)/toCanvasPts/strokePolyline/drawStrand/
+   drawStrandLayer/isRealHairAt/compositeLayers/레이어 실행 4단계는
+   검증 불가능한 변경을 피하기 위해 원래처럼 drawHairStrands 안에
+   그대로 남겨둠(⚠ 정직한 한계: 이 부분은 이번 리팩토링 대상에서
+   의도적으로 제외 — 아래 dev-log 참고).
+──────────────────────────────────────────────────────────────── */
+
+/* ==========================================================================
+ * PHOTO_CHECK (옛 60-photo-check.js) — 원본 대조: 지금 화면의 3D 머리를 원본 사진의 머리 윤곽과 겹쳐 보기
+ *
+ * 자리: 07b, 파일 끝. computeAdjustedHair3DStrands(17b) 마감 PHOTO_CHECK._apply(결 맞추기 → 윤곽 밖 잘라내기) · adjFilterSig 꼬리표 · renderAdjustFrame(07b)·activateScreen(05) 끝 버튼 맞춤 · 영어 표는 22 · perfPanelLines(18) 끝 줄
+ *
+ * 왜 (2026-10-07 · 사용자): "다른 사람들 테스트해 보니 긴 머리 직모가 아니라서 역시 좀 다르네 … 원본 사진이랑 대조하는 작업 등을 시행하면 나아지려나."
+ *   "이번엔 원본 대조 한번 걸었으면 좋겠어."
+ *   지금까지는 3D 머리가 사진과 얼마나 같은지 눈으로만 봤습니다. 다시 기르기(42)는 가닥의 "뼈대"를 사진의 머리 영역 안에서 멈추지만,
+ *   그 뒤에 얹는 컬·볼륨·결 정렬·빗질은 사진을 다시 보지 않습니다. 어디가 얼마나 다른지 재는 것이 먼저입니다.
+ *
+ * 무엇을:
+ *   ① 대조 — 조정 화면의 [원본 대조] 버튼. 지금 그려진 가닥(computeAdjustedHair3DStrands의 결과 그대로)을 사진마다 그 사진의 카메라
+ *      (13b 점유 프로브의 카메라 — 42번 다시 기르기가 쓰는 것과 같은 것 · 360 세트면 52번이 넣은 카메라 포함)로 비춰 윤곽을 만들고,
+ *      사진의 머리 영역(03a 마스크)과 칸(사진 가로 cols칸) 단위로 비교합니다.
+ *        빨강 = 넘침: 3D에는 머리가 있는데 사진에는 없는 자리(허용 여유 tolCm 밖)
+ *        파랑 = 빔  : 사진에는 머리가 있는데 3D에는 없는 자리
+ *      사진마다 겹침(IoU)·넘침·빔 비율과, 윤곽의 위/아래/좌/우 끝이 사진보다 몇 cm 나갔는지(+)·모자란지(−)를 냅니다.
+ *      카메라 반대편에 있으면서 두개골에 가리거나 턱 아래(몸에 가릴 수 있는 자리)인 점은 비교에서 뺍니다(42번의 머리 영역 투표와 같은 규칙).
+ *   ② 윤곽 밖 잘라내기(선택 · 기본 꺼짐) — 패널의 [윤곽 밖 잘라내기]. 켜면 가닥에서 "어느 사진에서든 머리 영역 밖(여유 trimTolCm)"으로
+ *      trimOut 넘게 나갔거나 밖에서 끝난 꼬리(trimTail 이상)를 그 자리에서 자릅니다. 조정 화면과 3D 결과 화면이 같은 규칙을 거칩니다.
+ *      스타일이 걸려 있는 동안(다른 스타일은 원본과 다른 것이 당연)과 길이 슬라이더를 원본 기준에서 늘렸을 때는 자르지 않습니다.
+ *      사진·모델이 바뀌면 꺼집니다.
+ *   ③ 진단 [원본 대조] — 마지막으로 대조한 숫자.
+ *
+ * (2026-10-07b) 결 대조 · 결 맞추기 — 사용자: "원본 대조로 두 사진을 겹쳐 놓고 디렉션하고 크게 벗어나는 뭉치들은 조정되는 건 안 돼? 자동으로?"
+ *   ④ 결 대조 — 사진마다 03a가 읽어 둔 결 방향(42번 다시 기르기가 가닥을 기를 때 읽는 그 값)과, 그 사진 각도에서 보이는 겉층 가닥의 "큰 방향"
+ *      (앞뒤 dirSmooth를 이은 현 — 컬·웨이브는 방향으로 안 침)을 칸마다 비교합니다. 사진의 결이 또렷하고(dirCoh 이상) 3D 가닥도 그 칸에서 한쪽으로
+ *      모여 있는(dir3Coh 이상) 칸만 비교합니다. dirWarn° 넘게 어긋났고 이웃 칸도 같이 어긋난(= 뭉치) 칸을 노랑으로 표시합니다.
+ *      결은 "선"이라 앞뒤가 없습니다 — 어긋남은 0~90°.
+ *   ⑤ 결 맞추기(선택 · 기본 꺼짐) — 패널의 [결 맞추기]. 노랑 칸을 지나는 마디(겉에서 dirFixLayer 깊이까지)를, 그 사진에서 봤을 때 사진의 결과 나란해지도록 그 사진의 시선 축 둘레로 돌립니다
+ *      (가닥의 큰 방향만 맞춤 → 컬 모양·마디 길이는 그대로 · 붓을 지난 아래쪽은 모양 그대로 따라 옮겨짐 · 뿌리 쪽 dirGrip은 덜 돎 · 두상·목 속으로는 못 들어감).
+ *      한 마디가 여러 사진에 걸리면 그 마디를 가장 옆에서(덜 비스듬히) 보는 사진을 씁니다. 가닥을 다 만든 뒤(빗질까지 한 뒤) 한 번 돕니다 — 잘라내기보다 먼저.
+ *      스타일이 걸려 있는 동안은 쉽니다. 사진·모델이 바뀌면 꺼집니다. 등록 스타일에는 아직 안 들어갑니다.
+ *      ⚠ 합성 머리로만 확인했습니다. 사진 결의 또렷함(coherence) 눈금은 실제 사진에서 본 적이 없어 dirCoh는 어림값입니다 — 진단 줄의 "비교한 칸 수"가 너무 적거나
+ *        엉뚱한 자리가 돌면 그 줄을 보고 조정합니다.
+ *
+ * 알아둘 것:
+ *   · 윤곽 대조는 겉 테두리만 봅니다. 결 대조는 사진의 결이 또렷한 자리만 봅니다(곱슬처럼 잘게 엇갈린 자리는 비교에서 빠짐).
+ *   · 컬 모양·가르마 위치가 사진과 같은지는 이 대조로 알 수 없습니다.
+ *   · 카메라 맞춤(각도·배율)이 틀린 사진은 통째로 어긋나 보입니다 — 한 사진만 넘침·빔이 한쪽으로 쏠려 있으면 머리가 아니라 그 사진의 맞춤 문제일 수 있습니다.
+ *   · "빔"은 고쳐 주지 않습니다(보여 주기만). 머리를 더 심거나 늘리는 것은 다음 단계입니다.
+ *   · 잘라내기는 엄격합니다: 한 사진에서만 밖이어도 자릅니다(보이는 것과 같게 하려고). 맞춤이 틀린 사진이 있으면 그 방향이 과하게 깎일 수 있으니
+ *     대조 그림을 먼저 보고 켜세요. 특정 사진을 빼려면 PHOTO_CHECK.skip=['v90', …].
+ *
+ * 끄기: PHOTO_CHECK.on=false · 잘라내기만 끄기 PHOTO_CHECK.setTrim(false) · 결 맞추기만 끄기 PHOTO_CHECK.setFixDir(false) · 결 대조 표시 끄기 PHOTO_CHECK.dir=false
+ * ========================================================================== */
+var PHOTO_CHECK = (function () {
+  'use strict';
+  var W = window, TAG = '[원본 대조]';
+  var P = Object.assign({
+    on: true,
+    exportCols: 480,    // (2026-10-10a) 내보내기에 싣는 사진 칸(머리 영역·결) — 경계를 보려고 비교 칸보다 촘촘히
+    cols: 200,          // 비교 칸: 사진 가로를 이 수로 나눔(800px 사진이면 칸 4px)
+    tolCm: 0.6,         // 넘침·빔으로 치지 않는 여유(윤곽선 근처의 이 두께는 같다고 봄)
+    extRun: 3,          // 윤곽 끝(위/아래/좌/우)을 잴 때 그 줄에 머리 칸이 이만큼은 있어야 끝으로 침(한두 가닥은 무시)
+    skip: [],           // 대조·잘라내기에서 뺄 사진(angle 이름)
+    trim: false,        // 윤곽 밖 잘라내기
+    trimTolCm: 1.0,     // 잘라낼 때의 여유(대조보다 넉넉히)
+    trimOut: 0.08,      // 밖으로 이 길이(모델 단위 ≈ 1.5cm) 넘게 나가면 나간 자리에서 자름(나갔다 돌아오는 고리 포함)
+    trimTail: 0.03,     // 밖에서 끝난 꼬리가 이 길이(≈ 0.6cm) 이상이면 자름
+    keepPts: 3,
+    // (b) 결 대조 · 결 맞추기
+    dir: true,          // 결 대조(표시)
+    fixDir: false,      // 결 맞추기
+    dirCoh: 0.2,        // 사진 결의 또렷함이 이 이상인 칸만(어림값)
+    dir3Coh: 0.5,       // 그 칸의 3D 가닥들이 한쪽으로 모인 정도(0~1)가 이 이상인 칸만
+    dirMinSeg: 3,       // 그 칸에 겉층 마디가 이만큼은 있어야
+    dirWarn: 30,        // 도: 이 넘게 어긋난 칸을 표시·맞춤
+    dirNbr: 4,          // 둘레 3×3칸 중 어긋난 칸이 (자기 포함) 이만큼은 돼야 뭉치로 봄
+    dirScalp: 1.25,     // 두피 타원체의 이 배수 안쪽 마디는 두피 법선 둘레로 돌림(누운 머리) · 밖은 사진의 시선 축 둘레로
+    dirNormMin: 0.35,   // …단, 그 법선이 사진 시선과 이루는 cos가 이 이상일 때만(너무 비스듬하면 시선 축으로)
+    dirLayer: 0.13,     // 겉층: 그 칸에서 카메라에 가장 가까운 머리보다 이만큼(≈ 2.5cm) 안쪽까지
+    dirFixLayer: 0.3,   // 결 맞추기가 닿는 깊이(≈ 5.7cm) — 대조는 겉층만 보지만, 맞출 때는 그 아래 속머리도 같이 돌림(사진으로는 겉 결만 알 수 있음)
+    dirSample: 6000,    // 결을 읽는 데 쓰는 가닥 수 상한(넘으면 건너뛰며 읽음 — 칸의 방향만 알면 되므로) · 돌리는 것은 전부
+    dirFore: 0.5,       // 그 사진에서 이 비율보다 짧게 보이는(시선 쪽으로 누운) 마디는 비교·맞춤에서 뺌
+    dirSmooth: 0.2,     // 가닥의 큰 방향을 재는 길이(앞뒤로 ≈ 3.7cm씩)
+    dirSegTol: 15,      // 도: 노랑 칸 안이라도 제 큰 방향이 사진 결에서 이 안쪽인 마디는 안 돌림
+    dirGain: 1,         // 어긋난 각의 이 비율만큼 돌림
+    dirGrip: 0.12,      // 가닥의 앞 12%(뿌리 쪽)는 덜 돎
+    lenSlack: 3,        // 길이 슬라이더가 원본 기준보다 이 넘게 길어진 섹션이 있으면 잘라내기를 쉼
+    neckOcc: true, neckLenCm: 10, neckRadCm: 5.25,  // (2026-11-09) 목 기둥 가림 — 길이(턱 아래 ~ 어깨)·반지름 cm (로그 [3D·목] 밑동 10.5cm · 목 길이 10.3cm)
+    /* (2026-11-10x) 반대편 가림을 다시 기르기(17b)와 같은 기준으로 — 디버그 1820(짧은 남자 · 옆 ±33°) 실측:
+       대조 '넘침' 점의 95~100%가 카메라 반대편(뒤통수·목덜미, 반대쪽 x)인데 두피 타원(0.96)만으로 가림을 봐서
+       광선이 타원 아래(귀·턱·목 윗부분)로 빠져나가 '보임'으로 셈 → 사진에선 귀·뺨 살 위에 비쳐 빨강.
+       같은 점을 17b 판정(카메라 쪽 · 바깥 방향 cos)으로만 세면 넘침(1cm 밖 점) 정면 0.1% · 왼 0.8% · 오른 1.1%.
+       즉 옆 사진 넘침 40%의 대부분은 대조 도구의 가림 모형 탓 — 이 수치를 보고 규칙을 넣으면 다른 머리에서 거꾸로 나빠짐.
+       지금: 턱~두상 가운데 높이의 턱·귀 기둥(두상 반폭 × farJawK) + 목 기둥(턱 위까지 연장)으로도 가림을 보고,
+       두피 타원 바깥 방향과 시선의 cos가 farFcMin 미만인 반대편 점(턱 위)은 안 보임으로 침.
+       같은 디버그로 돌린 결과(넘침 정면/왼/오른/뒤): 예전 14.4/36.8/31.2/5.1% → 지금 4.4/20.9/18.2/1.7% (빔 0.0/0.0/0.4/1.0 → 2.2/0.0/4.6/1.0)
+       farFcMin 0.1(17b 맨살·교집합 문턱과 같음)이면 4.4/13.0/11.2/1.7 — 대신 옆 윤곽 끝 머리가 빠져 오른쪽 빔이 8.8%.
+       되돌리기 PHOTO_CHECK.farOcc=false */
+    farOcc: true, farJawK: 0.85, farFcMin: 0,
+    /* (2026-11-21c) 가림 모형 끄기 — 사용자: "가림은 당장 머리카락 넘쳐도 되니까 가림 없애봐"
+       대조의 '넘침'은 지금까지 <b>가림 모형</b>(두피 타원 0.96 · 턱·귀 기둥 · 목 기둥)이 가린다고 본 점을 빼고 셌다.
+       그 모형은 얼굴·몸통이 없어서, 뒤통수·목덜미 머리가 얼굴·가슴 위로 비쳐 빨강으로 찍혔고(이 손님 정면 넘침의 96%가
+       <b>뒤쪽(z&lt;0)</b> · 95%가 턱 아래), 그걸 기둥을 더 넣어 덮는 식으로 메워 왔다.
+       지금: occ=false면 가림을 <b>아예 안 본다</b> — 모든 점을 그 사진에 그대로 비춘다. 넘침은 늘지만 그 숫자가
+       <b>진짜 3D 머리의 위치</b>만으로 나온 값이라, 가림 모형이 숨기던 자리가 그대로 드러난다.
+       예전 동작(가림 모형 켜기) PHOTO_CHECK.occ=true */
+    occ: false,
+    /* (2026-11-21) 카메라 보기 — 사용자: "다음번에 사진대조 넘침은 카메라 보기로 해줘"
+       가림 모형(두피 타원·기둥) 대신, 점이 그 카메라를 <b>향한 쪽</b>에 있을 때만 셈:
+       두상 축에서 점으로 나가는 수평 방향(x, z)과 카메라 쪽 방향(R 셋째 줄)의 cos ≥ facingMin.
+       17b 다시 기르기의 "살리는 사진 반구 fc≥−0.15"와 같은 기준 · 뒤통수·목덜미 머리가 얼굴 위로 비치지 않음.
+       예전(모든 점) PHOTO_CHECK.facing=false · 가림 모형 PHOTO_CHECK.occ=true */
+    facing: true, facingMin: -0.15
+  }, W.PHOTO_CHECK || {});
+  var S = P.stats = { at: null, views: [], strands: 0, ms: 0, err: null, trimCut: 0, trimLen: 0, trimMs: 0, trimWhy: '', fixStr: 0, fixSeg: 0, fixMs: 0, fixWhy: '', fixPush: 0 };
+  var ver = 0;
+
+  function now() { try { return performance.now(); } catch (e) { return Date.now(); } }
+
+  /* ────────────────────────────────────────────────────────────────────────
+   * 계산(화면·앱 상태와 무관 — 합성 테스트에서 그대로 부름)
+   *   cams: [{angle, R[9], cx, s, sy, crownY, smp:{at(ix,iy)}, iw, ih}] · env: {CY, yTop, a, b, c(두피 타원체), cm(모델 단위당 cm)}
+   * ────────────────────────────────────────────────────────────────────── */
+  function prepCam(cam, env, cfg, tolCm) {
+    var cols = Math.max(40, cfg.cols | 0), cell = cam.iw / cols, gw = cols, gh = Math.max(1, Math.ceil(cam.ih / cell)), N = gw * gh, M = new Uint8Array(N), x, y, n = 0;
+    for (y = 0; y < gh; y++) for (x = 0; x < gw; x++) if (cam.smp.at((x + 0.5) * cell, (y + 0.5) * cell) > 0) { M[y * gw + x] = 1; n++; }
+    var cellCm = cell * cam.s * env.cm, tol = Math.max(1, Math.round(tolCm / Math.max(1e-6, cellCm)));
+    return { cam: cam, cell: cell, gw: gw, gh: gh, M: M, nPhoto: n, cellCm: cellCm, tol: tol, MD: dilate(M, gw, gh, tol) };
+  }
+  function dilate(A, gw, gh, r) {            // 네모 팽창(가로·세로 따로)
+    if (!(r > 0)) return A;
+    var N = gw * gh, T = new Uint8Array(N), O = new Uint8Array(N), x, y, k, run;
+    for (y = 0; y < gh; y++) { run = -1e9; for (x = 0; x < gw; x++) { if (A[y * gw + x]) run = x; if (x - run <= r) T[y * gw + x] = 1; }
+      run = 1e9; for (x = gw - 1; x >= 0; x--) { if (A[y * gw + x]) run = x; if (run - x <= r) T[y * gw + x] = 1; } }
+    for (x = 0; x < gw; x++) { run = -1e9; for (y = 0; y < gh; y++) { k = y * gw + x; if (T[k]) run = y; if (y - run <= r) O[k] = 1; }
+      run = 1e9; for (y = gh - 1; y >= 0; y--) { k = y * gw + x; if (T[k]) run = y; if (run - y <= r) O[k] = 1; } }
+    return O;
+  }
+  /* 점을 그 사진에 비춤 → o[0]=ix, o[1]=iy · 돌려주는 값: 1 보임 · 0 판정에서 뺌(반대편이면서 두개골에 가리거나 턱 아래) */
+  function project(cam, env, px, py, pz, o) {
+    var R = cam.R, x = px, y = py - env.CY, z = pz;
+    o[0] = (R[0] * x + R[1] * y + R[2] * z) / cam.s + cam.cx;
+    o[1] = cam.crownY + (env.yTop - ((R[3] * x + R[4] * y + R[5] * z) + env.CY)) / cam.sy;
+    if (!P.occ) {                                           // (2026-11-21c) 가림 모형 안 씀
+      if (!P.facing) return 1;                              //   모든 점을 그대로 비춤(예전)
+      var hl = Math.hypot(x, z), cl = Math.hypot(R[6], R[8]);
+      if (hl < 1e-6 || cl < 1e-6) return 1;                 //   축 위 점 · 위에서 내려다본 카메라 — 셈
+      return ((x * R[6] + z * R[8]) / (hl * cl) >= P.facingMin) ? 1 : 0;   // (2026-11-21) 카메라 보기
+    }
+    /* (2026-11-10) 턱 아래는 카메라 숙임을 빼고 앞뒤를 가름(17b proj와 같음) — 숙여 찍은 정면이 가슴 앞 머리를 "가려서 못 봄"으로 빼던 것(디버그 0924: 32%). 되돌리기 PHOTO_CHECK.facingBodyFix=false */
+    var yF = (P.facingBodyFix !== false && env.yBody != null && py < env.yBody) ? env.yBody - env.CY : y;
+    if (R[6] * x + R[7] * yF + R[8] * z < 0) {
+      /* (2026-11-09) 목 높이(yBody 아래 ~ 어깨)는 반쪽 벽이 아니라 목 기둥으로 가림 — 예전엔 두상 가운데 면 뒤면 다 가렸다고 봐서
+         정면·옆 사진에서 목 옆·턱 밑으로 보이는 머리를 "빔(파랑)"으로 셌음(디버그 2226 단발 정면 빔 20% → 3%). 어깨 아래는 예전 그대로. 끄기 PHOTO_CHECK.neckOcc=false */
+      if (py < env.yBody) {
+        if (!(P.neckOcc && env.yNeck != null && py >= env.yNeck)) return 0;
+        var nx = R[6], nz = R[8], qa = nx * nx + nz * nz, qb = 2 * (x * nx + z * nz), qc = x * x + z * z - env.rNeck * env.rNeck, Dn = qb * qb - 4 * qa * qc;
+        if (qc > 0 && qa > 1e-9 && Dn > 0 && (-qb + Math.sqrt(Dn)) / (2 * qa) > 1e-4) return 0;
+        return 1;
+      }
+      var dx = R[6], dy = R[7], dz = R[8];
+      var A = dx * dx / env.a2 + dy * dy / env.b2 + dz * dz / env.c2, B = 2 * (x * dx / env.a2 + y * dy / env.b2 + z * dz / env.c2), C = x * x / env.a2 + y * y / env.b2 + z * z / env.c2 - 0.96;
+      var D = B * B - 4 * A * C;
+      if (D > 0 && (-B + Math.sqrt(D)) / (2 * A) > 1e-4) return 0;
+      if (P.farOcc !== false && farHidden(env, x, y, z, dx, dy, dz)) return 0;   // (2026-11-10x)
+    }
+    return 1;
+  }
+  /* (2026-11-10x) 반대편 점(두상 가운데 높이 아래 포함)의 가림 — 위 farOcc 설명 */
+  function farHidden(env, x, y, z, dx, dy, dz) {
+    var a = Math.sqrt(env.a2), b = Math.sqrt(env.b2), c = Math.sqrt(env.c2);
+    var vx = x / a, vy = y / b, vz = z / c, vl = Math.sqrt(vx * vx + vy * vy + vz * vz) || 1;
+    if ((vx * dx + vy * dy + vz * dz) / vl < P.farFcMin) return true;
+    // 시선을 따라 걸으며 턱·귀 기둥(yBody~CY)과 목 기둥(yNeck~CY)에 걸리는가 — 상대 좌표(y는 CY 기준)
+    var K = P.farJawK, ja = a * K, jc = c * K, yB = env.yBody - env.CY, yN = (env.yNeck != null ? env.yNeck : env.yBody) - env.CY, rN = env.rNeck || 0, t, qx, qy, qz;
+    for (var i = 1; i <= 40; i++) {
+      t = i * 0.02; qx = x + dx * t; qy = y + dy * t; qz = z + dz * t;
+      if (qy < 0 && qy >= yB && qx * qx / (ja * ja) + qz * qz / (jc * jc) < 1) return true;
+      if (qy < 0 && qy >= yN && rN > 0 && qx * qx + qz * qz < rN * rN) return true;
+    }
+    return false;
+  }
+  function mkEnv(env) {
+    return { CY: env.CY, yTop: env.yTop, a2: env.a * env.a, b2: env.b * env.b, c2: env.c * env.c, yBody: env.CY - 0.7 * env.b, cm: env.cm > 0 ? env.cm : 19,
+             yNeck: env.CY - 0.7 * env.b - P.neckLenCm / (env.cm > 0 ? env.cm : 19), rNeck: P.neckRadCm / (env.cm > 0 ? env.cm : 19) };
+  }
+  function extent(A, gw, gh, run) {         // 머리 칸이 run개 이상인 첫/마지막 줄·칸
+    var rows = new Int32Array(gh), cols = new Int32Array(gw), x, y, e = { top: -1, bottom: -1, left: -1, right: -1 };
+    for (y = 0; y < gh; y++) for (x = 0; x < gw; x++) if (A[y * gw + x]) { rows[y]++; cols[x]++; }
+    for (y = 0; y < gh; y++) if (rows[y] >= run) { e.top = y; break; }
+    for (y = gh - 1; y >= 0; y--) if (rows[y] >= run) { e.bottom = y; break; }
+    for (x = 0; x < gw; x++) if (cols[x] >= run) { e.left = x; break; }
+    for (x = gw - 1; x >= 0; x--) if (cols[x] >= run) { e.right = x; break; }
+    return e;
+  }
+  function compare(strands, cams, env0, cfg) {
+    var env = mkEnv(env0), out = [], o = [0, 0], ci, si, k, j;
+    for (ci = 0; ci < cams.length; ci++) {
+      var pc = prepCam(cams[ci], env, cfg, cfg.tolCm), cam = pc.cam, gw = pc.gw, gh = pc.gh, cell = pc.cell, H = new Uint8Array(gw * gh), nPts = 0;
+      for (si = 0; si < strands.length; si++) {
+        var pts = strands[si] && (strands[si].pts || strands[si]); if (!pts || pts.length < 2) continue;
+        var v0 = project(cam, env, pts[0].x, pts[0].y, pts[0].z, o), x0 = o[0], y0 = o[1], v1, x1, y1;
+        for (k = 1; k < pts.length; k++) {
+          v1 = project(cam, env, pts[k].x, pts[k].y, pts[k].z, o); x1 = o[0]; y1 = o[1];
+          if (v0 && v1) {
+            var n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) / (cell * 0.7)));
+            for (j = 0; j <= n; j++) {
+              var gx = Math.floor((x0 + (x1 - x0) * j / n) / cell), gy = Math.floor((y0 + (y1 - y0) * j / n) / cell);
+              if (gx >= 0 && gy >= 0 && gx < gw && gy < gh) H[gy * gw + gx] = 1;
+            }
+            nPts++;
+          }
+          v0 = v1; x0 = x1; y0 = y1;
+        }
+      }
+      // 가닥 사이 빈칸 메우기(한 칸 부풀렸다 줄임) → 3D 머리의 덩어리
+      var Hc = erode(dilate(H, gw, gh, 1), gw, gh, 1), HD = dilate(Hc, gw, gh, pc.tol);
+      var OV = new Uint8Array(gw * gh), UN = new Uint8Array(gw * gh), nH = 0, nO = 0, nU = 0, nI = 0, nUni = 0, M = pc.M, MD = pc.MD;
+      for (k = 0; k < gw * gh; k++) {
+        if (Hc[k]) nH++;
+        if (Hc[k] && M[k]) nI++;
+        if (Hc[k] || M[k]) nUni++;
+        if (Hc[k] && !MD[k]) { OV[k] = 1; nO++; }
+        if (M[k] && !HD[k]) { UN[k] = 1; nU++; }
+      }
+      var eM = extent(M, gw, gh, cfg.extRun), eH = extent(Hc, gw, gh, cfg.extRun), cc = pc.cellCm, ccy = cell * cam.sy * env.cm;
+      var ok = eM.top >= 0 && eH.top >= 0;
+      out.push({ angle: cam.angle, gw: gw, gh: gh, cell: cell, cellCm: cc, M: M, H: Hc, over: OV, under: UN, nPhoto: pc.nPhoto, nHair: nH, nOver: nO, nUnder: nU,
+        iou: nUni ? nI / nUni : 0, overPct: pc.nPhoto ? nO / pc.nPhoto : 0, underPct: pc.nPhoto ? nU / pc.nPhoto : 0, segs: nPts,
+        ext: ok ? { top: (eM.top - eH.top) * ccy, bottom: (eM.bottom >= gh - 2) ? null : (eH.bottom - eM.bottom) * ccy, left: (eM.left - eH.left) * cc, right: (eH.right - eM.right) * cc } : null });
+    }
+    return out;
+  }
+  function erode(A, gw, gh, r) {
+    var N = gw * gh, I = new Uint8Array(N), k; for (k = 0; k < N; k++) I[k] = A[k] ? 0 : 1;
+    var D = dilate(I, gw, gh, r); for (k = 0; k < N; k++) D[k] = D[k] ? 0 : 1;
+    return D;
+  }
+  /* 잘라내기: 가닥마다 자를 점 번호(안 자르면 길이) — pcs: prepCam 결과들(여유 = trimTolCm) */
+  function cutIndex(pts, pcs, env, cfg, o) {
+    var m = pts.length, k, ci, runStart = -1, runLen = 0, out, pc, gx, gy, p, q;
+    for (k = 1; k < m; k++) {
+      p = pts[k]; out = false;
+      for (ci = 0; ci < pcs.length; ci++) {
+        pc = pcs[ci];
+        if (!project(pc.cam, env, p.x, p.y, p.z, o)) continue;
+        gx = Math.floor(o[0] / pc.cell); gy = Math.floor(o[1] / pc.cell);
+        if (gx < 0 || gy < 0 || gx >= pc.gw || gy >= pc.gh) continue;       // 사진 밖은 판정 못 함
+        if (!pc.MD[gy * pc.gw + gx]) { out = true; break; }
+      }
+      if (out) {
+        if (runStart < 0) { runStart = k; runLen = 0; }
+        q = pts[k - 1]; runLen += Math.sqrt((p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y) + (p.z - q.z) * (p.z - q.z));
+        if (runLen >= cfg.trimOut) return Math.max(cfg.keepPts, runStart);
+      } else runStart = -1;
+    }
+    if (runStart >= 0 && runLen >= cfg.trimTail) return Math.max(cfg.keepPts, runStart);
+    return m;
+  }
+  /* ── 결 대조 ── cam.dirAt(ix, iy) → [각(화면 오른쪽 0 · 위쪽 +, 선이라 π마다 같음), 또렷함] 또는 null */
+  var HALF = Math.PI / 2;
+  function wrapHalf(d) { while (d > HALF) d -= Math.PI; while (d <= -HALF) d += Math.PI; return d; }
+  function dirPrep(strands, cams, env0, cfg) {
+    var env = env0.a2 ? env0 : mkEnv(env0), out = [], o = [0, 0], ci, si, k, stepS = Math.max(1, Math.ceil(strands.length / Math.max(500, cfg.dirSample || 6000)));
+    for (ci = 0; ci < cams.length; ci++) {
+      var cam = cams[ci]; if (typeof cam.dirAt !== 'function') continue;
+      var cols = Math.max(40, cfg.cols | 0), cell = cam.iw / cols, gw = cols, gh = Math.max(1, Math.ceil(cam.ih / cell)), N = gw * gh, R = cam.R;
+      var Z = new Float32Array(N).fill(-1e9), C2 = new Float32Array(N), S2 = new Float32Array(N), NN = new Uint16Array(N), pass, pts, p, q, A, B, n, hw, L, zc, gx, gy, id, cx, cy, cz, cl, px2, py2, pl, th;
+      for (pass = 0; pass < 2; pass++) for (si = 0; si < strands.length; si += stepS) {
+        pts = strands[si] && (strands[si].pts || strands[si]); if (!pts || pts.length < 3) continue;
+        n = pts.length;
+        if (pass) { L = 0; for (k = 1; k < n; k++) L += Math.hypot(pts[k].x - pts[k - 1].x, pts[k].y - pts[k - 1].y, pts[k].z - pts[k - 1].z); hw = L > 0 ? Math.round(cfg.dirSmooth / (L / (n - 1))) : 1; if (!(hw >= 1)) hw = 1; else if (hw > 16) hw = 16; }
+        for (k = 1; k < n; k++) {
+          p = pts[k]; q = pts[k - 1];
+          var mx = (p.x + q.x) * 0.5, my = (p.y + q.y) * 0.5, mz = (p.z + q.z) * 0.5;
+          if (!project(cam, env, mx, my, mz, o)) continue;
+          gx = Math.floor(o[0] / cell); gy = Math.floor(o[1] / cell); if (gx < 0 || gy < 0 || gx >= gw || gy >= gh) continue;
+          id = gy * gw + gx; zc = R[6] * mx + R[7] * (my - env.CY) + R[8] * mz;
+          if (!pass) { if (zc > Z[id]) Z[id] = zc; continue; }
+          if (zc < Z[id] - cfg.dirLayer) continue;
+          A = pts[k - 1 - hw < 0 ? 0 : k - 1 - hw]; B = pts[k + hw > n - 1 ? n - 1 : k + hw];
+          cx = B.x - A.x; cy = B.y - A.y; cz = B.z - A.z; cl = Math.sqrt(cx * cx + cy * cy + cz * cz); if (!(cl > 1e-9)) continue;
+          px2 = (R[0] * cx + R[1] * cy + R[2] * cz) / cam.s; py2 = (R[3] * cx + R[4] * cy + R[5] * cz) / cam.sy; pl = Math.sqrt(px2 * px2 + py2 * py2);
+          if (pl * Math.sqrt(cam.s * cam.sy) < cfg.dirFore * cl) continue;        // 시선 쪽으로 누운 마디
+          th = Math.atan2(py2, px2);
+          C2[id] += Math.cos(2 * th); S2[id] += Math.sin(2 * th); if (NN[id] < 65535) NN[id]++;
+        }
+      }
+      var TP = new Float32Array(N).fill(NaN), DL = new Float32Array(N).fill(NaN), FL = new Uint8Array(N), compared = 0, degs = [], cohs = [], warn = cfg.dirWarn * Math.PI / 180, x, y, d, pd, r3;
+      for (y = 0; y < gh; y++) for (x = 0; x < gw; x++) {
+        id = y * gw + x; if (NN[id] < cfg.dirMinSeg) continue;
+        r3 = Math.sqrt(C2[id] * C2[id] + S2[id] * S2[id]) / NN[id]; if (r3 < cfg.dir3Coh) continue;
+        pd = cam.dirAt((x + 0.5) * cell, (y + 0.5) * cell); if (!pd) continue;
+        cohs.push(pd[1]); if (!(pd[1] >= cfg.dirCoh)) continue;
+        d = wrapHalf(pd[0] - 0.5 * Math.atan2(S2[id], C2[id]));
+        compared++; degs.push(Math.abs(d)); DL[id] = d;
+        if (Math.abs(d) >= warn) { FL[id] = 1; TP[id] = pd[0]; }
+      }
+      // 뭉치만: 둘레 3×3에 어긋난 칸이 dirNbr개 이상
+      var MIS = new Uint8Array(N), off = 0, a, b, c2n;
+      for (y = 0; y < gh; y++) for (x = 0; x < gw; x++) {
+        id = y * gw + x; if (!FL[id]) continue; c2n = 0;
+        for (b = -1; b <= 1; b++) for (a = -1; a <= 1; a++) { if (x + a < 0 || y + b < 0 || x + a >= gw || y + b >= gh) continue; if (FL[id + b * gw + a]) c2n++; }
+        if (c2n >= cfg.dirNbr) { MIS[id] = 1; off++; } else TP[id] = NaN;
+      }
+      degs.sort(function (u, v) { return u - v; }); cohs.sort(function (u, v) { return u - v; });
+      out.push({ cam: cam, angle: cam.angle, cell: cell, gw: gw, gh: gh, Z: Z, TP: TP, MIS: MIS, compared: compared, off: off,
+        medDeg: degs.length ? degs[degs.length >> 1] * 180 / Math.PI : null, cohMed: cohs.length ? cohs[cohs.length >> 1] : null, cohSeen: cohs.length });
+    }
+    return out;
+  }
+  /* 결 맞추기: 가닥 하나 → 새 점 배열(안 바뀌면 같은 배열). dps = dirPrep 결과 */
+  var RB = new Float64Array(3 * 64), UB = new Float64Array(4 * 64);
+  function fixStrand(pts, dps, env, cfg, o, st) {
+    var n = pts.length, last = n - 1, k, ci, p, q, A, B, L = 0, hw, changed = false, lo = n, hi = 0;
+    if (n < 3 || !dps.length) return pts;
+    if (RB.length < n * 3) { RB = new Float64Array(n * 3 + 96); UB = new Float64Array(n * 4 + 128); }
+    var R = RB, U = UB, sx, sy, sz, len;
+    for (k = 1; k < n; k++) { p = pts[k]; q = pts[k - 1]; sx = p.x - q.x; sy = p.y - q.y; sz = p.z - q.z; len = Math.sqrt(sx * sx + sy * sy + sz * sz);
+      if (len > 1e-9) { U[k * 4] = sx / len; U[k * 4 + 1] = sy / len; U[k * 4 + 2] = sz / len; } else { U[k * 4] = 0; U[k * 4 + 1] = -1; U[k * 4 + 2] = 0; }
+      U[k * 4 + 3] = len; L += len; }
+    hw = L > 0 ? Math.round(cfg.dirSmooth / (L / last)) : 1; if (!(hw >= 1)) hw = 1; else if (hw > 16) hw = 16;
+    var tol = cfg.dirSegTol * Math.PI / 180, grip = cfg.dirGrip;
+    for (k = 1; k < n; k++) {
+      R[k * 3] = 0; R[k * 3 + 1] = 0; R[k * 3 + 2] = 0;
+      if (!(U[k * 4 + 3] > 1e-9)) continue;
+      p = pts[k]; q = pts[k - 1];
+      var mx = (p.x + q.x) * 0.5, my = (p.y + q.y) * 0.5, mz = (p.z + q.z) * 0.5, best = 0, bd = 0, bc = null, cx, cy, cz, cl;
+      A = pts[k - 1 - hw < 0 ? 0 : k - 1 - hw]; B = pts[k + hw > last ? last : k + hw];
+      cx = B.x - A.x; cy = B.y - A.y; cz = B.z - A.z; cl = Math.sqrt(cx * cx + cy * cy + cz * cz); if (!(cl > 1e-9)) continue;
+      for (ci = 0; ci < dps.length; ci++) {
+        var dp = dps[ci], cam = dp.cam, Rc = cam.R;
+        if (!project(cam, env, mx, my, mz, o)) continue;
+        var gx = Math.floor(o[0] / dp.cell), gy = Math.floor(o[1] / dp.cell); if (gx < 0 || gy < 0 || gx >= dp.gw || gy >= dp.gh) continue;
+        var id = gy * dp.gw + gx, tp = dp.TP[id]; if (tp !== tp) continue;                                // NaN = 맞출 칸 아님
+        if (Rc[6] * mx + Rc[7] * (my - env.CY) + Rc[8] * mz < dp.Z[id] - cfg.dirFixLayer) continue;         // 겉에서 dirFixLayer 깊이까지(속머리는 겉 결을 따름)
+        var px2 = (Rc[0] * cx + Rc[1] * cy + Rc[2] * cz) / cam.s, py2 = (Rc[3] * cx + Rc[4] * cy + Rc[5] * cz) / cam.sy, f = Math.sqrt(px2 * px2 + py2 * py2) * Math.sqrt(cam.s * cam.sy) / cl;
+        if (f < cfg.dirFore || f <= best) continue;
+        var d = wrapHalf(tp - Math.atan2(py2, px2)); if (Math.abs(d) < tol) continue;
+        best = f; bd = d; bc = Rc;
+      }
+      if (!bc) continue;
+      var w = cfg.dirGain, t = k / last; if (grip > 0 && t < grip) w *= t / grip;
+      var ang = bd * w; if (Math.abs(ang) < 0.003) continue;
+      // 돌리는 축: 두피에 누운 머리는 두피 법선 둘레로만 돌 수 있음 → 법선 둘레로, 화면에서 그만큼 돌아 보이도록 각을 키움(법선이 시선과 이루는 cos로 나눔).
+      //   두피에서 뜬 머리(dirScalp 밖)나 법선이 시선과 너무 비스듬한 자리는 그 사진의 시선 축 둘레로(화면에서 반시계가 +).
+      var axx = bc[6], axy = bc[7], axz = bc[8], yyn = my - env.CY, een = Math.sqrt(mx * mx / env.a2 + yyn * yyn / env.b2 + mz * mz / env.c2);
+      if (een < cfg.dirScalp) {
+        var nnx = mx / env.a2, nny = yyn / env.b2, nnz = mz / env.c2, nnl = Math.sqrt(nnx * nnx + nny * nny + nnz * nnz);
+        if (nnl > 1e-9) { nnx /= nnl; nny /= nnl; nnz /= nnl; var cc = nnx * bc[6] + nny * bc[7] + nnz * bc[8];
+          if (Math.abs(cc) >= cfg.dirNormMin) { axx = nnx; axy = nny; axz = nnz; ang = ang / cc; if (ang > HALF) ang = HALF; else if (ang < -HALF) ang = -HALF; } }
+      }
+      R[k * 3] = axx * ang; R[k * 3 + 1] = axy * ang; R[k * 3 + 2] = axz * ang;
+      changed = true; if (k < lo) lo = k; if (k > hi) hi = k; if (st) st.seg++;
+    }
+    if (!changed) return pts;
+    var s0 = Math.max(1, lo - 1), s1 = Math.min(last, hi + 1), j, o0x, o0y, o0z, c0x, c0y, c0z;
+    j = (s0 > 1 ? s0 - 1 : s0) * 3; o0x = R[j]; o0y = R[j + 1]; o0z = R[j + 2];
+    for (k = s0; k <= s1; k++) {                                           // 회전을 이웃 마디끼리 한 번 고르게
+      j = k * 3; c0x = R[j]; c0y = R[j + 1]; c0z = R[j + 2];
+      if (k < last) { R[j] = (o0x + 2 * c0x + R[j + 3]) * 0.25; R[j + 1] = (o0y + 2 * c0y + R[j + 4]) * 0.25; R[j + 2] = (o0z + 2 * c0z + R[j + 5]) * 0.25; }
+      else { R[j] = (o0x + 3 * c0x) * 0.25; R[j + 1] = (o0y + 3 * c0y) * 0.25; R[j + 2] = (o0z + 3 * c0z) * 0.25; }
+      o0x = c0x; o0y = c0y; o0z = c0z;
+    }
+    var out = new Array(n), a2 = env.a2, b2 = env.b2, c2 = env.c2, hcy = env.CY, lift = 1.02, NK = env.neck || null;
+    var ax, ay, az, kx, ky, kz, cs, sn, kd, tx, ty, tz, ex, ey, ez, yy, fl, ee, nx, ny, nz, nl, dn, sl, kk, pt, r, og;
+    for (k = 0; k < s0; k++) out[k] = pts[k];
+    var qx = pts[s0 - 1].x, qy = pts[s0 - 1].y, qz = pts[s0 - 1].z;
+    for (k = s0; k < n; k++) {
+      ax = U[k * 4]; ay = U[k * 4 + 1]; az = U[k * 4 + 2]; len = U[k * 4 + 3];
+      if (k <= s1) {
+        kx = R[k * 3]; ky = R[k * 3 + 1]; kz = R[k * 3 + 2]; ang = Math.sqrt(kx * kx + ky * ky + kz * kz);
+        if (ang > 1e-5) { kx /= ang; ky /= ang; kz /= ang; cs = Math.cos(ang); sn = Math.sin(ang); kd = (kx * ax + ky * ay + kz * az) * (1 - cs);
+          tx = ax * cs + (ky * az - kz * ay) * sn + kx * kd; ty = ay * cs + (kz * ax - kx * az) * sn + ky * kd; tz = az * cs + (kx * ay - ky * ax) * sn + kz * kd; ax = tx; ay = ty; az = tz; }
+      }
+      ex = qx + ax * len; ey = qy + ay * len; ez = qz + az * len;
+      if (len > 1e-9) {                                                    // 두상 속으로는 못 들어감(원래 안쪽이던 점은 그 깊이까지)
+        og = pts[k]; yy = og.y - hcy; fl = Math.sqrt(og.x * og.x / a2 + yy * yy / b2 + og.z * og.z / c2); if (fl > lift) fl = lift;
+        yy = ey - hcy; ee = Math.sqrt(ex * ex / a2 + yy * yy / b2 + ez * ez / c2);
+        if (ee < fl - 1e-6) {
+          yy = qy - hcy; nx = qx / a2; ny = yy / b2; nz = qz / c2; nl = Math.sqrt(nx * nx + ny * ny + nz * nz);
+          if (nl > 1e-9) { nx /= nl; ny /= nl; nz /= nl; dn = ax * nx + ay * ny + az * nz;
+            if (dn < 0) { tx = ax - dn * nx; ty = ay - dn * ny; tz = az - dn * nz; sl = Math.sqrt(tx * tx + ty * ty + tz * tz); if (sl > 1e-3) { ex = qx + tx / sl * len; ey = qy + ty / sl * len; ez = qz + tz / sl * len; } } }
+          yy = ey - hcy; ee = Math.sqrt(ex * ex / a2 + yy * yy / b2 + ez * ez / c2);
+          if (ee < fl - 1e-6 && ee > 1e-9) { kk = fl / ee; ex *= kk; ey = hcy + yy * kk; ez *= kk; tx = ex - qx; ty = ey - qy; tz = ez - qz; sl = Math.sqrt(tx * tx + ty * ty + tz * tz);
+            if (sl > 1e-9) { ex = qx + tx / sl * len; ey = qy + ty / sl * len; ez = qz + tz / sl * len; } }
+          if (st) st.push++;
+        }
+      }
+      pt = { x: ex, y: ey, z: ez };
+      if (NK && len > 1e-9) { try { r = NK(pt); if (r && r !== pt && NK(pts[k]) === pts[k]) { tx = r.x - qx; ty = r.y - qy; tz = r.z - qz; sl = Math.sqrt(tx * tx + ty * ty + tz * tz); if (sl > 1e-9) pt = { x: qx + tx / sl * len, y: qy + ty / sl * len, z: qz + tz / sl * len }; } } catch (e4) {} }
+      qx = pt.x; qy = pt.y; qz = pt.z; out[k] = pt;
+    }
+    return out;
+  }
+  P._core = { dirPrep: dirPrep, fixStrand: fixStrand, compare: compare, prepCam: prepCam, cutIndex: cutIndex, mkEnv: mkEnv, project: project, dilate: dilate };
+
+  /* ────────────────────────────────────────────────────────────────────────
+   * 앱 쪽
+   * ────────────────────────────────────────────────────────────────────── */
+  var dirCamMemo = new WeakMap();
+  function photoModel() { try { return state._hair3Dneutral || null; } catch (e) { return null; } }
+  function getCams() {
+    try {
+      var photo = photoModel(), probe = (photo && photo.occ && photo.occ.probe) || (state.hairOcc3D && state.hairOcc3D.probe);
+      if (!probe || !probe.cams) return [];
+      var list = probe.cams.filter(function (c) { return c && c.smp && c.iw > 0 && c.ih > 0 && c.s > 0 && c.sy > 0 && P.skip.indexOf(c.angle) < 0; });
+      /* (2026-10-24c) 다시 기르기가 사진끼리 맞춘 양(REGROW.camShift)을 그대로 씀 — 다시 기른 머리를 볼 때만(마네킹은 옮기기 전 사진 값으로 만든 가닥) */
+      var RGs = W.REGROW, shift = null;
+      try { if (RGs && RGs.camShift && RGs.camShift.photo === photo && !(typeof MANNEQUIN !== 'undefined' && MANNEQUIN.on)) shift = RGs.camShift.by; } catch (e) { shift = null; }
+      var withShift = function (cam) { var d = shift && shift[cam.angle]; return d ? Object.assign({}, cam, { cx: cam.cx + d.cx, crownY: cam.crownY + d.crownY }) : cam; };
+      return list.map(function (c) { return withShift(getCam1(c)); });
+      function getCam1(c) {
+        var mi = state.hairMasks && state.hairMasks[c.angle], ori = mi && mi.orientation;
+        if (!ori || typeof sampleOrientation !== 'function') return c;
+        var hit = dirCamMemo.get(c); if (hit && hit.ori === ori) return hit.cam;
+        var mw = mi.maskW || mi.w, mh = mi.maskH || mi.h, kx = mw / mi.w, ky = mh / mi.h, smp = c.smp, ret = [0, 0];
+        var cam = Object.assign({}, c, { dirAt: function (ix, iy) {
+          if (!(smp.at(ix, iy) > 0)) return null;
+          var sm = null; try { sm = sampleOrientation(ori, ix * kx, mw, iy * ky); } catch (e) { sm = null; }
+          if (!sm || !isFinite(sm.angle) || !isFinite(sm.coherence)) return null;
+          ret[0] = -sm.angle; ret[1] = sm.coherence; return ret;          // 사진 각은 화면 아래가 + → 위가 +로
+        } });
+        dirCamMemo.set(c, { ori: ori, cam: cam });
+        return cam;
+      }
+    } catch (e) { return []; }
+  }
+  function getEnv() {
+    try {
+      var photo = photoModel(), E = (typeof getScalpEllipsoid === 'function') ? getScalpEllipsoid() : null;
+      if (!photo || !E || !(E.a > 0) || !isFinite(photo.CY) || !isFinite(photo.yTop)) return null;
+      var cm = 0; try { cm = (typeof modelCmPerUnit === 'function') ? modelCmPerUnit() : (state.cmPerUnit || 0); } catch (e2) {}
+      return { CY: photo.CY, yTop: photo.yTop, a: E.a, b: E.b, c: E.c, cm: cm > 0 ? cm : 19 };
+    } catch (e) { return null; }
+  }
+  function styleOn() {
+    try { if (state.specAppliedId && state.specAppliedId !== '__original__') return true; } catch (e) {}
+    try { if (W.FLOW_SPEC && W.FLOW_SPEC.nativeState && W.FLOW_SPEC.nativeState.id) return true; } catch (e) {}
+    return false;
+  }
+  function lengthened() {                    // 길이 슬라이더를 원본 기준보다 늘렸나(다시 기른 머리에서만 알 수 있음)
+    try {
+      var G = W.REGROW, b = G && G.base && G.base.sections, k; if (!b) return false;
+      for (k in b) if (state.sections[k] && isFinite(b[k].length) && +state.sections[k].length > +b[k].length + P.lenSlack) return true;
+    } catch (e) {}
+    return false;
+  }
+  var NAMES = { front: '정면', left: '왼쪽', right: '오른쪽', back: '뒤' };
+  function nameOf(a) {
+    if (NAMES[a]) return NAMES[a];
+    var m = /^v(m?)(\d+)$/.exec(a || ''); return m ? '360 ' + (m[1] ? '−' : '+') + m[2] + '°' : String(a);
+  }
+  var ORDER = ['front', 'left', 'right', 'back'];
+  function sortViews(v) { return v.slice().sort(function (p, q) { var i = ORDER.indexOf(p.angle), j = ORDER.indexOf(q.angle); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }); }
+
+  P.run = function () {
+    S.err = null;
+    try {
+      var cams = getCams(), env = getEnv();
+      if (!cams.length || !env) { S.err = '사진 카메라가 없음(사진 분석 전이거나 점유 프로브가 꺼져 있음)'; S.views = []; return null; }
+      /* (2026-11-10k) 대조 대상 = 3D 결과보기 완성본(전체 가닥) — 사용자: "화면대조 비교대상을 3D결과보기 최종판으로"
+       *  예전: 조정 화면에 그려진 가닥(저사양 1만 · 고사양 2만으로 고른 것)과 대조 → 실제 결과보다 비어 보였음.
+       *  지금: STRAND_BUDGET.forceFull로 가닥 줄이기를 끄고 계산(모양은 두 화면 같음 · 3D 결과 화면과 같은 가닥). 예전 = PHOTO_CHECK.fromAdjust=true */
+      /* (2026-11-10m) 대조 대상 = 3D 결과 화면에 <b>실제로 그려지는</b> 완성본 선분(MOBILE_DIET 완성본: 다듬기·다발 모으기까지 끝난 것) — 사용자: "최종버전을 보고 말한 거야 · 비교대상을 최종결과물로"
+       *  예전(11-10k): 전체 가닥이지만 computeAdjustedHair3DStrands 결과 = 완성본 만들기(다듬기·다발) 전 단계.
+       *  완성본을 못 얻으면 예전 방식. 예전 = PHOTO_CHECK.fromFinal=false */
+      var SBc = W.STRAND_BUDGET, wasF = SBc ? SBc.forceFull : false, list = null, fin = null;
+      if (!P.fromAdjust && P.fromFinal !== false && W.MOBILE_DIET && typeof W.MOBILE_DIET.finalStrands === 'function') {
+        try { fin = W.MOBILE_DIET.finalStrands(); } catch (eF) { fin = null; console.warn(TAG + ' 완성본 못 얻음 — 전체 가닥으로', eF); }
+        if (fin) list = fin.list;
+      }
+      if (!list) {
+        if (SBc && !P.fromAdjust) SBc.forceFull = true;
+        try { list = computeAdjustedHair3DStrands(); } finally { if (SBc) SBc.forceFull = wasF; }
+      }
+      S.src = fin ? '3D 결과 화면 최종(' + fin.how + ')' : (SBc && !P.fromAdjust) ? '3D 결과(전체 가닥 · 완성본 아님)' : '조정 화면 가닥';
+      if (!list || !list.length) { S.err = '가닥이 없음'; S.views = []; return null; }
+      var t0 = now(), res = sortViews(compare(list, cams, env, P));
+      if (P.dir) { try { dirPrep(list, cams, env, P).forEach(function (d) { var v = res.filter(function (x) { return x.angle === d.angle; })[0]; if (v) v.dir = { MIS: d.MIS, compared: d.compared, off: d.off, medDeg: d.medDeg, cohMed: d.cohMed, cohSeen: d.cohSeen }; }); } catch (eD) { S.err = '결 대조 실패: ' + (eD && eD.message || eD); } }
+      S.ms = now() - t0; S.views = res; S.strands = list.length; S.at = new Date().toTimeString().slice(0, 8);
+      S.style = styleOn(); S.trimOn = !!(P.trim && trimActive()); if (P.fixDir) fixActive();
+      try { console.log(P.lines().join('\n')); } catch (e2) {}
+      return res;
+    } catch (e) { S.err = String(e && e.message || e); S.views = []; return null; }
+  };
+  function f1(v) { return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1); }
+  function viewText(v) {
+    var t = nameOf(v.angle) + ' — 겹침 ' + Math.round(v.iou * 100) + '% · 넘침 ' + (v.overPct * 100).toFixed(1) + '% · 빔 ' + (v.underPct * 100).toFixed(1) + '%';
+    if (v.ext) t += ' · 윤곽 끝(cm · +는 3D가 더 나감) 위 ' + f1(v.ext.top) + ' / 아래 ' + (v.ext.bottom == null ? '사진 밖' : f1(v.ext.bottom)) + ' / 사진 왼쪽 ' + f1(v.ext.left) + ' / 사진 오른쪽 ' + f1(v.ext.right);
+    if (v.dir) t += ' · 결: 비교한 칸 ' + v.dir.compared + ' · 어긋난 뭉치 칸 ' + v.dir.off + (v.dir.compared ? '(' + (v.dir.off / v.dir.compared * 100).toFixed(1) + '%)' : '') + (v.dir.medDeg != null ? ' · 어긋남 중앙 ' + v.dir.medDeg.toFixed(0) + '°' : '') +
+      (v.dir.cohMed != null ? ' · 사진 결 또렷함 중앙 ' + v.dir.cohMed.toFixed(2) + '(칸 ' + v.dir.cohSeen + ')' : '');
+    else if (P.dir) t += ' · 결: 이 사진은 결 정보 없음';
+    return t;
+  }
+  P.lines = function () {
+    var L = [];
+    if (!S.at && !S.err) { L.push(TAG + ' 아직 안 함 — 조정 화면의 [원본 대조] 버튼 · 윤곽 밖 잘라내기 ' + (P.trim ? '켜짐' : '꺼짐')); return L; }
+    if (S.err) { L.push(TAG + ' ⚠ ' + S.err); return L; }
+    L.push(TAG + ' ' + S.at + ' · ' + (S.src || '') + ' 가닥 ' + S.strands + '개 · 사진 ' + S.views.length + '장 · ' + Math.round(S.ms) + 'ms · 여유 ' + P.tolCm + 'cm · 비율은 사진의 머리 넓이 대비' +
+      ' · 가림 ' + (P.occ ? '모형 씀(두피 타원·턱/귀·목 기둥)' : P.facing ? '<b>카메라 보기</b> — 카메라를 향한 쪽 점만(cos ≥ ' + P.facingMin + ' · 예전 모든 점 PHOTO_CHECK.facing=false)' : '안 씀 — 모든 점을 그대로 비춤(넘침에 뒤쪽 머리도 들어감 · 예전 PHOTO_CHECK.occ=true)') +
+      (S.style ? ' · ⚠ 스타일이 걸려 있음(원본과 다른 것이 당연)' : '') +
+      ' · 윤곽 밖 잘라내기 ' + (P.trim ? (S.trimWhy ? '쉼(' + S.trimWhy + ')' : '켜짐 — 자른 가닥 ' + S.trimCut + '개 · 잘라 낸 길이 합 ' + Math.round(S.trimLen * (getEnv() ? getEnv().cm : 19)) + 'cm · ' + Math.round(S.trimMs) + 'ms') : '꺼짐') +
+      ' · 결 맞추기 ' + (P.fixDir ? (S.fixWhy ? '쉼(' + S.fixWhy + ')' : '켜짐 — 돌린 가닥 ' + S.fixStr + '개(마디 ' + S.fixSeg + ' · 두상에 막혀 눕힌 마디 ' + S.fixPush + ') · ' + Math.round(S.fixMs) + 'ms · 기준 ' + P.dirWarn + '° · 사진 결 또렷함 ' + P.dirCoh + ' 이상') : '꺼짐'));
+    S.views.forEach(function (v) { L.push('   ' + viewText(v)); });
+    return L;
+  };
+
+  /* ── 잘라내기 ── */
+  function trimActive() {
+    S.trimWhy = '';
+    if (!P.on || !P.trim) return false;
+    if (styleOn()) { S.trimWhy = '스타일이 걸려 있음'; return false; }
+    if (lengthened()) { S.trimWhy = '길이를 원본보다 늘림'; return false; }
+    return true;
+  }
+  var memo = new WeakMap(), trimModel = null;
+  function trimList(list) {
+    var hit = memo.get(list); if (hit && hit.ver === ver) return hit.out;
+    var cams = getCams(), env0 = getEnv(); if (!cams.length || !env0 || !list || !list.length) return list;
+    var t0 = now(), env = mkEnv(env0), pcs = cams.map(function (c) { return prepCam(c, env, P, P.trimTolCm); }), o = [0, 0];
+    var n = list.length, out = new Array(n), i, e, p, cut, k, nc = 0, len = 0;
+    for (i = 0; i < n; i++) {
+      e = list[i]; p = e && e.pts; out[i] = e;
+      if (!p || p.length <= P.keepPts) continue;
+      cut = cutIndex(p, pcs, env, P, o);
+      if (cut >= p.length) continue;
+      for (k = cut; k < p.length; k++) len += Math.hypot(p[k].x - p[k - 1].x, p[k].y - p[k - 1].y, p[k].z - p[k - 1].z);
+      var np = p.slice(0, cut);
+      try { np._pre = (p._pre && p._pre.length === p.length) ? p._pre.slice(0, cut) : np; } catch (e2) {}
+      var ne = Object.assign({}, e, { pts: np });
+      try { if (e.colors && e.colors.length === p.length) ne.colors = e.colors.slice(0, cut); if (e.srcColors && e.srcColors.length === p.length) ne.srcColors = e.srcColors.slice(0, cut); } catch (e3) {}
+      out[i] = ne; nc++;
+    }
+    S.trimCut = nc; S.trimLen = len; S.trimMs = now() - t0;
+    memo.set(list, { ver: ver, out: out });
+    return out;
+  }
+  /* ── 결 맞추기 ── */
+  function fixActive() {
+    S.fixWhy = '';
+    if (!P.on || !P.fixDir) return false;
+    if (styleOn()) { S.fixWhy = '스타일이 걸려 있음'; return false; }
+    return true;
+  }
+  var fmemo = new WeakMap();
+  function fixList(list) {
+    var hit = fmemo.get(list); if (hit && hit.ver === ver) return hit.out;
+    var cams = getCams().filter(function (c) { return typeof c.dirAt === 'function'; }), env0 = getEnv(); if (!cams.length || !env0 || !list || !list.length) return list;
+    var t0 = now(), env = mkEnv(env0), dps = dirPrep(list, cams, env, P).filter(function (d) { return d.off > 0; }), o = [0, 0], st = { seg: 0, push: 0 };
+    try { env.neck = (W.REGROW && typeof W.REGROW.neckPush === 'function') ? W.REGROW.neckPush : null; } catch (e) { env.neck = null; }
+    var n = list.length, out = list, i, e, p, np, nc = 0;
+    if (dps.length) {
+      out = new Array(n);
+      for (i = 0; i < n; i++) {
+        e = list[i]; p = e && e.pts; out[i] = e;
+        if (!p || p.length < 3) continue;
+        np = fixStrand(p, dps, env, P, o, st);
+        if (np === p) continue;
+        try { np._pre = p._pre || p; } catch (e2) {}                       // 빗기 전 자리(53번 붓이 여기에 칠함)는 그대로 넘김
+        out[i] = Object.assign({}, e, { pts: np }); nc++;
+      }
+    }
+    S.fixStr = nc; S.fixSeg = st.seg; S.fixPush = st.push; S.fixMs = now() - t0;
+    fmemo.set(list, { ver: ver, out: out });
+    return out;
+  }
+  P._apply = function (list) {   // computeAdjustedHair3DStrands(17b) 마감
+    try {
+      if (P.trim || P.fixDir) {
+        var m = photoModel();
+        if (trimModel && m !== trimModel) { P.trim = false; P.fixDir = false; trimModel = null; ver++; syncUi(); return list; }      // 사진·모델이 바뀜 → 끔
+        if (P.fixDir && fixActive()) list = fixList(list);                 // 결 맞추기 먼저, 그다음 잘라내기
+        if (P.trim && trimActive()) list = trimList(list);
+      }
+    } catch (e) { S.err = String(e && e.message || e); }
+    return list;
+  };
+  P._cams = function () { return getCams(); };   // (2026-10-21i) 34 다시 기르기 끝 자르기가 같은 사진·투영을 씀
+  P._env = function () { return getEnv(); };
+  P._sigTail = function () {   // adjFilterSig(17b) 끝
+    try { return '|pc' + (P.on && (P.trim || P.fixDir) ? ver + (styleOn() ? 's' : ((P.trim ? (lengthened() ? 'l' : 't') : '') + (P.fixDir ? 'd' : ''))) : 0); } catch (e) { return ''; }
+  };
+  function redraw() {
+    try { if (typeof ADJ_CACHE !== 'undefined' && ADJ_CACHE.bump) ADJ_CACHE.bump(); } catch (e) {}
+    try { if (typeof currentScreen !== 'undefined' && currentScreen === 'adjust' && typeof renderAdjustFrame === 'function') renderAdjustFrame(); } catch (e) {}
+  }
+  P.setFixDir = function (v) {
+    P.fixDir = (v == null) ? !P.fixDir : !!v; trimModel = (P.trim || P.fixDir) ? photoModel() : null; ver++;
+    redraw(); syncUi();
+    return P.fixDir;
+  };
+  P.setTrim = function (v) {
+    P.trim = (v == null) ? !P.trim : !!v; trimModel = (P.trim || P.fixDir) ? photoModel() : null; ver++;
+    redraw(); syncUi();
+    return P.trim;
+  };
+  P.refresh = function () { ver++; redraw(); };
+
+  /* ────────────────────────────────────────────────────────────────────────
+   * (2026-10-08c) 진단 데이터 내보내기 — 영상과 진단 글만으로는 "어느 가닥이 왜 따로 노는가"를 짐작으로만 고칠 수 있었습니다
+   *   (사용자: "뜬 머리가 아직 있고, 할 때마다 바뀌어"). 지금 이 손님의 머리 데이터를 파일 하나로 저장해 보내면, 같은 데이터를 그대로 돌려서 원인을 찾을 수 있습니다.
+   *   담는 것: 두상 치수 · 다시 기른 가닥(점은 하나 걸러) · 마네킹 뿌리 · 지금 걸린 결 표 · 지금 화면에 그려진 가닥 · 사진별 카메라 값과 머리 영역·결(칸 단위) · 섹션/스타일링 값 · 빗질 획 수.
+   *   안 담는 것: 사진 원본 · 얼굴(머리 영역의 윤곽과 결 방향만 칸 단위로 들어갑니다).
+   *   형식: 'GYDBG1\n' + 머리말 길이(uint32 LE) + 머리말(JSON) + 묶음들(머리말의 parts에 자리·형식). 브라우저가 되면 gzip.
+   * ────────────────────────────────────────────────────────────────────── */
+  var QS = 8192;                               // 좌표 → int16 배율(±4 모델 단위)
+  function q16(v) { v = Math.round(v * QS); return v < -32767 ? -32767 : v > 32767 ? 32767 : v; }
+  /* (2026-11-28) 점 꼬리표(51 STAGE_TAG) — packStrands와 같은 점을 같은 순서로 · 꼬리표 없는 점은 -1 · 'tagViews' 머리에 뷰 이름 */
+  function packTags(list, stride) {
+    var out = [], i, k, p, m, w, keep;
+    for (i = 0; i < list.length; i++) {
+      p = list[i] && list[i].pts; m = p ? p.length : 0; if (!m) continue;
+      keep = stride > 1 ? Math.floor((m - 1) / stride) + 1 + ((m - 1) % stride ? 1 : 0) : m; if (keep > 65535) keep = 65535; w = 0;
+      for (k = 0; k < m && w < keep; k += stride) { out.push(p[k].t === undefined ? -1 : p[k].t); w++; }
+      if (w < keep) { out.push(p[m - 1].t === undefined ? -1 : p[m - 1].t); w++; }
+    }
+    return new Float64Array(out);
+  }
+  function packStrands(list, stride, secIdx) {
+    var n = list.length, cnt = new Uint16Array(n), sec = new Uint8Array(n), fl = new Uint8Array(n), tot = 0, i, k, p, m, keep;
+    for (i = 0; i < n; i++) { p = list[i] && list[i].pts; m = p ? p.length : 0; keep = m ? (stride > 1 ? Math.floor((m - 1) / stride) + 1 + ((m - 1) % stride ? 1 : 0) : m) : 0; if (keep > 65535) keep = 65535; cnt[i] = keep; tot += keep; }
+    var D = new Int16Array(tot * 3), o = 0, e, w;
+    for (i = 0; i < n; i++) {
+      e = list[i]; p = e && e.pts; if (!p) continue; m = p.length; w = 0;
+      for (k = 0; k < m && w < cnt[i]; k += stride) { D[o++] = q16(p[k].x); D[o++] = q16(p[k].y); D[o++] = q16(p[k].z); w++; }
+      if (w < cnt[i]) { D[o++] = q16(p[m - 1].x); D[o++] = q16(p[m - 1].y); D[o++] = q16(p[m - 1].z); w++; }      // 끝점은 꼭
+      sec[i] = secIdx ? secIdx(e.sec) : 255; fl[i] = (e.mannequin ? 1 : 0) | (e.fringe ? 2 : 0) | (e.regrown ? 4 : 0);
+    }
+    return { cnt: cnt, sec: sec, fl: fl, D: D.subarray(0, o) };
+  }
+  P.buildExport = function () {
+    var parts = [], bufs = [], off = 0, G = W.REGROW, FSx = W.FLOW_SPEC, C3 = W.COMB3D, env = getEnv(), cams = getCams();
+    function add(name, arr, extra) { var u = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength); parts.push(Object.assign({ name: name, off: off, len: u.length, type: arr.constructor.name }, extra || {})); bufs.push(u); off += u.length; if (off % 2) { bufs.push(new Uint8Array(1)); off++; } }
+    var order = []; try { order = SECTION_ORDER.slice(); } catch (e) {}
+    function secIdx(s) { var i = order.indexOf(s); return i < 0 ? 255 : i; }
+    var H = { magic: 'GYDBG', v: 1, at: new Date().toISOString(), ua: (typeof navigator !== 'undefined' ? navigator.userAgent : ''), qs: QS, env: env, sections: null, styling: null, order: order, notes: [] };
+    try { if (typeof STAGE_TAG !== 'undefined') H.tagViews = STAGE_TAG.views.slice(); } catch (eT) {}   // (2026-11-28) 꼬리표 뷰 번호 → 이름
+    try { H.sections = JSON.parse(JSON.stringify(state.sections)); H.styling = JSON.parse(JSON.stringify(state.stylingByView || state.styling || null)); H.fade = state.fade || null; H.view = state.currentViewAngle; } catch (e) {}
+    try { H.mq = !!MANNEQUIN.on; H.specApplied = state.specAppliedId || null; H.curl = state._globalCurl; } catch (e) {}
+    try { H.native = FSx && FSx.nativeState ? { id: FSx.nativeState.id, shaped: FSx.nativeState.shaped } : null; } catch (e) {}
+    try { H.comb = C3 ? { samples: C3.samples.length, sweeps: C3.sweeps ? C3.sweeps.length : 0, level: C3.sweepLevel } : null; } catch (e) {}
+    try { H.cfg = FSx ? JSON.parse(JSON.stringify(FSx, function (k, v) { return (typeof v === 'function' || k === 'stats' || k === '_core' || k === 'nativeState' || k === '_st') ? undefined : v; })) : null; } catch (e) {}
+    try { H.pc = { trim: P.trim, fixDir: P.fixDir }; } catch (e) {}
+    try { if (typeof DEVICE_AUDIT !== 'undefined') H.devices = DEVICE_AUDIT.list(); } catch (e) {}   // (2026-11-08f) 가림 장치 점검표
+    // 다시 기른 가닥(점은 하나 걸러)
+    try { if (G && G.model && G.model.strands && G.model.strands.length) { var rg = packStrands(G.model.strands, 2, secIdx); add('rg.cnt', rg.cnt); add('rg.sec', rg.sec); add('rg.pts', rg.D, { stride: 2 }); try { add('rg.tag', packTags(G.model.strands, 2), { stride: 2 }); } catch (eT) {} H.regrown = { n: G.model.strands.length, on: !!G.on, CY: G.model.CY }; } else H.notes.push('다시 기른 모델 없음'); } catch (e) { H.notes.push('rg: ' + e.message); }
+    // (2026-10-24g) 사진 가닥을 헐로 옮긴 것(13c "헐 기반 옮기기" · 17b 옮긴 점 겉면의 재료) — 점은 하나 걸러 · lift.mir 1 = 거울 채움
+    try { var LS = (G && G.src && G.src.strands) || (state.hair3D && state.hair3D.strands); if (LS && LS.length) {   // (2026-12-03) 다시 기른 모델 없어도 lift0 가닥(사진 출처 포함)
+ var lp = packStrands(LS, 2, secIdx), lm = new Uint8Array(LS.length), lv = new Uint8Array(LS.length), AN = ['front', 'left', 'right', 'back'];
+        for (var li = 0; li < LS.length; li++) { lm[li] = LS[li] && LS[li].mirrored ? 1 : 0; var ai = LS[li] ? AN.indexOf(LS[li].srcAngle) : -1; lv[li] = ai < 0 ? 255 : ai; }
+        add('lift.cnt', lp.cnt); add('lift.sec', lp.sec); add('lift.mir', lm); add('lift.view', lv); add('lift.pts', lp.D, { stride: 2 }); try { add('lift.tag', packTags(LS, 2), { stride: 2 }); } catch (eT) {} H.lift = { n: LS.length, view: 'lift.view 0 front 1 left 2 right 3 back 255 기타', stat: G.liftStat || null }; } } catch (e) { H.notes.push('lift: ' + e.message); }
+    // (2026-10-10a) 다시 기른 가닥마다 멈춘 이유·두피 위/밖 길이 등(42번 rg) + 걸음 기록(REGROW.trace를 켜고 기른 경우) + 사진에서 잰 뿌리 밀도
+    try {
+      if (G && G.model && G.model.strands && G.model.strands.length) {
+        var ms = G.model.strands, nm = ms.length, STOP = { mask: 1, cap: 2, tip: 3, max: 4 }, MI = new Uint8Array(nm * 4), MF = new Float32Array(nm * 8), tr = [], trIdx = [], trLen = 0, j3, g3;
+        for (j3 = 0; j3 < nm; j3++) {
+          g3 = ms[j3] && ms[j3].rg; if (!g3) continue;
+          MI[j3 * 4] = STOP[g3.stop] || 0; MI[j3 * 4 + 1] = g3.free ? 1 : 0; MI[j3 * 4 + 2] = g3.est0 | 0; MI[j3 * 4 + 3] = g3.trace ? 1 : 0;
+          MF[j3 * 8] = g3.sOn || 0; MF[j3 * 8 + 1] = g3.sFree || 0; MF[j3 * 8 + 2] = g3.cap || 0; MF[j3 * 8 + 3] = g3.stp || 0;
+          MF[j3 * 8 + 4] = g3.nEst || 0; MF[j3 * 8 + 5] = g3.nBack || 0; MF[j3 * 8 + 6] = g3.nNeck || 0; MF[j3 * 8 + 7] = typeof g3.den === 'number' ? g3.den : -1;
+          if (g3.trace && trLen < 6e6) { tr.push(g3.trace); trIdx.push(j3, g3.trace.length); trLen += g3.trace.length; }
+        }
+        var MT = new Float32Array(nm), MP = new Uint8Array(nm); for (j3 = 0; j3 < nm; j3++) { g3 = ms[j3] && ms[j3].rg; if (!g3) continue; MT[j3] = typeof g3.t === 'number' ? g3.t : -1; MP[j3] = g3.flip | 0; }
+        add('rg.mi', MI); add('rg.mf', MF); add('rg.t', MT); add('rg.flip', MP);
+        H.rgMeta = { mi: 'stop(1영역밖 2길이상한 3끝높이 4걸음상한),free,est0,traced', mf: 'sOn,sFree,cap,stp,nEst,nBack,nNeck,den', t: '뿌리 자리 두께(모델 단위)', flip: '0 안 뒤집음 1 뒤집음 2 얇아서 안 뒤집음(아래 그대로) 3 얇아서 옆으로 눕힘', traced: tr.length,
+          trace: '걸음마다 11값: 단계(0두피위 1두피밖 2곧게내림),결못읽음,쓴사진수,주로쓴사진(0..),결또렷함%,사진끼리벌어진각°,막음(1앞쏠림 2목),머리영역표,x,y,z' };
+        if (tr.length) { var TA = new Float32Array(trLen), o3 = 0; tr.forEach(function (a) { TA.set(a, o3); o3 += a.length; }); add('rg.trace', TA); add('rg.traceIdx', new Uint32Array(trIdx)); }
+        try { var cfgG = {}; Object.keys(G).forEach(function (k) { var v = G[k]; if (typeof v === 'number' || typeof v === 'boolean' || typeof v === 'string') cfgG[k] = v; }); H.regrowCfg = cfgG; } catch (e) {}
+      }
+      var ro = state._hair3Dneutral && state._hair3Dneutral.roots;
+      if (ro && ro.den) { add('roots.den', new Float32Array(ro.den)); if (ro.est) add('roots.est', new Uint8Array(ro.est)); H.roots = { NT: ro.NT, NP: ro.NP, b: ro.b }; }
+    } catch (e) { H.notes.push('rgMeta: ' + e.message); }
+    // 지금 모델(마네킹이면 마네킹 뿌리) — 뿌리만
+    try {
+      var cur = state.hair3Dneutral;
+      if (cur && cur.strands && cur.strands.length) {
+        var nR = cur.strands.length, R = new Int16Array(nR * 3), rs = new Uint8Array(nR), rf = new Uint8Array(nR), i2, s2, p0;
+        for (i2 = 0; i2 < nR; i2++) { s2 = cur.strands[i2]; p0 = s2 && s2.pts && s2.pts[0]; if (!p0) continue; R[i2 * 3] = q16(p0.x); R[i2 * 3 + 1] = q16(p0.y); R[i2 * 3 + 2] = q16(p0.z); rs[i2] = secIdx(s2.sec); rf[i2] = (s2.mannequin ? 1 : 0) | (s2.fringe ? 2 : 0) | (s2.regrown ? 4 : 0); }
+        add('cur.root', R); add('cur.sec', rs); add('cur.fl', rf); H.current = { n: nR, mannequin: !!cur.mannequin, CY: cur.CY };
+      }
+    } catch (e) { H.notes.push('cur: ' + e.message); }
+    // (2026-10-21) 34 결 읽기 단계 — 정렬 전 가닥(정렬 뒤는 위 rg.*)
+    try {
+      var RS0 = W.READ_STEPS && W.READ_STEPS.rg0;
+      if (RS0 && RS0.length) {
+        var lst0 = RS0.map(function (a) { if (!a) return null; var p = new Array(a.length / 3); for (var q = 0; q < p.length; q++) p[q] = { x: a[q * 3], y: a[q * 3 + 1], z: a[q * 3 + 2] }; return { pts: p }; });
+        var r0 = packStrands(lst0, 2, null); add('rg0.cnt', r0.cnt); add('rg0.pts', r0.D, { stride: 2, note: '정렬 전(같은 순서 · rg.*와 짝)' });
+        H.readSteps = { align: W.READ_STEPS.align, cfg: { bridge: W.READ_STEPS.bridge, fill: W.READ_STEPS.fill, localAlign: W.READ_STEPS.localAlign, lookPx: W.READ_STEPS.lookPx, resumePx: W.READ_STEPS.resumePx, tol: W.READ_STEPS.tol } };
+      }
+    } catch (e) { H.notes.push('rg0: ' + e.message); }
+    // 지금 걸린 결 표
+    try { var fl = FSx && FSx.active ? FSx.active() : null; if (fl && fl.d) { H.flow = { v: fl.v, cs: fl.cs, bin: fl.bin, lmax: fl.lmax, n: fl.n }; var enc = new TextEncoder().encode(fl.d); add('flow.d', enc, { enc: 'base64-text' }); } else H.notes.push('걸린 결 표 없음'); } catch (e) { H.notes.push('flow: ' + e.message); }
+    // 이 손님의 다시 기른 가닥에서 뽑은 표(걸린 표와 다를 수 있음 — 다른 스타일이 걸려 있을 때)
+    try { var fo = FSx && FSx.fromRegrown ? FSx.fromRegrown() : null; if (fo && fo.d && !(H.flow && fl && fo.d === fl.d)) { H.flowOwn = { v: fo.v, cs: fo.cs, bin: fo.bin, lmax: fo.lmax, n: fo.n }; add('flowOwn.d', new TextEncoder().encode(fo.d), { enc: 'base64-text' }); } else if (fo && fo.d) H.flowOwn = 'same'; } catch (e) { H.notes.push('flowOwn: ' + e.message); }
+    try { var sp = (typeof getStyleSpec === 'function' && state.specAppliedId) ? getStyleSpec(state.specAppliedId) : null; if (sp) H.spec = { base: sp.base || null, flowBase: sp.flowBase || null, flowLen: sp.flowLen || null, tipAt: sp.tipAt || null, lenCm: sp.lenCm || null, styling: sp.styling || null, perm: sp.perm || null }; } catch (e) {}
+    // 지금 화면에 그려진 가닥(빗질·맞추기·자르기까지 한 것)
+    try { var list = computeAdjustedHair3DStrands(); if (list && list.length) { var dr = packStrands(list, 1, secIdx); add('draw.cnt', dr.cnt); add('draw.sec', dr.sec); add('draw.fl', dr.fl); add('draw.pts', dr.D); try { add('draw.tag', packTags(list, 1)); } catch (eT) {} H.drawn = { n: list.length }; } } catch (e) { H.notes.push('draw: ' + e.message); }
+    // 사진별 카메라 · 머리 영역 · 결(칸 단위)
+    try {
+      H.cams = [];
+      cams.forEach(function (c, ci) {
+        var cols = Math.max(40, (P.exportCols || P.cols) | 0), cell = c.iw / cols, gw = cols, gh = Math.max(1, Math.ceil(c.ih / cell)), M = new Uint8Array(gw * gh), A = new Int8Array(gw * gh), K = new Uint8Array(gw * gh), x, y, d;
+        for (y = 0; y < gh; y++) for (x = 0; x < gw; x++) {
+          if (c.smp.at((x + 0.5) * cell, (y + 0.5) * cell) > 0) M[y * gw + x] = 1;
+          if (typeof c.dirAt === 'function') { d = c.dirAt((x + 0.5) * cell, (y + 0.5) * cell); if (d) { A[y * gw + x] = Math.max(-127, Math.min(127, Math.round(wrapHalf(d[0]) / HALF * 127))); K[y * gw + x] = Math.max(0, Math.min(255, Math.round(d[1] * 255))); } }
+        }
+        H.cams.push({ angle: c.angle, R: Array.prototype.slice.call(c.R), cx: c.cx, s: c.s, sy: c.sy, crownY: c.crownY, iw: c.iw, ih: c.ih, gw: gw, gh: gh, cell: cell, hasDir: typeof c.dirAt === 'function' });
+        add('cam' + ci + '.mask', M); add('cam' + ci + '.ang', A, { scale: 'x/127*90deg' }); add('cam' + ci + '.coh', K, { scale: 'x/255' });
+        /* (2026-11-17 photo2) 분석 사진(머리 영역 둘레만 남긴 것) — 03b GLARE_ADD.photo가 분석할 때 만들어 둔 JPEG 문자열을 그대로 바이트로 옮겨 담음(여기서 사진을 다시 풀거나 그리지 않음).
+           11-16의 첫 시도(저장할 때 사진을 다시 풀어 그림 · 저장 함수를 비동기로 감쌈)는 되돌렸음 — 이번엔 저장 흐름은 그대로. 안 넣기 GLARE_ADD.photoMode=false */
+        try { var gph = (typeof GLARE_ADD !== 'undefined' && GLARE_ADD.photo) ? GLARE_ADD.photo[c.angle] : null;
+          if (gph && gph.url) { var b64 = gph.url.slice(gph.url.indexOf(',') + 1), bin = atob(b64), ub = new Uint8Array(bin.length); for (var bi = 0; bi < bin.length; bi++) ub[bi] = bin.charCodeAt(bi);
+            add('cam' + ci + '.jpg', ub, { w: gph.w, h: gph.h, mode: gph.mode, enc: 'jpeg' }); } } catch (ePh) { H.notes.push('photo cam' + ci + ': ' + ePh.message); }
+        /* (2026-12-05) 각도 시험용 — 얼굴 랜드마크 468점(사진 비율 x,y · z) · 사람 윤곽 · 원본 사진 전체(얼굴 포함).
+           사용자: "얼굴과 헐을 붙인 상태에서 머리의 특징도 같이 붙여 써봐" — 위 .jpg는 머리 둘레만 남기고 얼굴을 지워서 얼굴 무늬로 각도를 못 잼 */
+        try { var lmI = state.landmarks && state.landmarks[c.angle];
+          if (lmI && lmI.rawLandmarks && lmI.rawLandmarks.length) { var LF = new Float32Array(lmI.rawLandmarks.length * 3);
+            lmI.rawLandmarks.forEach(function (q, qi) { LF[qi * 3] = q.x; LF[qi * 3 + 1] = q.y; LF[qi * 3 + 2] = q.z; });
+            add('cam' + ci + '.lm', LF, { imgW: lmI.imgW, imgH: lmI.imgH, poseYawDeg: lmI.poseYawDeg, posePitchDeg: lmI.posePitchDeg, poseRollDeg: lmI.poseRollDeg, lEarX: lmI.lEarX, rEarX: lmI.rEarX, earY: lmI.earY, face2D: lmI.face2D || null }); } } catch (eLm) { H.notes.push('lm cam' + ci + ': ' + eLm.message); }
+        try { var miP = state.hairMasks && state.hairMasks[c.angle];
+          if (miP && miP.personMask) { var pw = miP.maskW || miP.w, phh = miP.maskH || miP.h, PM = new Uint8Array(gw * gh), kxp = pw / c.iw, kyp = phh / c.ih;
+            for (y = 0; y < gh; y++) for (x = 0; x < gw; x++) PM[y * gw + x] = miP.personMask[Math.min(phh - 1, Math.floor((y + 0.5) * cell * kyp)) * pw + Math.min(pw - 1, Math.floor((x + 0.5) * cell * kxp))] > 0 ? 1 : 0;
+            add('cam' + ci + '.person', PM, { scale: '0/1 · 사람 윤곽' }); } } catch (ePm) { H.notes.push('person cam' + ci + ': ' + ePm.message); }
+        try { var fu = state.shots && state.shots[c.angle];
+          if (typeof fu === 'string' && fu.indexOf('base64,') > 0) { var b64f = fu.slice(fu.indexOf(',') + 1), binf = atob(b64f), uf = new Uint8Array(binf.length); for (var fi = 0; fi < binf.length; fi++) uf[fi] = binf.charCodeAt(fi);
+            add('cam' + ci + '.full', uf, { enc: fu.slice(5, fu.indexOf(';')), note: '분석 사진 전체(얼굴 포함) · 좌표 = 이 사진 px (cam iw·ih와 같은 틀)' }); } } catch (eF) { H.notes.push('full cam' + ci + ': ' + eF.message); }
+        // (2026-10-25e) 세그멘테이션 확신도(03b SEG_CONF) — 칸 단위 ×255 · 없으면 안 넣음
+        try { var SC = W.SEG_CONF && W.SEG_CONF.byView && W.SEG_CONF.byView[c.angle];
+          if (SC && SC.map) { var CF = new Uint8Array(gw * gh), kxc = SC.w / c.iw, kyc = SC.h / c.ih;
+            for (y = 0; y < gh; y++) for (x = 0; x < gw; x++) CF[y * gw + x] = SC.map[Math.min(SC.h - 1, Math.floor((y + 0.5) * cell * kyc)) * SC.w + Math.min(SC.w - 1, Math.floor((x + 0.5) * cell * kxc))];
+            add('cam' + ci + '.conf', CF, { scale: 'x/255 · 세그멘테이션 머리 확신도(기준 ' + SC.thr + ')' }); } } catch (eC) { H.notes.push('conf cam' + ci + ': ' + eC.message); }
+        // (2026-10-21) 34 결 읽기 단계 스냅샷 — 읽은 그대로(건너기·채우기 전)와 고친 표시. 각도는 04 이미지 좌표(y 아래) 그대로라 위 .ang와 부호가 반대일 수 있음(angRawConv)
+        try {
+          var RSb = W.READ_STEPS && W.READ_STEPS.byView && W.READ_STEPS.byView[c.angle];
+          if (RSb && RSb.raw) {
+            var AR = new Int8Array(gw * gh), KR = new Uint8Array(gw * gh), ER = new Uint8Array(gw * gh), kx2 = RSb.w / c.iw, ky2 = RSb.h / c.ih, xi2, yi2, j4;
+            for (y = 0; y < gh; y++) for (x = 0; x < gw; x++) {
+              xi2 = Math.min(RSb.w - 1, Math.floor((x + 0.5) * cell * kx2)); yi2 = Math.min(RSb.h - 1, Math.floor((y + 0.5) * cell * ky2)); j4 = yi2 * RSb.w + xi2;
+              AR[y * gw + x] = RSb.raw[j4]; KR[y * gw + x] = RSb.coh[j4]; ER[y * gw + x] = RSb.est[j4];
+            }
+            add('cam' + ci + '.angRaw', AR, { scale: 'x/127*90deg', conv: '04 이미지 좌표(y 아래)' }); add('cam' + ci + '.cohRaw', KR, { scale: 'x/255' }); add('cam' + ci + '.est', ER, { values: '0 읽음 1 건넘 2 채움 3 끝 경계 이어 감' });
+            H.cams[H.cams.length - 1].readSteps = RSb.stats;
+            // (2026-10-21e) 두 방식 나란히 — 구조텐서 vs 방향필터(방향 · 또렷함), 각도는 04 이미지 좌표(y 아래)
+            if (RSb.cmp && !RSb.cmp.err) {
+              var cmpS = Object.assign({}, RSb.cmp); delete cmpS.snap; H.cams[H.cams.length - 1].compare = cmpS;
+              var SN = RSb.cmp.snap;
+              if (SN) {
+                var kx3 = SN.w / c.iw, ky3 = SN.h / c.ih, aS = new Int8Array(gw * gh), aG = new Int8Array(gw * gh), kS = new Uint8Array(gw * gh), kG = new Uint8Array(gw * gh), j5;
+                for (y = 0; y < gh; y++) for (x = 0; x < gw; x++) {
+                  j5 = Math.min(SN.h - 1, Math.floor((y + 0.5) * cell * ky3)) * SN.w + Math.min(SN.w - 1, Math.floor((x + 0.5) * cell * kx3));
+                  aS[y * gw + x] = SN.angST[j5]; kS[y * gw + x] = SN.cohST[j5]; if (SN.angGB) aG[y * gw + x] = SN.angGB[j5]; if (SN.cohGB) kG[y * gw + x] = SN.cohGB[j5];
+                }
+                add('cam' + ci + '.angST', aS, { scale: 'x/127*90deg', conv: '04 이미지 좌표(y 아래)' }); add('cam' + ci + '.cohST', kS, { scale: 'x/255' });
+                if (SN.angGB) { add('cam' + ci + '.angGB', aG, { scale: 'x/127*90deg', conv: '04 이미지 좌표(y 아래)' }); add('cam' + ci + '.cohGB', kG, { scale: 'x/255 · 필터 반응 대비' }); }
+              }
+            }
+          }
+        } catch (e) { H.notes.push('readSteps cam' + ci + ': ' + e.message); }
+      });
+    } catch (e) { H.notes.push('cams: ' + e.message); }
+    H.parts = parts;
+    var hj = new TextEncoder().encode(JSON.stringify(H)), pad = (4 - (7 + 4 + hj.length) % 4) % 4, head = new Uint8Array(7 + 4 + hj.length + pad), total = head.length + off;
+    head.set(new TextEncoder().encode('GYDBG1\n'), 0); new DataView(head.buffer).setUint32(7, hj.length + pad, true); head.set(hj, 11);
+    for (var z = 0; z < pad; z++) head[11 + hj.length + z] = 32;
+    var out = new Uint8Array(total), o2 = head.length; out.set(head, 0);
+    bufs.forEach(function (b) { out.set(b, o2); o2 += b.length; });
+    return { bytes: out, header: H };
+  };
+  /* 파일로 저장(되면 gzip) — 돌려주는 값: Promise<{name, size, gz}> */
+  P.exportData = function () {
+    var ex = P.buildExport(), d = new Date(), pad2 = function (v) { return (v < 10 ? '0' : '') + v; };
+    var base = 'gyeol-debug-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes());
+    function save(blob, name, gz) {
+      var a = document.createElement('a'), url = URL.createObjectURL(blob);
+      a.href = url; a.download = name; a.style.display = 'none'; document.body.appendChild(a); a.click();
+      setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+      var info = { name: name, size: blob.size, gz: gz };
+      console.log(TAG + ' 진단 데이터 저장 — ' + name + ' · ' + (blob.size / 1048576).toFixed(1) + 'MB · 다시 기른 가닥 ' + (ex.header.regrown ? ex.header.regrown.n : 0) + ' · 그려진 가닥 ' + (ex.header.drawn ? ex.header.drawn.n : 0) + ' · 사진 ' + (ex.header.cams ? ex.header.cams.length : 0) + '장' + (ex.header.notes.length ? ' · ⚠ ' + ex.header.notes.join(' / ') : ''));
+      try { if (typeof showToast === 'function') showToast(T('저장했습니다: ' + name + ' (' + (blob.size / 1048576).toFixed(1) + 'MB) — 내려받기 폴더에서 이 파일을 보내 주세요', 'Saved: ' + name + ' (' + (blob.size / 1048576).toFixed(1) + 'MB) — send this file from your Downloads folder')); } catch (e) {}
+      return info;
+    }
+    try {
+      if (typeof CompressionStream === 'function') {
+        var cs = new Blob([ex.bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+        return new Response(cs).blob().then(function (b) { return save(new Blob([b], { type: 'application/octet-stream' }), base + '.gydbg.gz', true); },
+          function () { return save(new Blob([ex.bytes], { type: 'application/octet-stream' }), base + '.gydbg', false); });
+      }
+    } catch (e) {}
+    return Promise.resolve(save(new Blob([ex.bytes], { type: 'application/octet-stream' }), base + '.gydbg', false));
+  };
+
+  /* ── 화면 ── */
+  var btn = null, panel = null, imgCache = {};
+  function lang() { try { return uiLang === 'ko' ? 'ko' : 'en'; } catch (e) { return 'ko'; } }
+  function T(ko, en) { return lang() === 'ko' ? ko : en; }
+  function syncUi() {
+    try {
+      if (btn) btn.style.display = (P.on && getCams().length) ? '' : 'none';
+      if (panel) { var b = panel.querySelector('#pcTrimBtn'); if (b) { b.textContent = P.trim ? T('윤곽 밖 잘라내기 ON', 'Trim outside outline ON') : T('윤곽 밖 잘라내기 OFF', 'Trim outside outline OFF'); b.style.background = P.trim ? '#c9874a' : '#3a322b'; }
+        var d = panel.querySelector('#pcDirBtn'); if (d) { d.textContent = P.fixDir ? T('결 맞추기 ON', 'Match grain ON') : T('결 맞추기 OFF', 'Match grain OFF'); d.style.background = P.fixDir ? '#c9874a' : '#3a322b'; } }
+    } catch (e) {}
+  }
+  function loadImg(angle, cb) {
+    var src = null; try { src = state.shots && state.shots[angle]; } catch (e) {}
+    if (!src || typeof src !== 'string') return cb(null);
+    var c = imgCache[angle]; if (c && c.src === src) return cb(c.img);
+    var im = new Image(); im.onload = function () { imgCache[angle] = { src: src, img: im }; cb(im); }; im.onerror = function () { cb(null); }; im.src = src;
+  }
+  function drawView(cv, v, cam) {
+    // 머리가 있는 자리만 잘라서 크게(사진·3D 머리를 합친 범위 + 여유)
+    var x, y, k, bx0 = v.gw, by0 = v.gh, bx1 = -1, by1 = -1;
+    for (y = 0; y < v.gh; y++) for (x = 0; x < v.gw; x++) if (v.M[y * v.gw + x] || v.H[y * v.gw + x]) { if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y; }
+    if (bx1 < 0) { bx0 = 0; by0 = 0; bx1 = v.gw - 1; by1 = v.gh - 1; }
+    var mg = Math.max(4, Math.round(0.08 * Math.max(bx1 - bx0, by1 - by0)));
+    bx0 = Math.max(0, bx0 - mg); by0 = Math.max(0, by0 - mg); bx1 = Math.min(v.gw - 1, bx1 + mg); by1 = Math.min(v.gh - 1, by1 + mg);
+    var bw = bx1 - bx0 + 1, bh = by1 - by0 + 1, W0 = 360, sc = W0 / bw, Hh = Math.round(bh * sc);
+    cv.width = W0; cv.height = Hh; cv.style.width = '100%';
+    var g = cv.getContext('2d');
+    function cellRect(cx, cy) { g.fillRect((cx - bx0) * sc, (cy - by0) * sc, sc + 0.5, sc + 0.5); }
+    function overlay(hasImg) {
+      if (!hasImg) { g.fillStyle = '#2b2622'; g.fillRect(0, 0, W0, Hh); g.fillStyle = '#8d8478'; for (y = by0; y <= by1; y++) for (x = bx0; x <= bx1; x++) if (v.M[y * v.gw + x]) cellRect(x, y); }
+      else { g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, 0, W0, Hh); }
+      for (y = by0; y <= by1; y++) for (x = bx0; x <= bx1; x++) {
+        k = y * v.gw + x;
+        if (v.dir && v.dir.MIS[k]) { g.fillStyle = 'rgba(255,214,60,0.85)'; cellRect(x, y); }
+        else if (v.over[k]) { g.fillStyle = 'rgba(235,60,50,0.85)'; cellRect(x, y); }
+        else if (v.under[k]) { g.fillStyle = 'rgba(50,130,245,0.80)'; cellRect(x, y); }
+        else if (v.H[k] && !v.M[k]) { g.fillStyle = 'rgba(235,60,50,0.25)'; cellRect(x, y); }      // 여유 안쪽의 넘침(옅게)
+        else if (v.H[k] && v.M[k] && ((x > 0 && !v.H[k - 1]) || (x < v.gw - 1 && !v.H[k + 1]) || (y > 0 && !v.H[k - v.gw]) || (y < v.gh - 1 && !v.H[k + v.gw]))) { g.fillStyle = 'rgba(255,255,255,0.55)'; cellRect(x, y); }   // 3D 윤곽선
+      }
+    }
+    loadImg(v.angle, function (im) {
+      var ok = false;
+      try {
+        if (im && cam && Math.abs((im.naturalWidth / im.naturalHeight) / (cam.iw / cam.ih) - 1) < 0.03) {
+          var kx = im.naturalWidth / v.gw, ky = im.naturalHeight / (cam.ih / v.cell);
+          g.drawImage(im, bx0 * kx, by0 * ky, bw * kx, bh * ky, 0, 0, W0, Hh); ok = true;
+        }
+      } catch (e) { ok = false; }
+      overlay(ok);
+    });
+  }
+  function render() {
+    if (!panel) return;
+    var body = panel.querySelector('#pcBody'), head = panel.querySelector('#pcHead'), res = P.run(), cams = getCams();
+    body.innerHTML = '';
+    if (!res) { head.textContent = TAG + ' ' + (S.err || ''); return; }
+    var worst = res.slice().sort(function (a, b) { return (b.overPct + b.underPct) - (a.overPct + a.underPct); })[0];
+    var avg = res.reduce(function (s, v) { return s + v.iou; }, 0) / res.length;
+    head.textContent = T('사진 ' + res.length + '장 평균 겹침 ' + Math.round(avg * 100) + '% · 가장 다른 사진: ' + nameOf(worst.angle) + (S.style ? ' · ⚠ 스타일이 걸려 있어 원본과 다른 것이 당연합니다' : '') + (P.trim && S.trimWhy ? ' · 잘라내기 쉼(' + S.trimWhy + ')' : '') + (P.fixDir && !S.fixWhy ? ' · 결 맞추기로 돌린 가닥 ' + S.fixStr + '개' : '') + (P.fixDir && S.fixWhy ? ' · 결 맞추기 쉼(' + S.fixWhy + ')' : ''),
+      res.length + ' photos · mean overlap ' + Math.round(avg * 100) + '% · most different: ' + worst.angle + (S.style ? ' · ⚠ a style is applied' : ''));
+    res.forEach(function (v) {
+      var card = document.createElement('div'); card.style.cssText = 'background:#1f1b18;border-radius:8px;padding:6px;';
+      var cv = document.createElement('canvas'); cv.style.cssText = 'display:block;border-radius:5px;';
+      var cap = document.createElement('div'); cap.style.cssText = 'font-size:11px;line-height:1.45;color:#e8dfd2;margin-top:5px;';
+      var e = v.ext;
+      cap.innerHTML = '<b>' + nameOf(v.angle) + '</b> · ' + T('겹침', 'overlap') + ' ' + Math.round(v.iou * 100) + '%<br><span style="color:#ff8a80">' + T('넘침', 'over') + ' ' + (v.overPct * 100).toFixed(1) + '%</span> · <span style="color:#8ab4ff">' + T('빔', 'missing') + ' ' + (v.underPct * 100).toFixed(1) + '%</span>' +
+        (v.dir ? '<br><span style="color:#ffd63c">' + T('결 어긋난 뭉치', 'grain off') + ' ' + (v.dir.compared ? (v.dir.off / v.dir.compared * 100).toFixed(1) : '0') + '%</span> <span style="color:#9d9284">(' + T('비교한 칸', 'cells compared') + ' ' + v.dir.compared + ')</span>' : '') +
+        (e ? '<br>' + T('위', 'top') + ' ' + f1(e.top) + ' · ' + T('아래', 'bottom') + ' ' + (e.bottom == null ? '–' : f1(e.bottom)) + ' · ' + T('좌', 'L') + ' ' + f1(e.left) + ' · ' + T('우', 'R') + ' ' + f1(e.right) + ' cm' : '');
+      card.appendChild(cv); card.appendChild(cap); body.appendChild(card);
+      drawView(cv, v, cams.filter(function (c) { return c.angle === v.angle; })[0]);
+    });
+    syncUi();
+  }
+  P.open = function () {
+    if (!panel) {
+      panel = document.createElement('div'); panel.id = 'photoCheckPanel';
+      panel.style.cssText = 'position:fixed;inset:0;z-index:9000;background:rgba(10,8,7,0.88);overflow:auto;padding:12px;box-sizing:border-box;font-family:inherit;';
+      panel.innerHTML = '<div style="max-width:1180px;margin:0 auto;">' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">' +
+        '<b style="color:#f3e9da;font-size:15px;">' + T('원본 대조', 'Compare with photos') + '</b>' +
+        '<span style="font-size:12px;color:#d8cdbd;"><span style="color:#ff8a80">■</span> ' + T('넘침 — 3D에만 있는 머리', 'over — hair only in 3D') + ' &nbsp;<span style="color:#8ab4ff">■</span> ' + T('빔 — 사진에만 있는 머리', 'missing — hair only in photo') + ' &nbsp;<span style="color:#ffd63c">■</span> ' + T('결 어긋남 — 사진과 방향이 ' + P.dirWarn + '° 넘게 다른 뭉치', 'grain off by more than ' + P.dirWarn + '°') + ' &nbsp;<span style="color:#fff">▯</span> ' + T('3D 윤곽선', '3D outline') + ' · ' + T('좌/우는 사진에서 본 방향 · +는 3D가 더 나감', 'L/R as seen in the photo · + = 3D sticks out') + '</span>' +
+        '<span style="flex:1"></span>' +
+        '<button id="pcExportBtn" type="button" style="border:0;border-radius:6px;padding:7px 10px;background:#2f4a66;color:#fff;font-size:12px;cursor:pointer;">' + T('진단 데이터 저장', 'Save debug data') + '</button>' +
+        '<button id="pcDirBtn" type="button" style="border:0;border-radius:6px;padding:7px 10px;color:#fff;font-size:12px;cursor:pointer;"></button>' +
+        '<button id="pcTrimBtn" type="button" style="border:0;border-radius:6px;padding:7px 10px;color:#fff;font-size:12px;cursor:pointer;"></button>' +
+        '<button id="pcAgainBtn" type="button" style="border:0;border-radius:6px;padding:7px 10px;background:#3a322b;color:#fff;font-size:12px;cursor:pointer;">' + T('다시 대조', 'Re-run') + '</button>' +
+        '<button id="pcCloseBtn" type="button" style="border:0;border-radius:6px;padding:7px 12px;background:#6b5d50;color:#fff;font-size:12px;cursor:pointer;">' + T('닫기', 'Close') + '</button>' +
+        '</div><div id="pcHead" style="font-size:12px;color:#f0c9a0;margin-bottom:8px;"></div>' +
+        '<div id="pcBody" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;"></div></div>';
+      document.body.appendChild(panel);
+      panel.querySelector('#pcCloseBtn').addEventListener('click', function () { P.close(); });
+      panel.querySelector('#pcAgainBtn').addEventListener('click', function () { render(); });
+      panel.querySelector('#pcTrimBtn').addEventListener('click', function () { P.setTrim(); render(); });
+      panel.querySelector('#pcDirBtn').addEventListener('click', function () { P.setFixDir(); render(); });
+      panel.querySelector('#pcExportBtn').addEventListener('click', function () { var b = this; b.disabled = true; b.textContent = T('저장하는 중…', 'Saving…'); Promise.resolve().then(function () { return P.exportData(); }).then(function () {}, function (e) { console.warn(TAG + ' 진단 데이터 저장 실패', e); }).then(function () { b.disabled = false; b.textContent = T('진단 데이터 저장', 'Save debug data'); }); });
+    }
+    panel.style.display = 'block';
+    render();
+  };
+  P.close = function () { if (panel) panel.style.display = 'none'; };
+  try {
+    var bar = document.querySelector('#screen-adjust .mode-bar'), mq = document.getElementById('mannequinBtn');
+    if (bar) {
+      btn = document.createElement('button'); btn.id = 'photoCheckBtn'; btn.type = 'button';
+      if (mq && mq.className) btn.className = mq.className;
+      btn.textContent = '원본 대조'; btn.title = '지금 화면의 머리를 원본 사진의 머리 윤곽과 겹쳐 봅니다';
+      btn.addEventListener('click', function () { P.open(); });
+      bar.appendChild(btn); syncUi();
+    }
+  } catch (e) { console.warn(TAG + ' 버튼 만들기 실패', e); }
+  // 영어 표('원본 대조' 등)는 22-ui-i18n-extra.js
+  P._syncUi = function () { try { syncUi(); } catch (e) {} };   // renderAdjustFrame(07b) 끝
+  P._afterActivate = function (name) { try { if (name !== 'adjust') P.close(); syncUi(); } catch (e) {} };   // activateScreen(05) 끝
+
+  console.log(TAG + ' 설치 — 조정 화면의 [원본 대조]: 지금 머리를 사진의 머리 윤곽과 겹쳐 넘침(빨강)·빔(파랑)을 보여 줍니다. 결이 사진과 크게 다른 뭉치는 노랑. 콘솔에서 PHOTO_CHECK.run() · 결 맞추기 PHOTO_CHECK.setFixDir(true) · 윤곽 밖 잘라내기 PHOTO_CHECK.setTrim(true)');
+  return P;
+})();
