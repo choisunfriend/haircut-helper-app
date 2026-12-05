@@ -5,7 +5,9 @@
  *     ?from=agent&product=<상품id>                                   (구매하기 — 그 옷 입혀 보기)
  *     ?from=agent&salon=<미용실id>&style=<스타일id>                    (예약하기 — 그 헤어 입혀 보기)
  *   · 옷: 21-body-base 의 applyShopPick(id) — 몸이 아직 없으면 고른 옷만 기억했다가 입힘
- *   · 헤어: 35-salon-bridge 와 같은 순서(스펙 받기 → STYLES 에 넣기 → 적용 → 3D 화면). 사진이 없으면 마네킹으로
+ *   · 헤어: 3D 머리는 얼굴 사진이 있어야 만들어짐(마네킹도 사진 위에서 동작)
+ *       - 이 기기에 저장된 사진(30-saved-photos)이 있으면 불러와 분석 → 입힘 → 3D 화면
+ *       - 없으면 촬영 화면에서 안내 → 손님이 찍고 [다음]으로 넘어가 분석이 끝나면 자동으로 입힘
  *   · 링크 파라미터는 읽자마자 주소창에서 지움(새로고침해도 다시 입히지 않게)
  *   끄기: window.AGENT_LINK = { on: false } (이 파일보다 먼저)
  * ========================================================================== */
@@ -59,13 +61,6 @@
     return ok;
   }
 
-  // ---- 헤어 (첫 번째 하나만 — 머리는 한 번에 하나) ----
-  function headReady() {
-    // 사진으로 만든 머리나 마네킹이 있어야 스타일을 입힐 수 있음
-    try { if (typeof MANNEQUIN !== 'undefined' && MANNEQUIN.on) return true; } catch (e) {}
-    try { if (state.hairMasks && state.hairMasks.front) return true; } catch (e) {}
-    return false;
-  }
   // 스타일 하나를 받아 스타일 목록(STYLES)에 넣음 — 입히지는 않음
   async function registerHair(id) {
     var origin = shopOrigin();
@@ -100,62 +95,114 @@
     return { key: key, styleName: styleName, st: st };
   }
 
-  async function wearHair(id) {
-    var reg = await registerHair(id), key = reg.key, styleName = reg.styleName, st = reg.st;
-
-    // 예약 버튼(60-salon-book)이 이 미용실을 가리키게
-    if (st.salon && typeof W.salonBookRemember === 'function') W.salonBookRemember(st.salon.id, st.salon.name);
-
-    // 사진도 마네킹도 없으면 마네킹으로 시작
-    if (!headReady() && typeof toggleMannequin === 'function') {
-      try { toggleMannequin(); } catch (e) { console.warn('[에이전트 링크] 마네킹 켜기 실패', e); }
-    }
-
-    selectStyle(key);
-    state.pendingSpecId = null;
-    state.specAppliedId = null;
-    try { applyStyleSpecAndRender(key); } catch (e) { console.warn('[에이전트 링크] 스펙 적용 실패', e); }
-    var t0 = Date.now();
-    await new Promise(function (done) {
-      (function wait() {
-        if (state.specAppliedId === key) {
-          try { if (typeof currentScreen !== 'undefined' && currentScreen === 'model3d' && typeof setupModel3DScreen === 'function') setupModel3DScreen(); else navTo('model3d'); } catch (e) {}
-          return done();
-        }
-        if (Date.now() - t0 < 20000) return setTimeout(wait, 150);
-        // 바로 못 입히면 조정 화면에서 이어서 (35-salon-bridge 와 같음)
-        state.pendingSpecId = key;
-        try { navTo('adjust'); } catch (e) {}
-        toast(L('3D 머리를 먼저 준비할게요 — 조정 화면에서 입혀요', 'Preparing the 3D head first — applying in Adjust'));
-        done();
-      }());
-    });
-    return styleName;
-  }
-
   // 입혀 보기가 끝나면(또는 실패해도) 카메라 보류를 풂 — 촬영 화면으로 가면 앱이 카메라를 다시 켬
   function releaseCamera() { W.__agentNoCam = false; }
   setTimeout(releaseCamera, 60000);
 
-  whenReady(async function () {
-    toast(L('추천받은 스타일을 입혀 볼게요…', 'Trying on your recommended picks…'));
-    var wore = await wearOutfits();
-    var hairName = null;
-    if (hair.length) {
-      try { hairName = await wearHair(hair[0]); } catch (e) {
-        console.warn('[에이전트 링크] 헤어 입히기 실패', e);
-        toast(L('헤어스타일을 불러오지 못했어요', "Couldn't load the hairstyle"));
-      }
-    } else if (wore) {
-      try { navTo('model3d'); } catch (e) {}
+  // ---- 사진 ----
+  function hasShots() {
+    try { return !!(state.shots && Object.keys(state.shots).some(function (k) { return !!state.shots[k]; })); } catch (e) { return false; }
+  }
+  // 30-saved-photos 와 같은 저장소: IndexedDB gyeol-saved-photos / shots / last = { shots, at }
+  function savedPhotos() {
+    return new Promise(function (resolve) {
+      try {
+        var rq = indexedDB.open('gyeol-saved-photos', 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore('shots'); };
+        rq.onerror = function () { resolve(null); };
+        rq.onsuccess = function () {
+          try {
+            var db = rq.result, tx = db.transaction('shots', 'readonly'), g = tx.objectStore('shots').get('last');
+            g.onsuccess = function () { var v = g.result; db.close(); resolve(v && v.shots && Object.keys(v.shots).length ? v : null); };
+            g.onerror = function () { db.close(); resolve(null); };
+          } catch (e) { resolve(null); }
+        };
+      } catch (e) { resolve(null); }
+    });
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  async function waitFor(test, ms, step) {
+    var t0 = Date.now();
+    while (Date.now() - t0 < ms) { try { if (test()) return true; } catch (e) {} await sleep(step || 200); }
+    return false;
+  }
+  // 저장된 사진 불러오기 — 촬영 화면의 「Use saved photos」 버튼을 그대로 누름(앱과 같은 처리)
+  async function loadSaved() {
+    if (!(await waitFor(function () { return document.getElementById('useSavedBtn'); }, 8000))) return false;
+    document.getElementById('useSavedBtn').click();
+    return waitFor(hasShots, 8000);
+  }
+
+  // 사진이 없을 때 촬영 화면 위에 띄우는 안내 (사진을 찍고 넘어가면 사라짐)
+  var banner = null;
+  function showBanner() {
+    if (banner) return;
+    banner = document.createElement('div');
+    banner.id = 'agentLinkBanner';
+    banner.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:9998;padding:12px 14px;border-radius:12px;'
+      + 'background:rgba(34,28,22,.94);color:#f3eadf;font:600 13px/1.45 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);';
+    banner.textContent = L('추천받은 스타일이 준비됐어요 — 얼굴 사진을 찍고 [다음]을 누르면 입혀 드려요',
+      'Your recommended styles are ready — take a face photo and press Next to try them on');
+    document.body.appendChild(banner);
+  }
+  function hideBanner() { if (banner && banner.parentNode) banner.parentNode.removeChild(banner); banner = null; }
+
+  // ---- 헤어 입히기 (사진·분석이 끝난 뒤) ----
+  async function applyHair(reg) {
+    var key = reg.key;
+    if (reg.st && reg.st.salon && typeof W.salonBookRemember === 'function') W.salonBookRemember(reg.st.salon.id, reg.st.salon.name);
+    selectStyle(key);
+    state.pendingSpecId = null;
+    state.specAppliedId = null;
+    // 3D 머리가 아직 없으면 applyStyleSpecAndRender 가 먼저 만들고 이어서 입힘
+    try { applyStyleSpecAndRender(key); } catch (e) { console.warn('[에이전트 링크] 스펙 적용 실패', e); }
+    var ok = await waitFor(function () { return state.specAppliedId === key; }, 120000, 250);
+    if (ok) {
+      try { if (typeof currentScreen !== 'undefined' && currentScreen === 'model3d' && typeof setupModel3DScreen === 'function') setupModel3DScreen(); else navTo('model3d'); } catch (e) {}
+      return true;
     }
+    // 바로 못 입히면 조정 화면에서 이어서 (35-salon-bridge 와 같음)
+    state.pendingSpecId = key;
+    try { navTo('adjust'); } catch (e) {}
+    toast(L('3D 머리를 먼저 준비할게요 — 조정 화면에서 입혀요', 'Preparing the 3D head first — applying in Adjust'));
+    return false;
+  }
+
+  whenReady(async function () {
+    var wore = await wearOutfits();
+    var regs = [];
+    for (var i = 0; i < hair.length; i++) {
+      try { regs.push(await registerHair(hair[i])); } catch (e) { console.warn('[에이전트 링크] 헤어 받기 실패', hair[i], e); }
+    }
+    if (hair.length && !regs.length) toast(L('헤어스타일을 불러오지 못했어요', "Couldn't load the hairstyle"));
+
+    // 사진 준비: 이미 있음 → 저장된 사진 → 촬영 안내
+    var source = hasShots() ? 'have' : ((await savedPhotos()) && (await loadSaved())) ? 'saved' : 'none';
+    releaseCamera();
+    if (source === 'none') {
+      try { if (typeof currentScreen !== 'undefined' && currentScreen !== 'capture') navTo('capture'); } catch (e) {}
+      try { if (typeof cameraStream === 'undefined' || !cameraStream) initCamera(); } catch (e) {}
+      showBanner();
+      // 손님이 찍고 [다음]으로 넘어가 분석이 끝날 때까지 (최대 30분)
+      var ready = await waitFor(function () { return hasShots() && stylePrepDone === true && currentScreen !== 'capture'; }, 30 * 60000, 500);
+      hideBanner();
+      if (!ready) return;
+    } else {
+      toast(source === 'saved' ? L('저장된 사진으로 추천 스타일을 입혀 볼게요…', 'Trying the picks on your saved photos…')
+                               : L('추천받은 스타일을 입혀 볼게요…', 'Trying on your recommended picks…'));
+      try { await navTo('style'); } catch (e) { console.warn('[에이전트 링크] 사진 분석 실패', e); }
+    }
+
+    var hairName = null;
+    if (regs.length) { if (await applyHair(regs[0])) hairName = regs[0].styleName; }
+    else if (wore) { try { navTo('model3d'); } catch (e) {} }
+
     var parts = [];
     if (wore) parts.push(L('옷 ' + wore + '벌', wore + ' outfit' + (wore > 1 ? 's' : '')));
     if (hairName) parts.push(hairName);
     if (parts.length) toast(L(parts.join(' + ') + ' 입혔어요', 'Applied ' + parts.join(' + ')));
-    releaseCamera();
-    var extra = 0;
-    for (var i = 1; i < hair.length; i++) { try { await registerHair(hair[i]); extra++; } catch (e) {} }
-    if (hairName && extra) setTimeout(function () { toast(L('추천 헤어 ' + extra + '개를 스타일 목록에 더 넣어 뒀어요', 'Added ' + extra + ' more recommended hairstyle(s) to the style list')); }, 2500);
+    if (hairName && regs.length > 1) setTimeout(function () {
+      toast(L('추천 헤어 ' + (regs.length - 1) + '개를 스타일 목록에 더 넣어 뒀어요', 'Added ' + (regs.length - 1) + ' more recommended hairstyle(s) to the style list'));
+    }, 2500);
   });
 })();
