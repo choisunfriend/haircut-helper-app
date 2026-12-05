@@ -76,6 +76,7 @@
     save(last);
     setTimeout(render, 300);
   }
+  W.salonBookRemember = remember;   // (2026-12-05) 에이전트 링크(61-agent-link.js)로 들어온 미용실도 예약 버튼에 반영
   W.addEventListener('message', function onSalonMsg(ev) {
     if (ev.origin !== origin) return;
     // (2026-12-01 4차) 35-salon-bridge 가 같은 메시지를 먼저 받아 지도 창(bbShopFrame)을 바로 닫음
