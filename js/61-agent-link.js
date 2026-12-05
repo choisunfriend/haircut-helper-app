@@ -27,7 +27,7 @@
     var q = p.toString();
     history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
   } catch (e) {}
-  if (!outfits.length && !hair.length) return;
+  if (!outfits.length && !hair.length) { W.__agentNoCam = false; return; }
 
   function en() { try { return typeof uiLang !== 'undefined' && uiLang === 'en'; } catch (e) { return false; } }
   function L(ko, eng) { return en() ? eng : ko; }
@@ -133,6 +133,10 @@
     return styleName;
   }
 
+  // 입혀 보기가 끝나면(또는 실패해도) 카메라 보류를 풂 — 촬영 화면으로 가면 앱이 카메라를 다시 켬
+  function releaseCamera() { W.__agentNoCam = false; }
+  setTimeout(releaseCamera, 60000);
+
   whenReady(async function () {
     toast(L('추천받은 스타일을 입혀 볼게요…', 'Trying on your recommended picks…'));
     var wore = await wearOutfits();
@@ -149,6 +153,7 @@
     if (wore) parts.push(L('옷 ' + wore + '벌', wore + ' outfit' + (wore > 1 ? 's' : '')));
     if (hairName) parts.push(hairName);
     if (parts.length) toast(L(parts.join(' + ') + ' 입혔어요', 'Applied ' + parts.join(' + ')));
+    releaseCamera();
     var extra = 0;
     for (var i = 1; i < hair.length; i++) { try { await registerHair(hair[i]); extra++; } catch (e) {} }
     if (hairName && extra) setTimeout(function () { toast(L('추천 헤어 ' + extra + '개를 스타일 목록에 더 넣어 뒀어요', 'Added ' + extra + ' more recommended hairstyle(s) to the style list')); }, 2500);
