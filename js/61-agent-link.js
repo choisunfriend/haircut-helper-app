@@ -148,28 +148,40 @@
   function hideBanner() { if (banner && banner.parentNode) banner.parentNode.removeChild(banner); banner = null; }
 
   // ---- 헤어 입히기 (사진·분석이 끝난 뒤) ----
+  // 평소 고객 흐름과 똑같이: 스타일 선택(selectStyle 이 pendingSpecId 를 걺) → 3D 로 이동.
+  // 48-customer 가 조정 화면에서 그 스타일을 입히고 끝나면 3D 로 넘김 (pendingSpecId 를 지우면 '스타일 없음'으로 보고 180초 기다림)
   async function applyHair(reg) {
     var key = reg.key;
     if (reg.st && reg.st.salon && typeof W.salonBookRemember === 'function') W.salonBookRemember(reg.st.salon.id, reg.st.salon.name);
     selectStyle(key);
-    state.pendingSpecId = null;
+    if (state.pendingSpecId !== key) state.pendingSpecId = key;
     state.specAppliedId = null;
-    // 3D 머리가 아직 없으면 applyStyleSpecAndRender 가 먼저 만들고 이어서 입힘
-    try { applyStyleSpecAndRender(key); } catch (e) { console.warn('[에이전트 링크] 스펙 적용 실패', e); }
-    var ok = await waitFor(function () { return state.specAppliedId === key; }, 120000, 250);
-    if (ok) {
-      try { if (typeof currentScreen !== 'undefined' && currentScreen === 'model3d' && typeof setupModel3DScreen === 'function') setupModel3DScreen(); else navTo('model3d'); } catch (e) {}
-      return true;
-    }
-    // 바로 못 입히면 조정 화면에서 이어서 (35-salon-bridge 와 같음)
-    state.pendingSpecId = key;
-    try { navTo('adjust'); } catch (e) {}
-    toast(L('3D 머리를 먼저 준비할게요 — 조정 화면에서 입혀요', 'Preparing the 3D head first — applying in Adjust'));
-    return false;
+    try { await navTo('model3d'); } catch (e) { console.warn('[에이전트 링크] 3D 이동 실패', e); }
+    var ok = await waitFor(function () { return state.specAppliedId === key && currentScreen === 'model3d'; }, 240000, 300);
+    if (!ok) console.warn('[에이전트 링크] 헤어 입히기가 끝나지 않았습니다 · ' + state.specAppliedId + ' / ' + currentScreen);
+    return ok;
   }
 
+  // ---- 옷 성별에 맞춰 몸 바꾸기 (몸·옷을 부르기 전에) ----
+  // 앱은 지금 몸 성별(BODY_BASE.gender)의 3D 파일이 있는 옷만 불러옴 → 고른 옷에 그 성별 파일이 없으면 반대 성별로
+  async function matchBodyGender() {
+    if (!outfits.length || typeof BODY_BASE === 'undefined' || typeof setBodyGender !== 'function') return;
+    var items = [];
+    try { items = (typeof loadShopCatalog === 'function' ? await loadShopCatalog() : []) || []; } catch (e) {}
+    var item = null;
+    for (var i = 0; i < outfits.length && !item; i++) item = items.find(function (it) { return it && it.id === outfits[i]; }) || null;
+    if (!item || !item.mesh) return;
+    var cur = BODY_BASE.gender, want = item.mesh[cur] ? cur : item.mesh.male ? 'male' : item.mesh.female ? 'female' : cur;
+    if (want !== cur) {
+      try { await setBodyGender(want); console.log('[에이전트 링크] 옷에 맞춰 몸을 ' + want + ' 로 바꿈'); } catch (e) { console.warn('[에이전트 링크] 몸 성별 바꾸기 실패', e); }
+    }
+  }
+
+  // 3D 몸이 세워졌는지 — 21-body-base 의 _bodyRig (사진·3D 를 새로 만들면 resetBodyBase 가 고른 옷을 비우므로,
+  // 옷은 반드시 몸이 생긴 뒤에 입힘)
+  function bodyReady() { try { return typeof _bodyRig !== 'undefined' && !!_bodyRig; } catch (e) { return false; } }
+
   whenReady(async function () {
-    var wore = await wearOutfits();
     var regs = [];
     for (var i = 0; i < hair.length; i++) {
       try { regs.push(await registerHair(hair[i])); } catch (e) { console.warn('[에이전트 링크] 헤어 받기 실패', hair[i], e); }
@@ -193,9 +205,21 @@
       try { await navTo('style'); } catch (e) { console.warn('[에이전트 링크] 사진 분석 실패', e); }
     }
 
-    var hairName = null;
-    if (regs.length) { if (await applyHair(regs[0])) hairName = regs[0].styleName; }
-    else if (wore) { try { navTo('model3d'); } catch (e) {} }
+    await matchBodyGender();
+    var hairName = null, hairOk = !regs.length;
+    if (regs.length && await applyHair(regs[0])) { hairName = regs[0].styleName; hairOk = true; }
+
+    // 옷: 3D 화면에서 몸이 생긴 뒤에 입힘 (헤어가 조정 화면으로 넘어갔으면 손님이 3D 로 갈 때까지 기다림)
+    var wore = 0;
+    if (outfits.length) {
+      if (hairOk) { try { if (currentScreen !== 'model3d') navTo('model3d'); } catch (e) {} }
+      if (await waitFor(bodyReady, hairOk ? 60000 : 10 * 60000, 300)) {
+        await sleep(300);
+        wore = await wearOutfits();
+      } else {
+        console.warn('[에이전트 링크] 3D 몸이 준비되지 않아 옷을 입히지 못했습니다');
+      }
+    }
 
     var parts = [];
     if (wore) parts.push(L('옷 ' + wore + '벌', wore + ' outfit' + (wore > 1 ? 's' : '')));
