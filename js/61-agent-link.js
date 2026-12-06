@@ -29,7 +29,7 @@
     var q = p.toString();
     history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
   } catch (e) {}
-  if (!outfits.length && !hair.length) { W.__agentNoCam = false; return; }
+  if (!outfits.length && !hair.length) { W.__agentNoCam = false; veil(false); return; }
 
   function en() { try { return typeof uiLang !== 'undefined' && uiLang === 'en'; } catch (e) { return false; } }
   function L(ko, eng) { return en() ? eng : ko; }
@@ -49,8 +49,12 @@
       if (ready()) return setTimeout(cb, 400);
       if (Date.now() - t0 < 30000) return setTimeout(tick, 200);
       console.warn('[에이전트 링크] 앱 준비가 늦어 입혀 보기를 건너뜁니다');
+      veil(false);
     }());
   }
+
+  // 가림막(index.html 의 #agentVeil) — 촬영·스타일 화면이 지나가는 동안 덮어 둠
+  function veil(on) { try { if (W.AGENT_VEIL) W.AGENT_VEIL[on ? 'show' : 'hide'](); } catch (e) {} }
 
   // ---- 옷 ----
   async function wearOutfits() {
@@ -194,11 +198,15 @@
     if (source === 'none') {
       try { if (typeof currentScreen !== 'undefined' && currentScreen !== 'capture') navTo('capture'); } catch (e) {}
       try { if (typeof cameraStream === 'undefined' || !cameraStream) initCamera(); } catch (e) {}
+      veil(false);
       showBanner();
-      // 손님이 찍고 [다음]으로 넘어가 분석이 끝날 때까지 (최대 30분)
-      var ready = await waitFor(function () { return hasShots() && stylePrepDone === true && currentScreen !== 'capture'; }, 30 * 60000, 500);
+      // 손님이 찍고 [다음]을 누르면 다시 덮음 → 분석이 끝날 때까지 (최대 30분)
+      var left = await waitFor(function () { return hasShots() && currentScreen !== 'capture'; }, 30 * 60000, 300);
       hideBanner();
-      if (!ready) return;
+      if (!left) return;
+      veil(true);
+      var ready = await waitFor(function () { return stylePrepDone === true; }, 5 * 60000, 300);
+      if (!ready) { veil(false); return; }
     } else {
       toast(source === 'saved' ? L('저장된 사진으로 추천 스타일을 입혀 볼게요…', 'Trying the picks on your saved photos…')
                                : L('추천받은 스타일을 입혀 볼게요…', 'Trying on your recommended picks…'));
@@ -211,6 +219,7 @@
 
     // 옷: 3D 화면에서 몸이 생긴 뒤에 입힘 (헤어가 조정 화면으로 넘어갔으면 손님이 3D 로 갈 때까지 기다림)
     var wore = 0;
+    if (!hairOk) veil(false);   // 헤어가 조정 화면으로 넘어갔으면 손님이 이어서 볼 수 있게 걷음
     if (outfits.length) {
       if (hairOk) { try { if (currentScreen !== 'model3d') navTo('model3d'); } catch (e) {} }
       if (await waitFor(bodyReady, hairOk ? 60000 : 10 * 60000, 300)) {
@@ -221,6 +230,7 @@
       }
     }
 
+    veil(false);
     var parts = [];
     if (wore) parts.push(L('옷 ' + wore + '벌', wore + ' outfit' + (wore > 1 ? 's' : '')));
     if (hairName) parts.push(hairName);
