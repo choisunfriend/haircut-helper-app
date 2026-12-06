@@ -56,6 +56,16 @@
   <li><b>철회:</b> 기기의 [설정 &gt; Today's Stylepeek &gt; 위치]에서 언제든 끌 수 있습니다.</li>
 </ul>
 
+<h3 id="ai-agents">3-2. AI 에이전트 연동 (2026년 12월 6일 추가)</h3>
+<p>Claude 등 AI 에이전트는 회사가 운영하는 연동 서버(MCP, <code>tryon-marketplace-web.choisunfriend.workers.dev/api/agent/mcp</code>)에서 상품·헤어스타일을 찾고, 고른 항목으로 "입어 보기" 링크를 만들 수 있습니다.</p>
+<ul>
+  <li><b>받는 정보:</b> 에이전트가 보낸 검색어, 성별·위치 조건(가까운 미용실 찾기를 요청한 경우의 위도·경도), 고른 상품·스타일 번호, 에이전트가 붙인 참조값. 이름·연락처 같은 개인정보는 받지 않으며, 참조값에 개인정보를 넣지 않도록 안내합니다.</li>
+  <li><b>보내는 정보:</b> 앱에서 이미 공개된 상품·스타일의 이름, 이미지, 가격, 미용실 이름·주소, 앱을 여는 링크. 사진·3D 모델·회원 정보는 보내지 않습니다.</li>
+  <li><b>보관:</b> 입어 보기 작업(고른 번호와 참조값)은 7일 뒤 지웁니다. 검색어와 위치 조건은 저장하지 않습니다. 남용을 막기 위해 접속 IP 주소로 호출 횟수를 셉니다(저장하지 않음).</li>
+  <li><b>사진과 3D:</b> 링크로 앱을 열면 3D는 지금처럼 이용자의 기기 안에서만 만들어집니다.</li>
+  <li><b>에이전트와의 대화:</b> 이용자와 AI 에이전트 사이의 대화는 그 에이전트를 운영하는 회사의 개인정보처리방침을 따르며, 회사는 대화 내용을 받지 않습니다.</li>
+</ul>
+
 <h2>4. 개인정보의 제3자 제공·위탁</h2>
 <p><b>제3자 제공</b> — 이용자가 동의한 경우에만, 예약한 미용실에 예약 정보(이름, 휴대전화번호, 예약 일시, 선택한 스타일, 요청사항)를 예약 확인·시술 준비·변경 연락 목적으로 제공합니다. 그 밖에는 법령에 따른 경우를 제외하고 제공하지 않으며, 개인정보를 판매하지 않습니다.</p>
 <p><b>처리 위탁 및 국외 이전</b></p>
@@ -126,6 +136,16 @@
   <li><b>Data:</b> Your device's current location (latitude/longitude), only while you use the app, never in the background.</li>
   <li><b>Storage:</b> Your location is not stored on our servers and is discarded after the map is shown. To draw the map, the surrounding map area is requested from OpenStreetMap tile servers.</li>
   <li><b>Withdraw:</b> Turn it off anytime in iOS [Settings &gt; Today's Stylepeek &gt; Location].</li>
+</ul>
+
+<h3 id="ai-agents-en">3-2. AI agent integration (added December 6, 2026)</h3>
+<p>AI agents such as Claude can use our integration server (MCP, <code>tryon-marketplace-web.choisunfriend.workers.dev/api/agent/mcp</code>) to find products and hairstyles and create a "try it on" link from the picks.</p>
+<ul>
+  <li><b>What we receive:</b> the agent's search words, gender and location filters (latitude/longitude, only when it asks for nearby salons), the picked product and style IDs, and a reference value the agent may attach. We do not receive names or contact details, and we ask agents not to put personal data in the reference value.</li>
+  <li><b>What we return:</b> names, images and prices of products and styles already public in the app, salon names and addresses, and a link that opens the app. No photos, 3D models or account data.</li>
+  <li><b>Retention:</b> try-on jobs (picked IDs and reference value) are deleted after 7 days. Search words and location filters are not stored. We count requests by IP address to prevent abuse (not stored).</li>
+  <li><b>Photos and 3D:</b> when the link opens the app, 3D is built only on your device, as always.</li>
+  <li><b>Your conversation with the agent:</b> governed by the privacy policy of the company running that agent. We do not receive the conversation.</li>
 </ul>
 
 <h2>4. Sharing and processors</h2>
